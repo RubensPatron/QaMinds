@@ -1,0 +1,152 @@
+# Requirements base para todo el proyecto de aprendizaje
+# Este archivo contiene todas las dependencias principales que se usarán
+# a lo largo de los diferentes módulos del curso
+
+# ===== PYTHON CORE =====
+# Herramientas básicas de Python
+setuptools>=65.0.0
+wheel>=0.37.0
+
+# ===== WEB FRAMEWORKS =====
+flask>=2.3.0
+fastapi>=0.68.0
+uvicorn>=0.15.0
+gunicorn>=20.1.0
+
+# ===== DATABASE =====
+sqlalchemy>=1.4.0
+alembic>=1.7.0
+# PostgreSQL
+psycopg2-binary>=2.9.0
+# SQLite (incluido en Python)
+
+# ===== TESTING FRAMEWORKS =====
+# Unit Testing
+pytest>=7.0.0
+pytest-cov>=4.0.0
+pytest-mock>=3.8.0
+pytest-xdist>=2.5.0  # Para tests paralelos
+pytest-asyncio>=0.21.0  # Para testing asíncrono
+
+# BDD Testing
+behave>=1.2.6
+
+# Mobile Testing  
+appium-python-client>=2.6.0
+selenium>=4.0.0
+
+# API Testing
+requests>=2.28.0
+httpx>=0.23.0  # Cliente HTTP moderno
+
+# ===== CODE QUALITY =====
+# Linting y formateo
+black>=22.0.0
+flake8>=5.0.0
+pylint>=2.15.0
+mypy>=0.991
+isort>=5.10.0
+
+# Pre-commit hooks
+pre-commit>=2.20.0
+# Hook repositories
+pre-commit-hooks>=4.4.0
+
+# ===== SECURITY =====
+bandit>=1.7.0
+safety>=2.2.0
+
+# ===== DOCUMENTATION =====
+sphinx>=5.0.0
+sphinx-rtd-theme>=1.0.0
+mkdocs>=1.4.0
+mkdocs-material>=8.5.0
+
+# ===== UTILITIES =====
+# Configuración y variables de entorno
+python-dotenv>=0.20.0
+pydantic>=1.10.0
+
+# CLI tools
+click>=8.1.0
+typer>=0.6.0
+
+# JSON y datos
+pyyaml>=6.0
+jsonschema>=4.17.0
+
+# Fechas y tiempo
+python-dateutil>=2.8.0
+
+# HTTP y requests
+urllib3>=1.26.0
+
+# ===== DEVELOPMENT TOOLS =====
+# Jupyter (para experimentación)
+jupyter>=1.0.0
+ipython>=8.5.0
+
+# Debugging
+pdb++>=0.10.0
+ipdb>=0.13.0
+
+# Performance profiling
+line_profiler>=4.0.0
+memory_profiler>=0.60.0
+
+# ===== MOBILE & ANDROID =====
+# Android development tools (Python side)
+adb-shell>=0.4.0
+
+# ===== VERSION CONTROL =====
+# Git hooks y herramientas
+gitpython>=3.1.0
+
+# ===== CONTAINERIZATION =====
+# Docker cliente Python (opcional)
+docker>=6.0.0
+
+# ===== DATA PROCESSING (Bonus) =====
+# Para análisis de datos de testing
+pandas>=1.5.0
+numpy>=1.21.0
+matplotlib>=3.6.0
+
+# ===== ASYNC SUPPORT =====
+aiohttp>=3.8.0
+asyncio-mqtt>=0.11.0
+
+# ===== MOCKING & FIXTURES =====
+responses>=0.21.0
+factory-boy>=3.2.0
+faker>=15.0.0
+
+# ===== REPORTING =====
+# Para reportes HTML de tests
+pytest-html>=3.1.0
+allure-pytest>=2.10.0
+
+# ===== ADDITIONAL TOOLS =====
+# Environment management
+pipenv>=2023.6.0
+poetry>=1.5.0
+
+# Code complexity analysis
+radon>=6.0.0
+xenon>=0.9.0
+
+# Import sorting and unused imports
+autoflake>=2.2.0
+unimport>=0.11.0
+
+# Type checking extensions
+types-PyYAML>=6.0.0
+types-requests>=2.31.0
+types-setuptools>=68.0.0
+
+# Development server hot reload
+watchdog>=3.0.0
+
+# Configuration file formats
+toml>=0.10.2
+configparser>=5.3.0
