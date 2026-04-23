@@ -218,8 +218,10 @@ test:unit:
       done
   artifacts:
     reports:
-      coverage: coverage.xml
       junit: test-results.xml
+    paths:
+      - coverage.xml
+      - htmlcov/
     when: always
     expire_in: 1 week
 
