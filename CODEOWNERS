@@ -1,0 +1,88 @@
+# Code Owners - Curso Python Completo
+# ===================================
+# Define quién debe revisar cambios en diferentes partes del repositorio
+
+# Global - Todo el proyecto requiere revisión
+* @maintainer @instructor
+
+# Configuraciones críticas - Revisión obligatoria de maintainer
+.gitlab-ci.yml @maintainer
+.gitignore @maintainer  
+.pre-commit-config.yaml @maintainer
+package.json @maintainer
+requirements*.txt @maintainer
+*.yml @maintainer
+*.yaml @maintainer
+
+# Scripts de automatización - Revisión técnica
+setup_inicial.py @maintainer @technical-lead
+validate_course.py @maintainer @technical-lead
+run_pipeline_local.py @maintainer @technical-lead
+
+# Documentación - Revisión de contenido
+README.md @instructor @content-reviewer
+**/*.md @instructor @content-reviewer
+
+# Módulos del curso - Revisión educativa
+01-python-basico/ @instructor @python-expert
+02-ambientes-virtuales/ @instructor @devops-expert
+02.5-pre-commit-y-linting/ @instructor @quality-expert
+03-pip-y-paquetes/ @instructor @python-expert
+04-behave-bdd/ @instructor @testing-expert
+05-git-basico/ @instructor @git-expert
+06-gitlab-cicd/ @instructor @devops-expert @ci-expert
+07-appium-mobile-testing/ @instructor @mobile-expert
+08-android-studio/ @instructor @mobile-expert @android-expert
+
+# Proyectos prácticos - Revisión de implementación
+proyectos-practicos/ @instructor @full-stack-expert
+
+# Tests y calidad - Revisión de testing
+**/*test*.py @testing-expert @quality-expert
+**/test_*.py @testing-expert @quality-expert
+**/*.feature @testing-expert @bdd-expert
+**/features/ @testing-expert @bdd-expert
+
+# Configuraciones de linting - Revisión técnica
+.flake8 @quality-expert @technical-lead
+.bandit @security-expert @quality-expert
+.pylintrc @quality-expert @technical-lead
+mypy.ini @quality-expert @technical-lead
+.markdownlint.json @quality-expert @content-reviewer
+.commitlintrc.js @quality-expert @technical-lead
+
+# Scripts de deployment - Revisión crítica
+**/deploy* @maintainer @devops-expert @security-expert
+
+# Configuraciones de seguridad - Revisión obligatoria
+**/*secret* @maintainer @security-expert
+**/*credential* @maintainer @security-expert
+**/*.key @maintainer @security-expert
+**/*.pem @maintainer @security-expert
+
+# Archivos de configuración de entorno
+.env* @maintainer @devops-expert
+docker* @maintainer @devops-expert @container-expert
+Dockerfile* @maintainer @devops-expert @container-expert
+
+# ===================================
+# INSTRUCCIONES DE USO:
+# ===================================
+#
+# 1. Reemplaza los @usernames con usuarios reales de GitLab
+# 2. Los usuarios mencionados deben tener acceso al repositorio  
+# 3. Al menos uno de los code owners debe aprobar el MR
+# 4. Los code owners reciben notificaciones automáticas
+#
+# EJEMPLO DE CONFIGURACIÓN REAL:
+# * @jgarduno @team-lead
+# .gitlab-ci.yml @jgarduno @devops-team
+# **/*.py @python-team @qa-team
+#
+# ROLES SUGERIDOS PARA TU EQUIPO:
+# - @maintainer: Propietario principal del proyecto
+# - @instructor: Experto en contenido educativo
+# - @technical-lead: Líder técnico del proyecto
+# - @quality-expert: Especialista en calidad de código
+# - @security-expert: Especialista en seguridad
+# - @devops-expert: Especialista en DevOps/CI-CD

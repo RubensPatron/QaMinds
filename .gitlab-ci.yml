@@ -621,24 +621,92 @@ validate:final:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
 
 # ===============================================
-# JOBS CONDICIONALES
+# JOBS CONDICIONALES - Protección avanzada
 # ===============================================
 
-# Solo en merge requests
+# Solo en merge requests - Quality Gate avanzado
 mr:quality-gate:
   stage: validate
   script:
-    - echo "🚦 Quality Gate para Merge Request..."
+    - echo "🚦 Quality Gate avanzado para Merge Request..."
     - echo "MR Title: $CI_MERGE_REQUEST_TITLE"
     - echo "Source Branch: $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME"
     - echo "Target Branch: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME"
+    
     # Verificar que el título del MR siga conventional commits
-    - echo "$CI_MERGE_REQUEST_TITLE" | grep -E "^(feat|fix|docs|style|refactor|test|chore)(\(.+\))?: .+" || (echo "❌ MR title debe seguir conventional commits" && exit 1)
+    - echo "$CI_MERGE_REQUEST_TITLE" | grep -E "^(feat|fix|docs|style|refactor|test|chore|perf|ci|revert|wip|module)(\(.+\))?: .+" || (echo "❌ MR title debe seguir conventional commits" && exit 1)
+    
+    # Verificar que no sea push directo a main
+    - |
+      if [ "$CI_MERGE_REQUEST_TARGET_BRANCH_NAME" = "main" ] && [ "$CI_PIPELINE_SOURCE" != "merge_request_event" ]; then
+        echo "❌ Push directo a main no permitido. Usa Merge Request."
+        exit 1
+      fi
+    
+    # Verificar que la branch source tenga un nombre válido
+    - echo "$CI_MERGE_REQUEST_SOURCE_BRANCH_NAME" | grep -E "^(feature|hotfix|bugfix|release|docs|refactor|test|chore)\/[a-z0-9-]+$" || (echo "⚠️ Branch name should follow pattern: type/description" && echo "Allowed: feature/, hotfix/, bugfix/, release/, docs/, refactor/, test/, chore/")
+    
+    # Verificar que el MR tenga descripción
+    - |
+      if [ -z "$CI_MERGE_REQUEST_DESCRIPTION" ]; then
+        echo "⚠️ MR description está vacía. Se recomienda agregar descripción."
+      fi
+    
     - echo "✅ Quality Gate aprobado"
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
 
-# Solo en rama principal  
+# Validación específica para protección de main
+main:protection-check:
+  stage: validate
+  script:
+    - echo "🛡️ Verificando protección de rama main..."
+    - |
+      if [ "$CI_COMMIT_BRANCH" = "main" ] && [ "$CI_PIPELINE_SOURCE" != "merge_request_event" ]; then
+        echo "❌ DETECCIÓN DE PUSH DIRECTO A MAIN"
+        echo "Este push debería haber sido rechazado por GitLab."
+        echo "Verifica la configuración de protected branches."
+        exit 1
+      fi
+    - echo "✅ Protección verificada"
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+
+# Validación de archivos críticos en MR
+mr:critical-files-check:
+  stage: validate
+  script:
+    - echo "🔍 Verificando cambios en archivos críticos..."
+    - |
+      # Listar archivos modificados en el MR
+      CHANGED_FILES=$(git diff --name-only $CI_MERGE_REQUEST_TARGET_BRANCH_SHA..HEAD)
+      echo "Archivos modificados:"
+      echo "$CHANGED_FILES"
+      
+      # Verificar cambios en archivos críticos
+      CRITICAL_FILES=".gitlab-ci.yml|requirements*.txt|package.json|setup.py|Dockerfile"
+      
+      if echo "$CHANGED_FILES" | grep -E "$CRITICAL_FILES" > /dev/null; then
+        echo "⚠️  Archivos críticos modificados detectados:"
+        echo "$CHANGED_FILES" | grep -E "$CRITICAL_FILES"
+        echo "🔍 Estos cambios requieren revisión extra cuidadosa."
+        echo "🚨 IMPORTANTE: Code owners deben aprobar estos cambios."
+      fi
+      
+      # Verificar que no se agreguen secrets
+      if echo "$CHANGED_FILES" | grep -i -E "(secret|password|token|key|credential)" > /dev/null; then
+        echo "🚨 ALERTA: Posibles secrets en nombres de archivo:"
+        echo "$CHANGED_FILES" | grep -i -E "(secret|password|token|key|credential)"
+        echo "❌ Esto podría ser un problema de seguridad"
+        exit 1
+      fi
+    - echo "✅ Verificación de archivos críticos completada"
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+  allow_failure: false
+
+# Solo en rama principal - deploy gate adicional  
 deploy:release-notes:
   stage: deploy
   script:
