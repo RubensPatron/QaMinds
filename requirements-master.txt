@@ -1,4 +1,196 @@
-# Requirements base para todo el proyecto de aprendizaje
+# ===============================================
+# Requirements Master para Curso de Python Completo
+# Incluye todas las dependencias de los módulos 1-8 + proyectos prácticos
+# ===============================================
+
+# ===== PYTHON BÁSICO Y CALIDAD DE CÓDIGO =====
+# Formateo y linting
+black>=23.3.0
+flake8>=6.0.0
+isort>=5.12.0
+mypy>=1.3.0
+bandit>=1.7.5
+
+# Pre-commit hooks
+pre-commit>=3.3.2
+pre-commit-hooks>=4.4.0
+
+# Documentación y tipos
+typing-extensions>=4.5.0
+types-requests>=2.31.0
+
+# ===== TESTING FRAMEWORKS =====
+# Testing unitario
+pytest>=7.3.1
+pytest-cov>=4.1.0
+pytest-html>=3.2.0
+pytest-xdist>=3.3.1
+pytest-timeout>=2.1.0
+pytest-mock>=3.10.0
+
+# BDD Testing
+behave>=1.2.6
+behave-html-formatter>=0.9.10
+allure-behave>=2.13.2
+
+# Data-driven testing
+faker>=18.9.0
+factory-boy>=3.2.1
+hypothesis>=6.75.1
+
+# ===== WEB FRAMEWORKS Y APIs =====
+# Flask ecosystem
+flask>=2.3.2
+flask-restful>=0.3.10
+flask-cors>=4.0.0
+flask-jwt-extended>=4.5.2
+gunicorn>=20.1.0
+
+# FastAPI ecosystem
+fastapi>=0.95.2
+uvicorn[standard]>=0.22.0
+pydantic>=1.10.7
+starlette>=0.27.0
+
+# Requests y HTTP
+requests>=2.31.0
+httpx>=0.24.1
+urllib3>=2.0.2
+
+# ===== BASES DE DATOS =====
+# SQLAlchemy y drivers
+sqlalchemy>=2.0.15
+psycopg2-binary>=2.9.6
+sqlite3; python_version>="3.7"  # Built-in
+
+# Migraciones
+alembic>=1.11.1
+
+# ===== MOBILE TESTING =====
+# Appium y Selenium
+appium-python-client>=3.0.0
+selenium>=4.10.0
+webdriver-manager>=3.8.6
+
+# Android y dispositivos
+pure-python-adb>=0.3.0.dev0
+uiautomator2>=2.16.23
+
+# ===== CONTAINERIZACIÓN Y DEVOPS =====
+# Docker
+docker>=6.1.2
+docker-compose>=1.29.2
+
+# Environment management
+python-decouple>=3.8
+python-dotenv>=1.0.0
+
+# ===== UTILIDADES Y DESARROLLO =====
+# Logging y configuración
+colorlog>=6.7.0
+pyyaml>=6.0
+toml>=0.10.2
+configparser>=5.3.0
+
+# Date/time
+pendulum>=2.1.2
+python-dateutil>=2.8.2
+
+# File handling
+pathlib2>=2.3.7; python_version<"3.4"
+watchdog>=3.0.0
+
+# JSON y serialización
+orjson>=3.9.0
+marshmallow>=3.19.0
+
+# ===== ANÁLISIS Y MÉTRICAS =====
+# Code analysis
+pylint>=2.17.4
+pycodestyle>=2.10.0
+pydocstyle>=6.3.0
+autopep8>=2.0.2
+
+# Security
+safety>=2.3.5
+semgrep>=1.25.0
+
+# Performance
+memory-profiler>=0.60.0
+line-profiler>=4.0.3
+py-spy>=0.3.14
+
+# ===== REPORTING Y VISUALIZACIÓN =====
+# Reports y dashboards
+jinja2>=3.1.2
+matplotlib>=3.7.1
+plotly>=5.14.1
+
+# Excel y CSV
+pandas>=2.0.2
+openpyxl>=3.1.2
+xlsxwriter>=3.1.2
+
+# ===== NETWORK Y COMUNICACIÓN =====
+# WebSocket y real-time
+websockets>=11.0.3
+socketio-client>=0.7.2
+
+# SSH y secure connections
+paramiko>=3.2.0
+cryptography>=41.0.1
+
+# ===== CI/CD Y DEPLOYMENT =====
+# GitLab CI específico
+gitlab-ci-lint>=0.1.0
+python-gitlab>=3.15.0
+
+# Environment detection
+coverage>=7.2.7
+tox>=4.6.0
+
+# ===== MOBILE Y DESKTOP TESTING =====
+# Desktop automation
+pyautogui>=0.9.54
+pynput>=1.7.6
+
+# Image processing (para OCR en tests)
+pillow>=9.5.0
+opencv-python>=4.7.1.72
+
+# ===== OPTIONAL DEPENDENCIES =====
+# Machine Learning (para proyectos avanzados)
+# scikit-learn>=1.2.2
+# numpy>=1.24.3
+
+# Web scraping (para proyectos específicos)
+# beautifulsoup4>=4.12.2
+# scrapy>=2.9.0
+
+# ===============================================
+# NOTAS DE INSTALACIÓN
+# ===============================================
+
+# Para instalar todas las dependencias:
+# pip install -r requirements-master.txt
+
+# Para development:
+# pip install -r requirements-master.txt
+# pre-commit install
+
+# Para mobile testing:
+# Además requiere Android Studio y Appium Server
+
+# Para CI/CD:
+# Se requiere configuración específica de GitLab Runner
+
+# ===============================================
+# COMPATIBILIDAD
+# ===============================================
+
+# Python: 3.9+
+# Plataformas: Windows, macOS, Linux
+# Último update: 2026-04-23
 # Este archivo contiene todas las dependencias principales que se usarán
 # a lo largo de los diferentes módulos del curso
 

@@ -1,11 +1,14 @@
-# 🔧 Módulo 2.5: Pre-commit Hooks y Linting
+# 🔧 Módulo 2.5: Pre-commit Hooks y Linting ✅ COMPLETADO
+
+> **Estado**: ✅ **MÓDULO COMPLETADO** - Configuraciones automáticas de calidad implementadas.
+> **Progreso del Curso**: 2.5/8 módulos principales | 🎯 Herramientas de calidad profesional
 
 ## 📖 Objetivos del Módulo
-- Configurar pre-commit hooks para mantener calidad de código
-- Implementar linters automáticos (flake8, pylint, black)
-- Configurar formatters y validadores de código
-- Automatizar verificaciones antes de commits
-- Integrar herramientas de análisis estático
+- ✅ Configurar pre-commit hooks para mantener calidad de código
+- ✅ Implementar linters automáticos (flake8, pylint, black)
+- ✅ Configurar formatters y validadores de código
+- ✅ Automatizar verificaciones antes de commits
+- ✅ Integrar herramientas de análisis estático
 
 ## 🎯 ¿Qué son los Pre-commit Hooks?
 
@@ -95,11 +98,17 @@ class MiClase:
 ## 📋 Configuración de Pre-commit
 
 ### 1. Instalación
-```bash
-# Instalar pre-commit
-pip install pre-commit
 
-# Instalar herramientas de linting
+✅ **Si ejecutaste `python setup_inicial.py`, las herramientas ya están instaladas!**
+
+**Para instalación manual (solo si es necesario):**
+
+```bash
+# Verificar que el ambiente virtual está activo
+source venv/bin/activate  # Windows: venv\Scripts\activate
+
+# Instalar herramientas (si no están ya instaladas)
+pip install pre-commit
 pip install black flake8 isort pylint mypy
 ```
 
