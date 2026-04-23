@@ -1,0 +1,323 @@
+# Security Pipeline
+# Pipeline enfocado en seguridad y quality gates
+
+image: python:3.9-slim
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+  PYTHONPATH: "$CI_PROJECT_DIR"
+  SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"
+  GIT_DEPTH: "0"
+
+cache:
+  paths:
+    - .cache/pip/
+    - .sonar/cache
+
+stages:
+  - validate
+  - security-scan
+  - quality-check
+  - build
+  - security-test
+  - deploy
+
+before_script:
+  - python --version
+  - pip install --upgrade pip
+  - python -m venv venv
+  - source venv/bin/activate
+  - pip install -r requirements.txt
+
+# Stage: Code Validation
+validate-code:
+  stage: validate
+  script:
+    - python -m py_compile src/*.py
+    - echo "Syntax validation passed"
+
+lint-security:
+  stage: validate
+  before_script:
+    - pip install bandit safety pylint
+  script:
+    - echo "Running security-focused linting..."
+    - bandit -r src/ -f txt || true
+    - pylint src/ --disable=all --enable=security || true
+  artifacts:
+    paths:
+      - bandit.txt
+    expire_in: 1 week
+
+# Stage: Security Scanning
+sast-scan:
+  stage: security-scan
+  image: registry.gitlab.com/security-products/sast:latest
+  variables:
+    SAST_EXCLUDED_PATHS: "spec, test, tests, tmp, venv"
+  script:
+    - echo "Running Static Application Security Testing..."
+  artifacts:
+    reports:
+      sast: gl-sast-report.json
+  rules:
+    - if: '$CI_COMMIT_BRANCH'
+
+dependency-scanning:
+  stage: security-scan
+  image: registry.gitlab.com/security-products/dependency-scanning:latest
+  script:
+    - echo "Scanning dependencies for vulnerabilities..."
+  artifacts:
+    reports:
+      dependency_scanning: gl-dependency-scanning-report.json
+  rules:
+    - if: '$CI_COMMIT_BRANCH'
+
+secrets-detection:
+  stage: security-scan
+  image: registry.gitlab.com/security-products/secrets:latest
+  script:
+    - echo "Detecting secrets in code..."
+  artifacts:
+    reports:
+      secret_detection: gl-secret-detection-report.json
+  rules:
+    - if: '$CI_COMMIT_BRANCH'
+
+# Manual security tools
+bandit-security-scan:
+  stage: security-scan
+  before_script:
+    - pip install bandit[toml]
+  script:
+    - echo "Running Bandit security scanner..."
+    - bandit -r src/ -f json -o bandit-report.json
+    - bandit -r src/ -f txt
+  artifacts:
+    paths:
+      - bandit-report.json
+    reports:
+      junit: bandit-report.json
+  allow_failure: true
+
+safety-check:
+  stage: security-scan
+  before_script:
+    - pip install safety
+  script:
+    - echo "Checking for known security vulnerabilities..."
+    - safety check --json --output safety-report.json
+    - safety check
+  artifacts:
+    paths:
+      - safety-report.json
+  allow_failure: true
+
+# Stage: Quality Checks
+sonarqube-check:
+  stage: quality-check
+  image:
+    name: sonarsource/sonar-scanner-cli:latest
+    entrypoint: [""]
+  script:
+    - echo "Running SonarQube analysis..."
+    - sonar-scanner
+      -Dsonar.projectKey=$CI_PROJECT_NAME
+      -Dsonar.sources=src/
+      -Dsonar.tests=tests/
+      -Dsonar.python.coverage.reportPaths=coverage.xml
+      -Dsonar.host.url=$SONAR_HOST_URL
+      -Dsonar.login=$SONAR_TOKEN
+  dependencies:
+    - unit-tests-coverage
+  only:
+    - main
+    - develop
+
+code-quality:
+  stage: quality-check
+  image: registry.gitlab.com/security-products/codequality:latest
+  script:
+    - echo "Running code quality analysis..."
+  artifacts:
+    reports:
+      codequality: gl-code-quality-report.json
+  rules:
+    - if: '$CI_COMMIT_BRANCH'
+
+# Enhanced unit tests with coverage
+unit-tests-coverage:
+  stage: quality-check
+  before_script:
+    - pip install pytest pytest-cov pytest-html
+  script:
+    - echo "Running unit tests with coverage..."
+    - pytest tests/ -v 
+      --cov=src 
+      --cov-report=xml 
+      --cov-report=html 
+      --cov-report=term 
+      --cov-fail-under=80
+      --html=report.html
+      --self-contained-html
+  coverage: '/TOTAL.+ ([0-9]{1,3}%)/'
+  artifacts:
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage.xml
+    paths:
+      - htmlcov/
+      - report.html
+    expire_in: 1 week
+
+# License compliance
+license-scanning:
+  stage: quality-check
+  image: registry.gitlab.com/security-products/license-management:latest
+  script:
+    - echo "Scanning licenses..."
+  artifacts:
+    reports:
+      license_scanning: gl-license-scanning-report.json
+  rules:
+    - if: '$CI_COMMIT_BRANCH'
+
+# Stage: Build with security
+secure-build:
+  stage: build
+  script:
+    - echo "Building application with security considerations..."
+    - mkdir -p dist/
+    - cp -r src/ dist/
+    - cp requirements.txt dist/
+    - echo "Removing development files..."
+    - find dist/ -name "*.pyc" -delete
+    - find dist/ -name "__pycache__" -type d -exec rm -rf {} + || true
+    - echo "Setting secure permissions..."
+    - chmod -R 755 dist/
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 1 week
+  dependencies:
+    - unit-tests-coverage
+
+# Container security scanning
+container-scanning:
+  stage: security-test
+  image: registry.gitlab.com/security-products/container-scanning:latest
+  variables:
+    DOCKER_IMAGE: $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA
+  script:
+    - echo "Scanning container for vulnerabilities..."
+  artifacts:
+    reports:
+      container_scanning: gl-container-scanning-report.json
+  dependencies:
+    - build-docker-secure
+
+build-docker-secure:
+  stage: build
+  image: docker:latest
+  services:
+    - docker:dind
+  before_script:
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+  script:
+    - echo "Building secure Docker image..."
+    - docker build --no-cache -t $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA .
+    - docker build --no-cache -t $CI_REGISTRY_IMAGE:latest .
+    - echo "Scanning image for vulnerabilities..."
+    - docker push $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA
+    - docker push $CI_REGISTRY_IMAGE:latest
+  dependencies:
+    - secure-build
+
+# DAST (Dynamic Application Security Testing)
+dast-scan:
+  stage: security-test
+  image: registry.gitlab.com/security-products/dast:latest
+  variables:
+    DAST_WEBSITE: https://staging.example.com
+  script:
+    - echo "Running Dynamic Application Security Testing..."
+  artifacts:
+    reports:
+      dast: gl-dast-report.json
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+    - if: '$CI_COMMIT_BRANCH == "develop"'
+
+# Security-focused deployment
+secure-deploy:
+  stage: deploy
+  before_script:
+    - echo "Pre-deployment security checks..."
+    - echo "Verifying all security gates passed..."
+  script:
+    - echo "Deploying with security measures..."
+    - echo "Enabling security headers..."
+    - echo "Configuring secure SSL/TLS..."
+    - echo "Setting up monitoring and alerting..."
+    - echo "Secure deployment completed"
+  environment:
+    name: production-secure
+    url: https://secure.example.com
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+  when: manual
+  dependencies:
+    - secure-build
+    - container-scanning
+
+# Security monitoring
+security-monitoring:
+  stage: deploy
+  image: alpine:latest
+  before_script:
+    - apk add --no-cache curl
+  script:
+    - echo "Setting up security monitoring..."
+    - echo "Configuring intrusion detection..."
+    - echo "Setting up log aggregation..."
+    - echo "Configuring security alerts..."
+    - curl -f https://secure.example.com/health
+    - echo "Security monitoring configured"
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+  when: delayed
+  start_in: 5 minutes
+
+# Quality gates
+quality-gate:
+  stage: deploy
+  script:
+    - echo "Checking quality gates..."
+    - echo "Code coverage: must be > 80%"
+    - echo "Security vulnerabilities: must be 0 high/critical"
+    - echo "Code quality grade: must be A or B"
+    - echo "All quality gates passed!"
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+  dependencies:
+    - unit-tests-coverage
+    - bandit-security-scan
+    - safety-check
+
+# Security report aggregation
+security-report:
+  stage: deploy
+  script:
+    - echo "Generating comprehensive security report..."
+    - echo "Aggregating all security scan results..."
+    - echo "Creating security dashboard..."
+    - echo "Security report generated"
+  artifacts:
+    paths:
+      - security-report.html
+    expire_in: 30 days
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+  when: manual

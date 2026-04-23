@@ -1,0 +1,257 @@
+# Multi-Environment Pipeline
+# Pipeline configurado para múltiples ambientes: dev, staging, production
+
+image: python:3.9-slim
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+  PYTHONPATH: "$CI_PROJECT_DIR"
+
+cache:
+  paths:
+    - .cache/pip/
+    - venv/
+
+stages:
+  - validate
+  - test
+  - build
+  - deploy-dev
+  - deploy-staging
+  - deploy-production
+  - monitor
+
+before_script:
+  - python --version
+  - pip install --upgrade pip
+  - python -m venv venv
+  - source venv/bin/activate
+  - pip install -r requirements.txt
+
+# Stage: Validation (runs on all branches)
+validate-code:
+  stage: validate
+  script:
+    - python -m py_compile src/*.py
+    - echo "Code validation passed"
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH'
+
+# Stage: Testing (runs on all branches)
+unit-tests:
+  stage: test
+  script:
+    - pytest tests/ -v --cov=src --cov-report=xml
+  artifacts:
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage.xml
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH'
+
+# Stage: Build (runs on specific branches)
+build-application:
+  stage: build
+  script:
+    - echo "Building application for environment: $DEPLOY_ENV"
+    - mkdir -p dist/
+    - cp -r src/ dist/
+    - cp requirements.txt dist/
+    - echo "VERSION=$CI_COMMIT_SHORT_SHA" > dist/.env
+    - echo "ENVIRONMENT=$DEPLOY_ENV" >> dist/.env
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 1 week
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "develop"'
+      variables:
+        DEPLOY_ENV: "development"
+    - if: '$CI_COMMIT_BRANCH == "staging"'
+      variables:
+        DEPLOY_ENV: "staging"
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      variables:
+        DEPLOY_ENV: "production"
+
+# Development Environment
+deploy-development:
+  stage: deploy-dev
+  variables:
+    ENVIRONMENT: "development"
+    DATABASE_URL: "postgresql://dev_user:dev_pass@dev-db:5432/myapp_dev"
+    REDIS_URL: "redis://dev-redis:6379"
+    DEBUG: "true"
+    LOG_LEVEL: "DEBUG"
+  script:
+    - echo "Deploying to Development environment..."
+    - echo "Environment: $ENVIRONMENT"
+    - echo "Database: $DATABASE_URL"
+    - echo "Redis: $REDIS_URL"
+    - echo "Debug mode: $DEBUG"
+    - echo "Deployment to development completed"
+  environment:
+    name: development
+    url: https://dev.example.com
+    deployment_tier: development
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "develop"'
+      when: on_success
+  dependencies:
+    - build-application
+
+# Staging Environment
+deploy-staging:
+  stage: deploy-staging
+  variables:
+    ENVIRONMENT: "staging"
+    DATABASE_URL: "postgresql://staging_user:staging_pass@staging-db:5432/myapp_staging"
+    REDIS_URL: "redis://staging-redis:6379"
+    DEBUG: "false"
+    LOG_LEVEL: "INFO"
+  script:
+    - echo "Deploying to Staging environment..."
+    - echo "Environment: $ENVIRONMENT"
+    - echo "Running database migrations..."
+    - echo "Deploying application..."
+    - echo "Running smoke tests..."
+    - curl -f https://staging.example.com/health || exit 1
+    - echo "Deployment to staging completed"
+  environment:
+    name: staging
+    url: https://staging.example.com
+    deployment_tier: staging
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "staging"'
+      when: on_success
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      when: manual
+  dependencies:
+    - build-application
+
+# Production Environment
+deploy-production:
+  stage: deploy-production
+  variables:
+    ENVIRONMENT: "production"
+    DATABASE_URL: "postgresql://prod_user:prod_pass@prod-db:5432/myapp_prod"
+    REDIS_URL: "redis://prod-redis:6379"
+    DEBUG: "false"
+    LOG_LEVEL: "WARNING"
+  before_script:
+    - echo "Pre-production checks..."
+    - echo "Checking staging environment health..."
+    - curl -f https://staging.example.com/health
+  script:
+    - echo "Deploying to Production environment..."
+    - echo "Environment: $ENVIRONMENT"
+    - echo "Creating database backup..."
+    - echo "Running database migrations..."
+    - echo "Deploying application with zero-downtime..."
+    - echo "Running production health checks..."
+    - curl -f https://example.com/health || exit 1
+    - echo "Deployment to production completed"
+  after_script:
+    - echo "Post-production tasks..."
+    - echo "Notifying monitoring systems..."
+    - echo "Updating documentation..."
+  environment:
+    name: production
+    url: https://example.com
+    deployment_tier: production
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      when: manual
+  dependencies:
+    - build-application
+
+# Environment-specific tests
+test-development:
+  stage: deploy-dev
+  variables:
+    TEST_ENVIRONMENT: "development"
+  script:
+    - echo "Running development-specific tests..."
+    - pytest tests/integration/ -v --env=development
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "develop"'
+  allow_failure: true
+
+test-staging:
+  stage: deploy-staging
+  variables:
+    TEST_ENVIRONMENT: "staging"
+  script:
+    - echo "Running staging tests..."
+    - pytest tests/e2e/ -v --env=staging
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "staging"'
+    - if: '$CI_COMMIT_BRANCH == "main"'
+  dependencies:
+    - deploy-staging
+
+# Rollback jobs
+rollback-staging:
+  stage: deploy-staging
+  script:
+    - echo "Rolling back staging environment..."
+    - echo "Restoring previous version..."
+    - echo "Rollback completed"
+  environment:
+    name: staging
+    action: stop
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "staging"'
+  when: manual
+
+rollback-production:
+  stage: deploy-production
+  script:
+    - echo "Rolling back production environment..."
+    - echo "Restoring database backup..."
+    - echo "Deploying previous stable version..."
+    - echo "Rollback completed"
+  environment:
+    name: production
+    action: stop
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+  when: manual
+
+# Monitoring and Health Checks
+monitor-environments:
+  stage: monitor
+  image: alpine:latest
+  before_script:
+    - apk add --no-cache curl
+  script:
+    - echo "Monitoring all environments..."
+    - echo "Checking development..."
+    - curl -f https://dev.example.com/health || echo "Dev environment down"
+    - echo "Checking staging..."
+    - curl -f https://staging.example.com/health || echo "Staging environment down"
+    - echo "Checking production..."
+    - curl -f https://example.com/health || echo "Production environment down"
+    - echo "Monitoring completed"
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      when: delayed
+      start_in: 5 minutes
+
+# Performance testing
+performance-test:
+  stage: monitor
+  image: loadimpact/k6:latest
+  script:
+    - echo "Running performance tests..."
+    - k6 run --vus 10 --duration 30s tests/performance/load-test.js
+  artifacts:
+    reports:
+      performance: performance-report.json
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+  when: manual
