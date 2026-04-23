@@ -1,0 +1,198 @@
+{% extends "base.html" %}
+
+{% block title %}Error 500 - Error del Servidor{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="text-center text-white py-5">
+            <div class="error-container">
+                <i class="fas fa-server text-danger" style="font-size: 5rem; margin-bottom: 2rem;"></i>
+                
+                <h1 class="display-1 fw-bold text-danger">500</h1>
+                
+                <h2 class="h3 mb-3">Error Interno del Servidor</h2>
+                
+                <p class="lead mb-4">
+                    Oops! Algo salió mal en nuestros servidores.
+                </p>
+                
+                <div class="mb-4">
+                    <p class="text-white-50">
+                        Nuestro equipo ha sido notificado y está trabajando para solucionarlo.
+                        Por favor, intenta de nuevo en unos momentos.
+                    </p>
+                </div>
+                
+                <div class="d-flex justify-content-center gap-3 flex-wrap">
+                    <a href="/" class="btn btn-primary btn-lg">
+                        <i class="fas fa-home me-2"></i>
+                        Volver al Inicio
+                    </a>
+                    
+                    <button onclick="window.location.reload()" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-redo me-2"></i>
+                        Intentar de Nuevo
+                    </button>
+                    
+                    <button onclick="history.back()" class="btn btn-outline-secondary btn-lg">
+                        <i class="fas fa-arrow-left me-2"></i>
+                        Página Anterior
+                    </button>
+                </div>
+                
+                <!-- Troubleshooting Tips -->
+                <div class="mt-5">
+                    <h5 class="text-white-50 mb-3">Qué puedes hacer:</h5>
+                    <div class="row justify-content-center">
+                        <div class="col-auto">
+                            <ul class="list-unstyled text-start">
+                                <li class="mb-2">
+                                    <i class="fas fa-check text-success me-2"></i>
+                                    Espera unos momentos e intenta de nuevo
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check text-success me-2"></i>
+                                    Verifica tu conexión a internet
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check text-success me-2"></i>
+                                    Intenta usar la calculadora básica
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check text-success me-2"></i>
+                                    Contacta al soporte si persiste el problema
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Status Check -->
+                <div class="mt-4">
+                    <button id="status-check-btn" class="btn btn-outline-info btn-sm" onclick="checkApiStatus()">
+                        <i class="fas fa-heartbeat me-1"></i>
+                        Verificar Estado del Servidor
+                    </button>
+                    <div id="status-result" class="mt-2"></div>
+                </div>
+                
+                <!-- Debug Info (only in development) -->
+                {% if config.DEBUG %}
+                <div class="mt-4 p-3 bg-dark rounded border border-danger">
+                    <h6 class="text-danger">Información de Debug:</h6>
+                    <small class="text-white-50">
+                        <strong>URL:</strong> {{ request.url }}<br>
+                        <strong>Método:</strong> {{ request.method }}<br>
+                        <strong>Timestamp:</strong> {{ moment().format('YYYY-MM-DD HH:mm:ss') }}<br>
+                        <strong>User Agent:</strong> {{ request.headers.get('User-Agent', 'N/A')[:60] }}...
+                    </small>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Styles and Scripts -->
+<style>
+.error-container {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    transition: transform 0.2s ease;
+}
+
+.status-healthy {
+    color: #28a745;
+    background-color: rgba(40, 167, 69, 0.1);
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    border: 1px solid rgba(40, 167, 69, 0.3);
+}
+
+.status-error {
+    color: #dc3545;
+    background-color: rgba(220, 53, 69, 0.1);
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    border: 1px solid rgba(220, 53, 69, 0.3);
+}
+</style>
+
+<script>
+async function checkApiStatus() {
+    const btn = document.getElementById('status-check-btn');
+    const result = document.getElementById('status-result');
+    
+    // Update button state
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Verificando...';
+    
+    try {
+        const response = await fetch('/api/health', {
+            timeout: 5000
+        });
+        
+        const data = await response.json();
+        
+        if (response.ok && data.status === 'healthy') {
+            result.innerHTML = `
+                <div class="status-healthy">
+                    <i class="fas fa-check-circle me-1"></i>
+                    El servidor está funcionando correctamente
+                </div>
+            `;
+        } else {
+            throw new Error('Server status not healthy');
+        }
+        
+    } catch (error) {
+        result.innerHTML = `
+            <div class="status-error">
+                <i class="fas fa-times-circle me-1"></i>
+                El servidor aún presenta problemas
+            </div>
+        `;
+    } finally {
+        // Reset button
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-heartbeat me-1"></i>Verificar Estado del Servidor';
+    }
+}
+
+// Auto retry after 30 seconds
+let retryTimeout = setTimeout(() => {
+    const alertDiv = document.createElement('div');
+    alertDiv.className = 'alert alert-info alert-dismissible fade show mt-3';
+    alertDiv.innerHTML = `
+        <i class="fas fa-info-circle me-2"></i>
+        ¿Quieres intentar de nuevo?
+        <button onclick="window.location.reload()" class="btn btn-outline-info btn-sm ms-2">
+            <i class="fas fa-redo me-1"></i>Recargar
+        </button>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    `;
+    
+    document.querySelector('.error-container').appendChild(alertDiv);
+}, 30000);
+
+// Clear timeout if user navigates away
+window.addEventListener('beforeunload', () => {
+    clearTimeout(retryTimeout);
+});
+</script>
+{% endblock %}

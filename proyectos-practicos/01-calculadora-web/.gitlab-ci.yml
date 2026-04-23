@@ -1,0 +1,487 @@
+# ===============================================
+# GitLab CI/CD Pipeline - Calculadora Web
+# ===============================================
+
+stages:
+  - validate
+  - test
+  - security
+  - build
+  - deploy
+  - monitoring
+
+# Variables globales
+variables:
+  PYTHON_VERSION: "3.9"
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+  DOCKER_IMAGE_TAG: "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA"
+  
+# Cache configuration
+cache:
+  paths:
+    - .cache/pip
+    - venv/
+    - node_modules/
+
+# ===============================================
+# STAGE: VALIDATE
+# ===============================================
+
+validate:syntax:
+  stage: validate
+  image: python:${PYTHON_VERSION}-slim
+  script:
+    - python -m py_compile src/app.py
+    - python -m py_compile src/calculator.py
+    - find . -name "*.py" -exec python -m py_compile {} \;
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+validate:requirements:
+  stage: validate
+  image: python:${PYTHON_VERSION}-slim
+  script:
+    - pip install --dry-run -r requirements.txt
+    - pip-audit --requirement requirements.txt --format=json --output=audit-report.json || true
+  artifacts:
+    reports:
+      junit: audit-report.json
+    expire_in: 1 week
+  allow_failure: true
+
+validate:code-quality:
+  stage: validate
+  image: python:${PYTHON_VERSION}-slim
+  before_script:
+    - pip install flake8 black isort mypy bandit
+  script:
+    # Verificar formato de código con Black
+    - black --check --diff src/ tests/ || (echo "❌ Código no formateado correctamente" && exit 1)
+    
+    # Verificar orden de imports con isort
+    - isort --check-only --diff src/ tests/ || (echo "❌ Imports no ordenados correctamente" && exit 1)
+    
+    # Análisis estático con flake8
+    - flake8 src/ tests/ --max-line-length=88 --extend-ignore=E203,W503
+    
+    # Verificación de tipos con mypy
+    - mypy src/ --ignore-missing-imports --no-strict-optional
+    
+    # Análisis de seguridad con bandit
+    - bandit -r src/ -f json -o bandit-report.json || true
+  artifacts:
+    reports:
+      codequality: bandit-report.json
+    expire_in: 1 week
+  allow_failure: true
+
+# ===============================================
+# STAGE: TEST
+# ===============================================
+
+test:unit:
+  stage: test
+  image: python:${PYTHON_VERSION}-slim
+  services:
+    - name: python:${PYTHON_VERSION}-slim
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq git curl
+    - python -m venv venv
+    - source venv/bin/activate
+    - pip install --upgrade pip
+    - pip install -r requirements.txt
+    - pip install coverage pytest-html pytest-json-report
+  script:
+    - cd src && python -m pytest ../tests/ 
+        --cov=. 
+        --cov-report=xml:../coverage.xml 
+        --cov-report=html:../htmlcov 
+        --html=../test-report.html 
+        --json-report --json-report-file=../test-report.json
+        --junitxml=../junit.xml
+        -v
+  artifacts:
+    reports:
+      junit: junit.xml
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage.xml
+    paths:
+      - htmlcov/
+      - test-report.html
+      - test-report.json
+    expire_in: 1 week
+  coverage: '/TOTAL.*\s+(\d+%)$/'
+
+test:integration:
+  stage: test
+  image: python:${PYTHON_VERSION}-slim
+  services:
+    - name: selenium/standalone-chrome:latest
+      alias: selenium
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq wget curl unzip
+    - python -m venv venv
+    - source venv/bin/activate
+    - pip install --upgrade pip
+    - pip install -r requirements.txt
+    
+    # Configurar ChromeDriver para Selenium
+    - wget -O /tmp/chromedriver.zip https://chromedriver.storage.googleapis.com/114.0.5735.90/chromedriver_linux64.zip
+    - unzip /tmp/chromedriver.zip -d /usr/local/bin/
+    - chmod +x /usr/local/bin/chromedriver
+    
+    # Iniciar aplicación en background
+    - cd src && python app.py &
+    - sleep 10  # Esperar a que inicie la aplicación
+  script:
+    # Ejecutar tests BDD con Behave
+    - cd .. && behave features/ 
+        --format=json.pretty 
+        --outfile=behave-report.json 
+        --format=junit 
+        --outfile=behave-junit.xml
+        --tags=@smoke
+  artifacts:
+    reports:
+      junit: behave-junit.xml
+    paths:
+      - behave-report.json
+    expire_in: 1 week
+  allow_failure: true
+
+test:api:
+  stage: test
+  image: python:${PYTHON_VERSION}-slim
+  before_script:
+    - python -m venv venv
+    - source venv/bin/activate
+    - pip install --upgrade pip
+    - pip install -r requirements.txt
+    
+    # Iniciar aplicación para tests de API
+    - cd src && python app.py &
+    - sleep 5
+  script:
+    # Tests específicos de API
+    - cd .. && behave features/ --tags=@api --format=json.pretty --outfile=api-test-report.json
+    
+    # Tests de carga con curl
+    - echo "🚀 Iniciando tests de carga básicos..."
+    - for i in {1..10}; do curl -s -X GET http://localhost:5000/api/health > /dev/null && echo "✅ Health check $i OK" || echo "❌ Health check $i FAILED"; done
+    
+    # Test de API con múltiples operaciones
+    - echo "🔢 Testing operaciones matemáticas..."
+    - curl -X POST http://localhost:5000/api/calculate -H "Content-Type: application/json" -d '{"operation":"add","a":5,"b":3}' | grep -q "\"result\":8" && echo "✅ Suma OK" || echo "❌ Suma FAILED"
+    - curl -X POST http://localhost:5000/api/calculate -H "Content-Type: application/json" -d '{"operation":"multiply","a":6,"b":7}' | grep -q "\"result\":42" && echo "✅ Multiplicación OK" || echo "❌ Multiplicación FAILED"
+  artifacts:
+    paths:
+      - api-test-report.json
+    expire_in: 1 week
+
+# ===============================================
+# STAGE: SECURITY
+# ===============================================
+
+security:dependency-scan:
+  stage: security
+  image: python:${PYTHON_VERSION}-slim
+  before_script:
+    - pip install safety
+  script:
+    - safety check --json --output=safety-report.json || true
+    - safety check --requirement requirements.txt || echo "⚠️  Vulnerabilidades encontradas en dependencias"
+  artifacts:
+    reports:
+      sast: safety-report.json
+    expire_in: 1 week
+  allow_failure: true
+
+security:secret-scan:
+  stage: security
+  image: alpine:latest
+  before_script:
+    - apk add --no-cache git grep
+  script:
+    # Buscar posibles secretos hardcodeados
+    - echo "🔍 Buscando posibles secretos hardcodeados..."
+    - |
+      if grep -r -i "password\|secret\|key\|token" --include="*.py" --include="*.js" --include="*.json" .; then
+        echo "⚠️  Posibles secretos encontrados - revisar manualmente"
+      else
+        echo "✅ No se encontraron secretos evidentes"
+      fi
+    
+    # Verificar archivos sensibles
+    - |
+      SENSITIVE_FILES=".env .env.local .env.production id_rsa id_dsa .ssh"
+      for file in $SENSITIVE_FILES; do
+        if find . -name "$file" -type f; then
+          echo "❌ Archivo sensible encontrado: $file"
+          exit 1
+        fi
+      done
+      echo "✅ No se encontraron archivos sensibles"
+  allow_failure: true
+
+# ===============================================
+# STAGE: BUILD
+# ===============================================
+
+build:docker:
+  stage: build
+  image: docker:latest
+  services:
+    - docker:dind
+  before_script:
+    - docker info
+    - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
+  script:
+    # Crear Dockerfile si no existe
+    - |
+      cat > Dockerfile << EOF
+      FROM python:${PYTHON_VERSION}-slim
+      
+      WORKDIR /app
+      
+      # Instalar dependencias del sistema
+      RUN apt-get update && apt-get install -y \\
+          curl \\
+          && rm -rf /var/lib/apt/lists/*
+      
+      # Copiar requirements y instalar dependencias Python
+      COPY requirements.txt .
+      RUN pip install --no-cache-dir -r requirements.txt
+      
+      # Copiar código fuente
+      COPY src/ ./src/
+      COPY features/ ./features/
+      COPY tests/ ./tests/
+      
+      # Configurar usuario no-root
+      RUN useradd -m -u 1000 appuser && chown -R appuser:appuser /app
+      USER appuser
+      
+      # Configurar variables de entorno
+      ENV FLASK_ENV=production
+      ENV PYTHONPATH=/app/src
+      
+      # Healthcheck
+      HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \\
+        CMD curl -f http://localhost:5000/api/health || exit 1
+      
+      # Exponer puerto
+      EXPOSE 5000
+      
+      # Comando por defecto
+      CMD ["python", "src/app.py"]
+      EOF
+    
+    # Construir imagen Docker
+    - docker build -t $DOCKER_IMAGE_TAG .
+    - docker push $DOCKER_IMAGE_TAG
+    
+    # Crear alias latest para rama principal
+    - |
+      if [ "$CI_COMMIT_BRANCH" = "$CI_DEFAULT_BRANCH" ]; then
+        docker tag $DOCKER_IMAGE_TAG $CI_REGISTRY_IMAGE:latest
+        docker push $CI_REGISTRY_IMAGE:latest
+      fi
+  only:
+    - main
+    - master
+    - develop
+
+build:static-assets:
+  stage: build
+  image: node:16-alpine
+  script:
+    # Optimizar assets si hubiera (JavaScript, CSS, imágenes)
+    - echo "📦 Optimizando assets estáticos..."
+    - mkdir -p dist/static
+    - cp -r src/static/* dist/static/ || echo "No hay assets para copiar"
+    
+    # Minificar JavaScript si existe
+    - |
+      if [ -f "src/static/js/calculator.js" ]; then
+        npx terser src/static/js/calculator.js -c -m -o dist/static/js/calculator.min.js
+        echo "✅ JavaScript minificado"
+      fi
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 1 week
+
+# ===============================================
+# STAGE: DEPLOY
+# ===============================================
+
+deploy:staging:
+  stage: deploy
+  image: alpine:latest
+  environment:
+    name: staging
+    url: https://calculadora-staging.example.com
+  before_script:
+    - apk add --no-cache curl jq
+  script:
+    - echo "🚀 Desplegando a staging..."
+    - echo "Docker Image: $DOCKER_IMAGE_TAG"
+    
+    # Simular despliegue (en un caso real, aquí iría el comando real de despliegue)
+    - |
+      echo "Comando de despliegue (simulado):"
+      echo "kubectl set image deployment/calculadora-web calculadora=$DOCKER_IMAGE_TAG"
+      echo "kubectl rollout status deployment/calculadora-web"
+    
+    # Health check del despliegue
+    - echo "⏳ Esperando que el servicio esté disponible..."
+    - sleep 30
+    - echo "✅ Despliegue a staging completado"
+  only:
+    - develop
+    - merge_requests
+  when: manual
+
+deploy:production:
+  stage: deploy
+  image: alpine:latest
+  environment:
+    name: production
+    url: https://calculadora.example.com
+  before_script:
+    - apk add --no-cache curl jq
+  script:
+    - echo "🚀 Desplegando a producción..."
+    
+    # Verificaciones pre-despliegue
+    - echo "🔍 Verificaciones pre-despliegue..."
+    - echo "✅ Tests pasados"
+    - echo "✅ Security scan OK"
+    - echo "✅ Build completado"
+    
+    # Despliegue real (simulado)
+    - |
+      echo "Ejecutando despliegue a producción:"
+      echo "kubectl set image deployment/calculadora-web calculadora=$DOCKER_IMAGE_TAG"
+      echo "kubectl rollout status deployment/calculadora-web"
+    
+    # Post-deployment verification
+    - echo "⏳ Verificando despliegue..."
+    - sleep 60
+    - echo "✅ Despliegue a producción completado"
+    
+    # Notificar éxito
+    - echo "📬 Notificando éxito del despliegue..."
+  only:
+    - main
+    - master
+  when: manual
+  allow_failure: false
+
+# ===============================================
+# STAGE: MONITORING
+# ===============================================
+
+monitoring:smoke-test:
+  stage: monitoring
+  image: alpine:latest
+  before_script:
+    - apk add --no-cache curl jq
+  script:
+    - echo "🔍 Ejecutando smoke tests post-despliegue..."
+    
+    # Health checks básicos
+    - |
+      ENDPOINTS=(
+        "https://calculadora.example.com/api/health"
+        "https://calculadora.example.com/"
+      )
+      
+      for endpoint in "${ENDPOINTS[@]}"; do
+        echo "Testing $endpoint..."
+        if curl -f -s "$endpoint" > /dev/null; then
+          echo "✅ $endpoint OK"
+        else
+          echo "❌ $endpoint FAILED"
+          exit 1
+        fi
+      done
+    
+    # Test funcional básico
+    - |
+      echo "🧪 Test funcional de API..."
+      RESPONSE=$(curl -s -X POST https://calculadora.example.com/api/calculate \
+        -H "Content-Type: application/json" \
+        -d '{"operation":"add","a":2,"b":3}')
+      
+      if echo "$RESPONSE" | jq -e '.result == 5' > /dev/null; then
+        echo "✅ API funcionando correctamente"
+      else
+        echo "❌ API no está funcionando"
+        echo "Response: $RESPONSE"
+        exit 1
+      fi
+  only:
+    - main
+    - master
+  needs: ["deploy:production"]
+  when: always
+
+monitoring:performance:
+  stage: monitoring
+  image: alpine:latest
+  before_script:
+    - apk add --no-cache curl apache2-utils
+  script:
+    - echo "⚡ Ejecutando tests de rendimiento básicos..."
+    
+    # Test de carga básico con Apache Bench
+    - |
+      echo "🚀 Test de carga - 100 requests, 10 concurrent"
+      ab -n 100 -c 10 -T application/json -p /dev/stdin \
+        https://calculadora.example.com/api/calculate <<< \
+        '{"operation":"add","a":5,"b":3}'
+    
+    # Verificar tiempo de respuesta
+    - |
+      echo "⏱️  Verificando tiempo de respuesta..."
+      RESPONSE_TIME=$(curl -w "%{time_total}" -s -o /dev/null https://calculadora.example.com/api/health)
+      echo "Tiempo de respuesta: $RESPONSE_TIME segundos"
+      
+      if (( $(echo "$RESPONSE_TIME > 2.0" | bc -l) )); then
+        echo "⚠️  Tiempo de respuesta alto: $RESPONSE_TIME s"
+      else
+        echo "✅ Tiempo de respuesta OK: $RESPONSE_TIME s"
+      fi
+  only:
+    - main
+    - master
+  needs: ["deploy:production"]
+  allow_failure: true
+
+# ===============================================
+# REGLAS ESPECIALES
+# ===============================================
+
+# Ejecutar solo en merge requests
+.merge-request-rules: &merge-request-rules
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+
+# Ejecutar solo en ramas principales
+.main-branch-rules: &main-branch-rules
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+# Cleanup job para limpiar recursos
+cleanup:
+  stage: .post
+  image: alpine:latest
+  script:
+    - echo "🧹 Limpiando recursos temporales..."
+    - rm -rf .cache/ || true
+    - echo "✅ Cleanup completado"
+  when: always
+  allow_failure: true

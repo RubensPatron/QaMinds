@@ -1,0 +1,771 @@
+{% extends "base.html" %}
+
+{% block title %}Historial de Cálculos{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Header Section -->
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="text-white mb-1">
+                    <i class="fas fa-history me-2"></i>
+                    Historial de Cálculos
+                </h2>
+                <p class="text-white-50 mb-0">
+                    Todas tus operaciones matemáticas guardadas
+                </p>
+            </div>
+            
+            <div class="d-flex gap-2">
+                <a href="/" class="btn btn-outline-primary">
+                    <i class="fas fa-calculator me-1"></i>
+                    Nueva Operación
+                </a>
+                
+                <button id="export-btn" class="btn btn-outline-success" onclick="exportHistory()">
+                    <i class="fas fa-download me-1"></i>
+                    Exportar
+                </button>
+                
+                <button id="clear-all-btn" class="btn btn-outline-danger" onclick="clearAllHistory()">
+                    <i class="fas fa-trash me-1"></i>
+                    Limpiar Todo
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Filters Section -->
+    <div class="col-lg-3">
+        <div class="card bg-dark text-white mb-4">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="fas fa-filter me-2"></i>
+                    Filtros
+                </h5>
+                
+                <!-- Date Filter -->
+                <div class="mb-3">
+                    <label for="date-filter" class="form-label small">Fecha:</label>
+                    <select id="date-filter" class="form-select form-select-sm bg-dark text-white" onchange="filterHistory()">
+                        <option value="all">Todas las fechas</option>
+                        <option value="today">Hoy</option>
+                        <option value="week">Esta semana</option>
+                        <option value="month">Este mes</option>
+                    </select>
+                </div>
+                
+                <!-- Operation Filter -->
+                <div class="mb-3">
+                    <label for="operation-filter" class="form-label small">Operación:</label>
+                    <select id="operation-filter" class="form-select form-select-sm bg-dark text-white" onchange="filterHistory()">
+                        <option value="all">Todas</option>
+                        <option value="add">Suma (+)</option>
+                        <option value="subtract">Resta (-)</option>
+                        <option value="multiply">Multiplicación (×)</option>
+                        <option value="divide">División (÷)</option>
+                        <option value="power">Potencia (^)</option>
+                        <option value="square_root">Raíz (√)</option>
+                        <option value="percentage">Porcentaje (%)</option>
+                    </select>
+                </div>
+                
+                <!-- Search -->
+                <div class="mb-3">
+                    <label for="search-filter" class="form-label small">Buscar:</label>
+                    <input type="text" id="search-filter" class="form-control form-control-sm bg-dark text-white" 
+                           placeholder="Buscar operación..." onkeyup="filterHistory()">
+                </div>
+                
+                <!-- Clear Filters -->
+                <button class="btn btn-outline-secondary btn-sm w-100" onclick="clearFilters()">
+                    <i class="fas fa-eraser me-1"></i>
+                    Limpiar Filtros
+                </button>
+            </div>
+        </div>
+        
+        <!-- Statistics -->
+        <div class="card bg-dark text-white">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="fas fa-chart-bar me-2"></i>
+                    Estadísticas
+                </h5>
+                <div id="stats-container">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-white-50">Total operaciones:</span>
+                        <span id="total-operations">0</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-white-50">Operación más usada:</span>
+                        <span id="most-used-operation">N/A</span>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span class="text-white-50">Último cálculo:</span>
+                        <span id="last-calculation">N/A</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- History List Section -->
+    <div class="col-lg-9">
+        <!-- Loading Indicator -->
+        <div id="loading-indicator" class="text-center py-4">
+            <i class="fas fa-spinner fa-spin fa-2x text-white-50"></i>
+            <p class="text-white-50 mt-2">Cargando historial...</p>
+        </div>
+        
+        <!-- No Results -->
+        <div id="no-results" class="text-center py-5" style="display: none;">
+            <i class="fas fa-search fa-3x text-white-50 mb-3"></i>
+            <h4 class="text-white-50">No se encontraron resultados</h4>
+            <p class="text-white-50">Intenta ajustar los filtros o realizar una nueva operación</p>
+            <a href="/" class="btn btn-primary">
+                <i class="fas fa-plus me-1"></i>
+                Nueva Operación
+            </a>
+        </div>
+        
+        <!-- History Items -->
+        <div id="history-list">
+            <!-- History items will be loaded here by JavaScript -->
+        </div>
+        
+        <!-- Pagination -->
+        <nav aria-label="Paginación del historial" class="mt-4">
+            <ul id="pagination" class="pagination pagination-dark justify-content-center">
+                <!-- Pagination will be generated by JavaScript -->
+            </ul>
+        </nav>
+    </div>
+</div>
+
+<!-- Modals -->
+
+<!-- Confirm Clear Modal -->
+<div class="modal fade" id="confirmClearModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content bg-dark text-white">
+            <div class="modal-header border-danger">
+                <h5 class="modal-title text-danger">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    Confirmar Eliminación
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>¿Estás seguro de que quieres eliminar todo el historial?</p>
+                <p class="text-warning small">
+                    <i class="fas fa-warning me-1"></i>
+                    Esta acción no se puede deshacer.
+                </p>
+            </div>
+            <div class="modal-footer border-secondary">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                    Cancelar
+                </button>
+                <button type="button" class="btn btn-danger" onclick="confirmClearHistory()">
+                    <i class="fas fa-trash me-1"></i>
+                    Eliminar Todo
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Operation Detail Modal -->
+<div class="modal fade" id="operationDetailModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content bg-dark text-white">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-info-circle me-2"></i>
+                    Detalle de Operación
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div id="operation-detail-content">
+                    <!-- Content will be loaded by JavaScript -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-primary" onclick="useResult()">
+                    <i class="fas fa-arrow-right me-1"></i>
+                    Usar Resultado
+                </button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// History Management Class
+class HistoryManager {
+    constructor() {
+        this.fullHistory = [];
+        this.filteredHistory = [];
+        this.currentPage = 1;
+        this.itemsPerPage = 10;
+        this.selectedOperation = null;
+        
+        this.loadHistory();
+    }
+    
+    async loadHistory() {
+        try {
+            const response = await fetch('/api/history');
+            const data = await response.json();
+            
+            if (response.ok) {
+                this.fullHistory = data.history || [];
+                this.filteredHistory = [...this.fullHistory];
+                this.renderHistory();
+                this.updateStats();
+            } else {
+                throw new Error(data.error || 'Error cargando historial');
+            }
+        } catch (error) {
+            console.error('Error cargando historial:', error);
+            this.showError('Error cargando el historial');
+        } finally {
+            document.getElementById('loading-indicator').style.display = 'none';
+        }
+    }
+    
+    renderHistory() {
+        const historyList = document.getElementById('history-list');
+        const noResults = document.getElementById('no-results');
+        
+        if (this.filteredHistory.length === 0) {
+            historyList.style.display = 'none';
+            noResults.style.display = 'block';
+            return;
+        }
+        
+        noResults.style.display = 'none';
+        historyList.style.display = 'block';
+        
+        // Calculate pagination
+        const totalPages = Math.ceil(this.filteredHistory.length / this.itemsPerPage);
+        const startIndex = (this.currentPage - 1) * this.itemsPerPage;
+        const endIndex = startIndex + this.itemsPerPage;
+        const currentItems = this.filteredHistory.slice(startIndex, endIndex);
+        
+        // Render items
+        historyList.innerHTML = currentItems.map((item, index) => this.renderHistoryItem(item, startIndex + index)).join('');
+        
+        // Render pagination
+        this.renderPagination(totalPages);
+    }
+    
+    renderHistoryItem(item, index) {
+        const date = new Date(item.timestamp);
+        const operationSymbol = this.getOperationSymbol(item.type);
+        
+        return `
+            <div class="card bg-dark text-white mb-3 history-card" data-index="${index}">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center">
+                                <div class="operation-icon me-3">
+                                    <i class="fas ${this.getOperationIcon(item.type)} text-primary"></i>
+                                </div>
+                                <div>
+                                    <h5 class="mb-1">${item.operation || 'Operación'}</h5>
+                                    <small class="text-white-50">
+                                        ${operationSymbol} ${item.type || 'Cálculo'}
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-3 text-md-center">
+                            <div class="result-display">
+                                <span class="fs-4 text-success">${item.result}</span>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-3 text-md-end">
+                            <div class="timestamp mb-2">
+                                <small class="text-white-50">
+                                    <i class="fas fa-clock me-1"></i>
+                                    ${this.formatDate(date)}
+                                </small>
+                            </div>
+                            <div class="actions">
+                                <button class="btn btn-outline-primary btn-sm me-1" 
+                                        onclick="historyManager.useOperation(${index})"
+                                        title="Usar resultado">
+                                    <i class="fas fa-arrow-right"></i>
+                                </button>
+                                <button class="btn btn-outline-info btn-sm me-1" 
+                                        onclick="historyManager.showDetails(${index})"
+                                        title="Ver detalles">
+                                    <i class="fas fa-info"></i>
+                                </button>
+                                <button class="btn btn-outline-danger btn-sm" 
+                                        onclick="historyManager.deleteOperation(${index})"
+                                        title="Eliminar">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+    
+    renderPagination(totalPages) {
+        const pagination = document.getElementById('pagination');
+        
+        if (totalPages <= 1) {
+            pagination.innerHTML = '';
+            return;
+        }
+        
+        let paginationHTML = '';
+        
+        // Previous button
+        paginationHTML += `
+            <li class="page-item ${this.currentPage === 1 ? 'disabled' : ''}">
+                <button class="page-link bg-dark text-white border-secondary" 
+                        onclick="historyManager.changePage(${this.currentPage - 1})"
+                        ${this.currentPage === 1 ? 'disabled' : ''}>
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+            </li>
+        `;
+        
+        // Page numbers
+        for (let i = 1; i <= totalPages; i++) {
+            if (i === 1 || i === totalPages || (i >= this.currentPage - 2 && i <= this.currentPage + 2)) {
+                paginationHTML += `
+                    <li class="page-item ${i === this.currentPage ? 'active' : ''}">
+                        <button class="page-link ${i === this.currentPage ? 'bg-primary border-primary' : 'bg-dark text-white border-secondary'}" 
+                                onclick="historyManager.changePage(${i})">
+                            ${i}
+                        </button>
+                    </li>
+                `;
+            } else if (i === this.currentPage - 3 || i === this.currentPage + 3) {
+                paginationHTML += `
+                    <li class="page-item disabled">
+                        <span class="page-link bg-dark text-white-50 border-secondary">...</span>
+                    </li>
+                `;
+            }
+        }
+        
+        // Next button
+        paginationHTML += `
+            <li class="page-item ${this.currentPage === totalPages ? 'disabled' : ''}">
+                <button class="page-link bg-dark text-white border-secondary" 
+                        onclick="historyManager.changePage(${this.currentPage + 1})"
+                        ${this.currentPage === totalPages ? 'disabled' : ''}>
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </li>
+        `;
+        
+        pagination.innerHTML = paginationHTML;
+    }
+    
+    changePage(page) {
+        const totalPages = Math.ceil(this.filteredHistory.length / this.itemsPerPage);
+        if (page >= 1 && page <= totalPages) {
+            this.currentPage = page;
+            this.renderHistory();
+        }
+    }
+    
+    filterHistory() {
+        const dateFilter = document.getElementById('date-filter').value;
+        const operationFilter = document.getElementById('operation-filter').value;
+        const searchFilter = document.getElementById('search-filter').value.toLowerCase();
+        
+        this.filteredHistory = this.fullHistory.filter(item => {
+            // Date filter
+            if (dateFilter !== 'all') {
+                const itemDate = new Date(item.timestamp);
+                const now = new Date();
+                
+                if (dateFilter === 'today') {
+                    if (!this.isSameDay(itemDate, now)) return false;
+                } else if (dateFilter === 'week') {
+                    const weekAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+                    if (itemDate < weekAgo) return false;
+                } else if (dateFilter === 'month') {
+                    const monthAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
+                    if (itemDate < monthAgo) return false;
+                }
+            }
+            
+            // Operation filter
+            if (operationFilter !== 'all' && item.type !== operationFilter) {
+                return false;
+            }
+            
+            // Search filter
+            if (searchFilter) {
+                const searchText = `${item.operation} ${item.result} ${item.type}`.toLowerCase();
+                if (!searchText.includes(searchFilter)) return false;
+            }
+            
+            return true;
+        });
+        
+        this.currentPage = 1;
+        this.renderHistory();
+        this.updateStats();
+    }
+    
+    clearFilters() {
+        document.getElementById('date-filter').value = 'all';
+        document.getElementById('operation-filter').value = 'all';
+        document.getElementById('search-filter').value = '';
+        this.filterHistory();
+    }
+    
+    updateStats() {
+        // Total operations
+        document.getElementById('total-operations').textContent = this.filteredHistory.length;
+        
+        // Most used operation
+        const operationCounts = {};
+        this.filteredHistory.forEach(item => {
+            operationCounts[item.type] = (operationCounts[item.type] || 0) + 1;
+        });
+        
+        const mostUsed = Object.keys(operationCounts).reduce((a, b) => 
+            operationCounts[a] > operationCounts[b] ? a : b, 'N/A'
+        );
+        
+        document.getElementById('most-used-operation').textContent = 
+            mostUsed !== 'N/A' ? this.getOperationSymbol(mostUsed) : 'N/A';
+        
+        // Last calculation
+        const lastCalc = this.filteredHistory[0];
+        document.getElementById('last-calculation').textContent = 
+            lastCalc ? this.formatDate(new Date(lastCalc.timestamp)) : 'N/A';
+    }
+    
+    useOperation(index) {
+        const operation = this.filteredHistory[index];
+        if (operation) {
+            // Redirect to calculator with the result
+            sessionStorage.setItem('calculatorValue', operation.result);
+            window.location.href = '/';
+        }
+    }
+    
+    showDetails(index) {
+        const operation = this.filteredHistory[index];
+        if (operation) {
+            this.selectedOperation = operation;
+            const content = document.getElementById('operation-detail-content');
+            
+            content.innerHTML = `
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6 class="text-primary">Operación</h6>
+                        <p class="fs-4">${operation.operation}</p>
+                        
+                        <h6 class="text-primary mt-3">Tipo</h6>
+                        <p>
+                            <i class="fas ${this.getOperationIcon(operation.type)} me-2"></i>
+                            ${this.getOperationName(operation.type)}
+                        </p>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <h6 class="text-primary">Resultado</h6>
+                        <p class="fs-2 text-success">${operation.result}</p>
+                        
+                        <h6 class="text-primary mt-3">Fecha y Hora</h6>
+                        <p>
+                            <i class="fas fa-calendar me-2"></i>
+                            ${this.formatFullDate(new Date(operation.timestamp))}
+                        </p>
+                    </div>
+                </div>
+                
+                <hr class="border-secondary">
+                
+                <div class="row">
+                    <div class="col-12">
+                        <h6 class="text-primary">Información Adicional</h6>
+                        <ul class="list-unstyled">
+                            <li><strong>ID:</strong> ${operation.id || 'N/A'}</li>
+                            <li><strong>Duración:</strong> ${operation.duration || 'N/A'} ms</li>
+                            <li><strong>Precisión:</strong> ${operation.precision || 'Estándar'}</li>
+                        </ul>
+                    </div>
+                </div>
+            `;
+            
+            const modal = new bootstrap.Modal(document.getElementById('operationDetailModal'));
+            modal.show();
+        }
+    }
+    
+    async deleteOperation(index) {
+        const operation = this.filteredHistory[index];
+        if (operation && confirm('¿Estás seguro de que quieres eliminar esta operación?')) {
+            try {
+                // In a real app, you'd send DELETE request to API
+                // For now, just remove from local array
+                this.fullHistory = this.fullHistory.filter(item => item !== operation);
+                this.filterHistory();
+                
+                this.showSuccess('Operación eliminada correctamente');
+            } catch (error) {
+                this.showError('Error eliminando la operación');
+            }
+        }
+    }
+    
+    // Helper methods
+    getOperationSymbol(type) {
+        const symbols = {
+            'add': '+',
+            'subtract': '-',
+            'multiply': '×',
+            'divide': '÷',
+            'power': '^',
+            'square_root': '√',
+            'percentage': '%'
+        };
+        return symbols[type] || '?';
+    }
+    
+    getOperationIcon(type) {
+        const icons = {
+            'add': 'fa-plus',
+            'subtract': 'fa-minus',
+            'multiply': 'fa-times',
+            'divide': 'fa-divide',
+            'power': 'fa-superscript',
+            'square_root': 'fa-square-root-alt',
+            'percentage': 'fa-percent'
+        };
+        return icons[type] || 'fa-calculator';
+    }
+    
+    getOperationName(type) {
+        const names = {
+            'add': 'Suma',
+            'subtract': 'Resta',
+            'multiply': 'Multiplicación',
+            'divide': 'División',
+            'power': 'Potencia',
+            'square_root': 'Raíz Cuadrada',
+            'percentage': 'Porcentaje'
+        };
+        return names[type] || 'Operación';
+    }
+    
+    formatDate(date) {
+        const now = new Date();
+        const diffMs = now - date;
+        const diffMins = Math.floor(diffMs / (1000 * 60));
+        
+        if (diffMins < 1) return 'Ahora mismo';
+        if (diffMins < 60) return `Hace ${diffMins} min`;
+        if (diffMins < 1440) return `Hace ${Math.floor(diffMins / 60)} h`;
+        
+        return date.toLocaleDateString('es-ES', {
+            day: '2-digit',
+            month: '2-digit',
+            year: 'numeric'
+        });
+    }
+    
+    formatFullDate(date) {
+        return date.toLocaleDateString('es-ES', {
+            weekday: 'long',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit'
+        });
+    }
+    
+    isSameDay(date1, date2) {
+        return date1.getFullYear() === date2.getFullYear() &&
+               date1.getMonth() === date2.getMonth() &&
+               date1.getDate() === date2.getDate();
+    }
+    
+    showSuccess(message) {
+        // Use same toast system as calculator
+        this.showToast(message, 'success');
+    }
+    
+    showError(message) {
+        // Use same toast system as calculator
+        this.showToast(message, 'error');
+    }
+    
+    showToast(message, type) {
+        // Create toast notification (similar to calculator.js)
+        const toastContainer = document.getElementById('toast-container') || this.createToastContainer();
+        
+        const toast = document.createElement('div');
+        toast.className = `toast align-items-center text-white bg-${this.getBootstrapColor(type)} border-0`;
+        toast.setAttribute('role', 'alert');
+        
+        toast.innerHTML = `
+            <div class="d-flex">
+                <div class="toast-body">
+                    <i class="fas ${this.getStatusIcon(type)} me-2"></i>
+                    ${message}
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+        `;
+        
+        toastContainer.appendChild(toast);
+        
+        const bsToast = new bootstrap.Toast(toast, {
+            autohide: true,
+            delay: 3000
+        });
+        bsToast.show();
+        
+        toast.addEventListener('hidden.bs.toast', () => {
+            toast.remove();
+        });
+    }
+    
+    createToastContainer() {
+        const container = document.createElement('div');
+        container.id = 'toast-container';
+        container.className = 'toast-container position-fixed top-0 end-0 p-3';
+        document.body.appendChild(container);
+        return container;
+    }
+    
+    getBootstrapColor(type) {
+        const colors = {
+            success: 'success',
+            error: 'danger',
+            warning: 'warning',
+            info: 'info'
+        };
+        return colors[type] || 'info';
+    }
+    
+    getStatusIcon(type) {
+        const icons = {
+            success: 'fa-check-circle',
+            error: 'fa-exclamation-triangle',
+            warning: 'fa-exclamation-circle',
+            info: 'fa-info-circle'
+        };
+        return icons[type] || 'fa-info-circle';
+    }
+}
+
+// Global functions
+let historyManager;
+
+// Initialize when page loads
+document.addEventListener('DOMContentLoaded', function() {
+    historyManager = new HistoryManager();
+});
+
+function filterHistory() {
+    historyManager.filterHistory();
+}
+
+function clearFilters() {
+    historyManager.clearFilters();
+}
+
+function clearAllHistory() {
+    const modal = new bootstrap.Modal(document.getElementById('confirmClearModal'));
+    modal.show();
+}
+
+async function confirmClearHistory() {
+    try {
+        const response = await fetch('/api/history', {
+            method: 'DELETE'
+        });
+        
+        if (response.ok) {
+            historyManager.fullHistory = [];
+            historyManager.filteredHistory = [];
+            historyManager.renderHistory();
+            historyManager.updateStats();
+            
+            historyManager.showSuccess('Historial eliminado correctamente');
+        } else {
+            throw new Error('Error eliminando historial');
+        }
+    } catch (error) {
+        historyManager.showError('Error eliminando el historial');
+    }
+    
+    // Close modal
+    const modal = bootstrap.Modal.getInstance(document.getElementById('confirmClearModal'));
+    modal.hide();
+}
+
+function exportHistory() {
+    try {
+        const data = historyManager.filteredHistory;
+        const csv = this.convertToCSV(data);
+        const blob = new Blob([csv], { type: 'text/csv' });
+        const url = window.URL.createObjectURL(blob);
+        
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `historial_calculadora_${new Date().toISOString().split('T')[0]}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        window.URL.revokeObjectURL(url);
+        
+        historyManager.showSuccess('Historial exportado correctamente');
+    } catch (error) {
+        historyManager.showError('Error exportando el historial');
+    }
+}
+
+function convertToCSV(data) {
+    const headers = ['Operación', 'Resultado', 'Tipo', 'Fecha'];
+    const rows = data.map(item => [
+        `"${item.operation}"`,
+        item.result,
+        item.type,
+        new Date(item.timestamp).toLocaleString('es-ES')
+    ]);
+    
+    return [headers.join(','), ...rows.map(row => row.join(','))].join('\n');
+}
+
+function useResult() {
+    if (historyManager.selectedOperation) {
+        sessionStorage.setItem('calculatorValue', historyManager.selectedOperation.result);
+        window.location.href = '/';
+    }
+}
+</script>
+{% endblock %}

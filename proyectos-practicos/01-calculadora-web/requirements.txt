@@ -1,0 +1,58 @@
+# Calculadora Web - Dependencias del Proyecto
+
+# ===== WEB FRAMEWORK =====
+Flask>=2.3.0
+Werkzeug>=2.3.0
+
+# ===== TESTING =====
+# Unit testing
+pytest>=7.4.0
+pytest-cov>=4.1.0
+pytest-flask>=1.2.0
+
+# BDD Testing
+behave>=1.2.6
+
+# Web testing
+selenium>=4.0.0
+webdriver-manager>=3.8.0
+
+# API testing
+requests>=2.28.0
+requests-mock>=1.9.0
+
+# ===== DEVELOPMENT =====
+# Code quality
+black>=22.0.0
+flake8>=5.0.0
+mypy>=0.991
+isort>=5.10.0
+
+# Development tools
+python-dotenv>=0.20.0
+watchdog>=2.1.9  # Para auto-reload
+
+# ===== PRODUCTION =====
+# WSGI server
+gunicorn>=20.1.0
+
+# Monitoring
+sentry-sdk[flask]>=1.9.0
+
+# ===== SECURITY =====
+bandit>=1.7.0
+safety>=2.2.0
+
+# ===== UTILITIES =====
+# Date/time handling
+python-dateutil>=2.8.0
+
+# Configuration
+click>=8.1.0
+
+# JSON handling
+jsonschema>=4.17.0
+
+# ===== TYPE HINTS =====
+types-Flask>=1.1.6
+types-requests>=2.28.0
