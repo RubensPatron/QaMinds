@@ -70,9 +70,9 @@ validate:structure:
     - |
       for module in 01-python-basico 02-ambientes-virtuales 02.5-pre-commit-y-linting 03-pip-y-paquetes 04-behave-bdd 05-git-basico 06-gitlab-cicd 07-appium-mobile-testing 08-android-studio; do
         echo "Validando módulo: $module"
-        test -f "$module/README.md" || (echo "❌ Falta README.md en $module" && exit 1)
-        test -f "$module/init_module.py" || (echo "❌ Falta init_module.py en $module" && exit 1)
-        echo "✅ $module validado"
+        test -f "$module/README.md" || (echo "[ERROR] Falta README.md en $module" && exit 1)
+        test -f "$module/init_module.py" || (echo "[ERROR] Falta init_module.py en $module" && exit 1)
+        echo "[OK] $module validado"
       done
   artifacts:
     reports:
@@ -92,15 +92,15 @@ lint:python:
     - pip install --upgrade pip
     - pip install black flake8 isort mypy pylint bandit safety
   script:
-    - echo "🐍 Linting Python..."
+    - echo "[PYTHON] Linting Python..."
     
     # Black - formateo
     - echo "Verificando formateo con Black..."
-    - black --check --diff --line-length=88 . || (echo "❌ Archivos no formateados. Ejecuta: black ." && exit 1)
+    - black --check --diff --line-length=88 . || (echo "[ERROR] Archivos no formateados. Ejecuta: black ." && exit 1)
     
     # isort - imports
     - echo "Verificando imports con isort..."
-    - isort --check-only --diff --profile black --line-length=88 . || (echo "❌ Imports desordenados. Ejecuta: isort ." && exit 1)
+    - isort --check-only --diff --profile black --line-length=88 . || (echo "[ERROR] Imports desordenados. Ejecuta: isort ." && exit 1)
     
     # flake8 - style guide
     - echo "Verificando estilo con flake8..."
@@ -129,7 +129,7 @@ lint:javascript:
   before_script:
     - npm install -g eslint @eslint/js
   script:
-    - echo "📜 Linting JavaScript..."
+    - echo "[JS] Linting JavaScript..."
     - |
       # Crear configuración ESLint básica si no existe
       if [ ! -f ".eslintrc.js" ]; then
@@ -166,7 +166,7 @@ lint:markdown:
   before_script:
     - npm install -g markdownlint-cli2
   script:
-    - echo "📝 Linting Markdown..."
+    - echo "[MD] Linting Markdown..."
     - |
       # Crear configuración markdownlint
       cat > .markdownlint.json << 'EOF'
@@ -193,7 +193,7 @@ test:unit:
     - pip install --upgrade pip
     - pip install -r requirements-master.txt
   script:
-    - echo "🧪 Ejecutando tests unitarios..."
+    - echo "[TEST] Ejecutando tests unitarios..."
     - |
       # Tests en cada módulo que tenga tests
       for module in $(find . -name "test_*.py" -o -name "*_test.py" | xargs -r dirname | sort | uniq); do
@@ -222,7 +222,7 @@ test:bdd:
     - echo "deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main" > /etc/apt/sources.list.d/google-chrome.list
     - apt-get update && apt-get install -y google-chrome-stable
   script:
-    - echo "🥒 Ejecutando tests BDD con Behave..."
+    - echo "[BDD] Ejecutando tests BDD con Behave..."
     - |
       # Tests BDD en módulos que tengan features
       for module in $(find . -name "*.feature" | xargs -r dirname | sort | uniq); do
@@ -248,7 +248,7 @@ test:modules:
     - pip install --upgrade pip
     - pip install -r requirements-master.txt
   script:
-    - echo "🎓 Verificando completitud de módulos..."
+    - echo "[MODULE] Verificando completitud de módulos..."
     - |
       # Ejecutar scripts de verificación de cada módulo
       for module in 01-python-basico 02-ambientes-virtuales 02.5-pre-commit-y-linting 03-pip-y-paquetes 04-behave-bdd 05-git-basico 06-gitlab-cicd 07-appium-mobile-testing 08-android-studio; do
@@ -271,7 +271,7 @@ security:dependency-scan:
   before_script:
     - pip install safety pip-audit
   script:
-    - echo "🔍 Escaneando dependencias por vulnerabilidades..."
+    - echo "[SEARCH] Escaneando dependencias por vulnerabilidades..."
     - safety check --json --output safety-report.json || echo "Safety scan completed"
     - pip-audit --format=json --output=pip-audit-report.json || echo "Pip-audit scan completed"
     - pip-audit --format=cyclonedx --output=sbom.json || echo "SBOM generated"
@@ -290,7 +290,7 @@ security:license-scan:
   before_script:
     - pip install pip-licenses
   script:
-    - echo "📜 Verificando licencias de dependencias..."
+    - echo "[JS] Verificando licencias de dependencias..."
     - pip install -r requirements-master.txt
     - pip-licenses --format=json --output-file=licenses.json
     - pip-licenses --summary
@@ -307,7 +307,7 @@ security:bandit:
     - source venv/bin/activate
     - pip install bandit[toml]
   script:
-    - echo "🔒 Análisis de seguridad con Bandit..."
+    - echo "[SECURITY] Análisis de seguridad con Bandit..."
     - bandit -r . -f json -o bandit-report.json --skip B101 || echo "Bandit analysis completed"
     - bandit -r . -f txt --skip B101 || echo "Bandit text report generated"
   artifacts:
@@ -324,7 +324,7 @@ security:safety:
     - source venv/bin/activate
     - pip install safety
   script:
-    - echo "🛡️ Verificando vulnerabilidades en dependencias..."
+    - echo "[PROTECT] Verificando vulnerabilidades en dependencias..."
     - safety check --json --output safety-report.json || echo "Safety check completed"
     - safety check || echo "Safety check text report generated"
   artifacts:
@@ -405,7 +405,7 @@ build:package:
     - source venv/bin/activate
     - pip install --upgrade pip build wheel setuptools
   script:
-    - echo "📦 Empaquetando distribución del curso..."
+    - echo "[BUILD] Empaquetando distribución del curso..."
     - |
       # Crear setup.py dinámico
       cat > setup.py << 'EOF'
@@ -431,7 +431,7 @@ build:package:
       EOF
     
     - python -m build
-    - echo "✅ Paquete distribuible creado"
+    - echo "[OK] Paquete distribuible creado"
   artifacts:
     paths:
       - dist/
@@ -456,7 +456,7 @@ integration:modules:
     - pip install --upgrade pip
     - pip install -r requirements-master.txt
   script:
-    - echo "🧪 Tests de integración en Python $PYTHON_VERSION..."
+    - echo "[TEST] Tests de integración en Python $PYTHON_VERSION..."
     - |
       # Test de compatibilidad entre módulos
       echo "Probando compatibilidad entre módulos..."
@@ -490,7 +490,7 @@ integration:modules:
                   except Exception as e:
                       print(f'Error in {module_path}: {e}')
       
-      print(f'✅ {modules_ok} módulos verificados')
+      print(f'[OK] {modules_ok} módulos verificados')
       "
   allow_failure: true
   rules:
@@ -508,7 +508,7 @@ integration:end-to-end:
     - pip install -r requirements-master.txt
     - pip install requests selenium
   script:
-    - echo "🎯 Tests end-to-end del curso completo..."
+    - echo "[TARGET] Tests end-to-end del curso completo..."
     - |
       # Simular flujo completo de estudiante
       echo "Simulando setup inicial de estudiante..."
@@ -529,9 +529,9 @@ integration:end-to-end:
           try:
               result = subprocess.run([sys.executable, script, '--help'], 
                                     capture_output=True, text=True, timeout=10)
-              print(f'✅ {script}: OK')
+              print(f'[OK] {script}: OK')
           except Exception as e:
-              print(f'⚠️ {script}: {e}')
+              print(f'[WARNING] {script}: {e}')
       "
   artifacts:
     when: always
@@ -547,14 +547,14 @@ integration:end-to-end:
 docs:check:
   stage: documentation
   script:
-    - echo "📚 Verificando documentación..."
+    - echo "[DOCS] Verificando documentación..."
     - |
       # Verificar que todos los READMEs tengan contenido mínimo
       for readme in $(find . -name "README.md"); do
         if [ $(wc -l < "$readme") -lt 10 ]; then
-          echo "⚠️ README muy corto: $readme"
+          echo "[WARNING] README muy corto: $readme"
         else
-          echo "✅ README válido: $readme"
+          echo "[OK] README válido: $readme"
         fi
       done
     
@@ -563,7 +563,7 @@ docs:check:
       echo "Verificando enlaces en documentación..."
       find . -name "*.md" -exec grep -l "http" {} \; | head -5 | xargs -r echo "Archivos con enlaces encontrados:"
     
-    - echo "✅ Verificación de documentación completada"
+    - echo "[OK] Verificación de documentación completada"
   allow_failure: true
 
 docs:spelling:
@@ -572,7 +572,7 @@ docs:spelling:
   before_script:
     - npm install -g cspell
   script:
-    - echo "📝 Verificando ortografía en documentación..."
+    - echo "[MD] Verificando ortografía en documentación..."
     - |
       # Crear diccionario básico para español/inglés técnico
       cat > cspell.json << 'EOF'
@@ -604,7 +604,7 @@ validate:final:
     - pip install --upgrade pip
     - pip install -r requirements-master.txt
   script:
-    - echo "🎉 Validación final del curso..."
+    - echo "[SUCCESS] Validación final del curso..."
     - echo "Verificando que init_module.py funciona en cada módulo..."
     - |
       for module in 01-python-basico 02-ambientes-virtuales 02.5-pre-commit-y-linting 03-pip-y-paquetes 04-behave-bdd 05-git-basico 06-gitlab-cicd 07-appium-mobile-testing 08-android-studio proyectos-practicos; do
@@ -615,7 +615,7 @@ validate:final:
           cd "$CI_PROJECT_DIR"
         fi
       done
-    - echo "✅ Curso Python v2.1.0 validado completamente"
+    - echo "[OK] Curso Python v2.1.0 validado completamente"
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
@@ -628,25 +628,25 @@ validate:final:
 mr:quality-gate:
   stage: validate
   script:
-    - echo "🚦 Quality Gate avanzado para Merge Request..."
+    - echo "[GATE] Quality Gate avanzado para Merge Request..."
     - echo "MR Title: $CI_MERGE_REQUEST_TITLE"
     - echo "Source Branch: $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME"
     - echo "Target Branch: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME"
     
     # Verificar que el título del MR siga conventional commits
-    - echo "$CI_MERGE_REQUEST_TITLE" | grep -E "^(feat|fix|docs|style|refactor|test|chore|perf|ci|revert|wip|module)(\(.+\))?: .+" || (echo "❌ MR title debe seguir conventional commits" && exit 1)
+    - echo "$CI_MERGE_REQUEST_TITLE" | grep -E "^(feat|fix|docs|style|refactor|test|chore|perf|ci|revert|wip|module)(\(.+\))?: .+" || (echo "[ERROR] MR title debe seguir conventional commits" && exit 1)
     
     # Verificar que no sea push directo a main
     - |
       if [ "$CI_MERGE_REQUEST_TARGET_BRANCH_NAME" = "main" ] && [ "$CI_PIPELINE_SOURCE" != "merge_request_event" ]; then
-        echo "❌ Push directo a main no permitido. Usa Merge Request."
+        echo "[ERROR] Push directo a main no permitido. Usa Merge Request."
         exit 1
       fi
     
     # Verificar que la branch source tenga un nombre válido
     - |
       if ! echo "$CI_MERGE_REQUEST_SOURCE_BRANCH_NAME" | grep -E "^(feature|hotfix|bugfix|release|docs|refactor|test|chore)\/[a-z0-9-]+$" > /dev/null; then
-        echo "⚠️ Branch name should follow pattern: type/description"
+        echo "[WARNING] Branch name should follow pattern: type/description"
         echo "Allowed: feature/, hotfix/, bugfix/, release/, docs/, refactor/, test/, chore/"
         echo "Current branch: $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME"
       fi
@@ -654,10 +654,10 @@ mr:quality-gate:
     # Verificar que el MR tenga descripción
     - |
       if [ -z "$CI_MERGE_REQUEST_DESCRIPTION" ]; then
-        echo "⚠️ MR description está vacía. Se recomienda agregar descripción."
+        echo "[WARNING] MR description está vacía. Se recomienda agregar descripción."
       fi
     
-    - echo "✅ Quality Gate aprobado"
+    - echo "[OK] Quality Gate aprobado"
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
 
@@ -665,15 +665,15 @@ mr:quality-gate:
 main:protection-check:
   stage: validate
   script:
-    - echo "🛡️ Verificando protección de rama main..."
+    - echo "[PROTECT] Verificando protección de rama main..."
     - |
       if [ "$CI_COMMIT_BRANCH" = "main" ] && [ "$CI_PIPELINE_SOURCE" != "merge_request_event" ]; then
-        echo "❌ DETECCIÓN DE PUSH DIRECTO A MAIN"
+        echo "[ERROR] DETECCIÓN DE PUSH DIRECTO A MAIN"
         echo "Este push debería haber sido rechazado por GitLab."
         echo "Verifica la configuración de protected branches."
         exit 1
       fi
-    - echo "✅ Protección verificada"
+    - echo "[OK] Protección verificada"
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
@@ -682,7 +682,7 @@ main:protection-check:
 mr:critical-files-check:
   stage: validate
   script:
-    - echo "🔍 Verificando cambios en archivos críticos..."
+    - echo "[SEARCH] Verificando cambios en archivos críticos..."
     - |
       # Listar archivos modificados en el MR
       CHANGED_FILES=$(git diff --name-only $CI_MERGE_REQUEST_TARGET_BRANCH_SHA..HEAD)
@@ -693,20 +693,20 @@ mr:critical-files-check:
       CRITICAL_FILES=".gitlab-ci.yml|requirements*.txt|package.json|setup.py|Dockerfile"
       
       if echo "$CHANGED_FILES" | grep -E "$CRITICAL_FILES" > /dev/null; then
-        echo "⚠️  Archivos críticos modificados detectados:"
+        echo "[WARNING]  Archivos críticos modificados detectados:"
         echo "$CHANGED_FILES" | grep -E "$CRITICAL_FILES"
-        echo "🔍 Estos cambios requieren revisión extra cuidadosa."
-        echo "🚨 IMPORTANTE: Code owners deben aprobar estos cambios."
+        echo "[SEARCH] Estos cambios requieren revisión extra cuidadosa."
+        echo "[ALERT] IMPORTANTE: Code owners deben aprobar estos cambios."
       fi
       
       # Verificar que no se agreguen secrets
       if echo "$CHANGED_FILES" | grep -i -E "(secret|password|token|key|credential)" > /dev/null; then
-        echo "🚨 ALERTA: Posibles secrets en nombres de archivo:"
+        echo "[ALERT] ALERTA: Posibles secrets en nombres de archivo:"
         echo "$CHANGED_FILES" | grep -i -E "(secret|password|token|key|credential)"
-        echo "❌ Esto podría ser un problema de seguridad"
+        echo "[ERROR] Esto podría ser un problema de seguridad"
         exit 1
       fi
-    - echo "✅ Verificación de archivos críticos completada"
+    - echo "[OK] Verificación de archivos críticos completada"
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
   allow_failure: false
@@ -715,7 +715,7 @@ mr:critical-files-check:
 deploy:release-notes:
   stage: deploy
   script:
-    - echo "📝 Generando notas de release..."
+    - echo "[MD] Generando notas de release..."
     - |
       # Crear notas de release básicas
       echo "# Release Notes - Curso Python $(date +%Y-%m-%d)" > release-notes.md
@@ -746,7 +746,7 @@ deploy:staging:
     name: staging
     url: https://staging-curso-python.example.com
   script:
-    - echo "🚀 Deployando a staging..."
+    - echo "[DEPLOY] Deployando a staging..."
     - |
       # Simular deployment a staging
       echo "Validando artefactos..."
@@ -766,7 +766,7 @@ deploy:production:
     name: production
     url: https://curso-python.example.com
   script:
-    - echo "🎯 Deployando a producción..."
+    - echo "[TARGET] Deployando a producción..."
     - |
       # Deployment a producción con checks adicionales
       echo "Pre-deployment checks..."
@@ -790,13 +790,13 @@ notify:success:
   before_script:
     - apk add --no-cache curl
   script:
-    - echo "✅ Pipeline completado exitosamente"
+    - echo "[OK] Pipeline completado exitosamente"
     - |
       # Notificación de éxito (ejemplo con webhook genérico)
       curl -X POST "${WEBHOOK_URL}" \
         -H "Content-Type: application/json" \
         -d "{
-          \"text\": \"✅ Pipeline exitoso - Curso Python\",
+          \"text\": \"[OK] Pipeline exitoso - Curso Python\",
           \"details\": {
             \"commit\": \"${CI_COMMIT_SHA:0:8}\",
             \"branch\": \"${CI_COMMIT_BRANCH}\",
@@ -822,13 +822,13 @@ notify:failure:
   before_script:
     - apk add --no-cache curl
   script:
-    - echo "❌ Pipeline falló"
+    - echo "[ERROR] Pipeline falló"
     - |
       # Notificación de fallo
       curl -X POST "${WEBHOOK_URL}" \
         -H "Content-Type: application/json" \
         -d "{
-          \"text\": \"❌ Pipeline falló - Curso Python\",
+          \"text\": \"[ERROR] Pipeline falló - Curso Python\",
           \"details\": {
             \"commit\": \"${CI_COMMIT_SHA:0:8}\",
             \"branch\": \"${CI_COMMIT_BRANCH}\",
@@ -848,14 +848,14 @@ notify:failure:
 cleanup:cache:
   stage: deploy
   script:
-    - echo "🧹 Limpiando caches antiguos..."
+    - echo "[CLEAN] Limpiando caches antiguos..."
     - |
       # Cleanup de artefactos antiguos
       find . -name "*.pyc" -delete
       find . -name "__pycache__" -type d -exec rm -rf {} + 2>/dev/null || true
       find . -name "*.pytest_cache" -type d -exec rm -rf {} + 2>/dev/null || true
       
-      echo "✅ Cleanup completado"
+      echo "[OK] Cleanup completado"
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
   when: manual
