@@ -70,8 +70,14 @@ validate:structure:
     - |
       for module in 01-python-basico 02-ambientes-virtuales 02.5-pre-commit-y-linting 03-pip-y-paquetes 04-behave-bdd 05-git-basico 06-gitlab-cicd 07-appium-mobile-testing 08-android-studio; do
         echo "Validando módulo: $module"
-        test -f "$module/README.md" || (echo "[ERROR] Falta README.md en $module" && exit 1)
-        test -f "$module/init_module.py" || (echo "[ERROR] Falta init_module.py en $module" && exit 1)
+        if ! test -f "$module/README.md"; then
+          echo "[ERROR] Falta README.md en $module"
+          exit 1
+        fi
+        if ! test -f "$module/init_module.py"; then
+          echo "[ERROR] Falta init_module.py en $module"
+          exit 1
+        fi
         echo "[OK] $module validado"
       done
   artifacts:
@@ -96,11 +102,19 @@ lint:python:
     
     # Black - formateo
     - echo "Verificando formateo con Black..."
-    - black --check --diff --line-length=88 . || (echo "[ERROR] Archivos no formateados. Ejecuta: black ." && exit 1)
+    - |
+      if ! black --check --diff --line-length=88 .; then
+        echo "[ERROR] Archivos no formateados. Ejecuta: black ."
+        exit 1
+      fi
     
     # isort - imports
     - echo "Verificando imports con isort..."
-    - isort --check-only --diff --profile black --line-length=88 . || (echo "[ERROR] Imports desordenados. Ejecuta: isort ." && exit 1)
+    - |
+      if ! isort --check-only --diff --profile black --line-length=88 .; then
+        echo "[ERROR] Imports desordenados. Ejecuta: isort ."
+        exit 1
+      fi
     
     # flake8 - style guide
     - echo "Verificando estilo con flake8..."
@@ -634,7 +648,11 @@ mr:quality-gate:
     - echo "Target Branch: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME"
     
     # Verificar que el título del MR siga conventional commits
-    - echo "$CI_MERGE_REQUEST_TITLE" | grep -E "^(feat|fix|docs|style|refactor|test|chore|perf|ci|revert|wip|module)(\(.+\))?: .+" || (echo "[ERROR] MR title debe seguir conventional commits" && exit 1)
+    - |
+      if ! echo "$CI_MERGE_REQUEST_TITLE" | grep -E "^(feat|fix|docs|style|refactor|test|chore|perf|ci|revert|wip|module)(\(.+\))?: .+" > /dev/null; then
+        echo "[ERROR] MR title debe seguir conventional commits"
+        exit 1
+      fi
     
     # Verificar que no sea push directo a main
     - |
