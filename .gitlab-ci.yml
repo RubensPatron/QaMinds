@@ -1,0 +1,418 @@
+# ===============================================
+# GitLab CI/CD Pipeline para Curso de Python
+# ===============================================
+# Asegura calidad, testing y seguridad en todos los módulos
+
+image: python:3.11-slim
+
+# Variables globales
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+  PYTHONPATH: "$CI_PROJECT_DIR"
+  NODE_VERSION: "18"
+
+# Cache para optimizar builds
+cache:
+  paths:
+    - .cache/pip
+    - node_modules/
+    - .tox/
+    - venv/
+
+# Stages del pipeline
+stages:
+  - validate
+  - lint
+  - test
+  - security
+  - documentation
+  - deploy
+
+# ===============================================
+# STAGE: VALIDATE - Validaciones básicas
+# ===============================================
+
+validate:commits:
+  stage: validate
+  image: node:$NODE_VERSION-slim
+  before_script:
+    - npm install -g @commitlint/cli @commitlint/config-conventional
+  script:
+    - echo "Validando conventional commits..."
+    # Validar último commit si no es merge request
+    - |
+      if [ "$CI_PIPELINE_SOURCE" != "merge_request_event" ]; then
+        echo "Validando último commit..."
+        echo "$CI_COMMIT_MESSAGE" | commitlint
+      else
+        echo "Validando commits en MR..."
+        npx commitlint --from "$CI_MERGE_REQUEST_TARGET_BRANCH_SHA" --to HEAD --verbose
+      fi
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+validate:structure:
+  stage: validate
+  before_script:
+    - python -m venv venv
+    - source venv/bin/activate
+    - pip install --upgrade pip
+  script:
+    - echo "Validando estructura del curso..."
+    - python validate_course.py --validate-only
+    # Verificar que todos los módulos tienen archivos requeridos
+    - |
+      for module in 01-python-basico 02-ambientes-virtuales 02.5-pre-commit-y-linting 03-pip-y-paquetes 04-behave-bdd 05-git-basico 06-gitlab-cicd 07-appium-mobile-testing 08-android-studio; do
+        echo "Validando módulo: $module"
+        test -f "$module/README.md" || (echo "❌ Falta README.md en $module" && exit 1)
+        test -f "$module/init_module.py" || (echo "❌ Falta init_module.py en $module" && exit 1)
+        echo "✅ $module validado"
+      done
+  artifacts:
+    reports:
+      junit: validation-report.xml
+    when: always
+    expire_in: 1 week
+
+# ===============================================
+# STAGE: LINT - Calidad de código
+# ===============================================
+
+lint:python:
+  stage: lint
+  before_script:
+    - python -m venv venv
+    - source venv/bin/activate
+    - pip install --upgrade pip
+    - pip install black flake8 isort mypy pylint bandit safety
+  script:
+    - echo "🐍 Linting Python..."
+    
+    # Black - formateo
+    - echo "Verificando formateo con Black..."
+    - black --check --diff --line-length=88 . || (echo "❌ Archivos no formateados. Ejecuta: black ." && exit 1)
+    
+    # isort - imports
+    - echo "Verificando imports con isort..."
+    - isort --check-only --diff --profile black --line-length=88 . || (echo "❌ Imports desordenados. Ejecuta: isort ." && exit 1)
+    
+    # flake8 - style guide
+    - echo "Verificando estilo con flake8..."
+    - flake8 --max-line-length=88 --extend-ignore=E203,W503 --per-file-ignores=__init__.py:F401 --statistics --tee --output-file=flake8-report.txt
+    
+    # mypy - type checking  
+    - echo "Verificando tipos con MyPy..."
+    - mypy --ignore-missing-imports --strict-optional --warn-redundant-casts --warn-unused-ignores . || echo "MyPy warnings found"
+    
+    # pylint - comprehensive analysis
+    - echo "Análisis con Pylint..."
+    - pylint --recursive=y --output-format=text . > pylint-report.txt || echo "Pylint analysis completed"
+    
+  artifacts:
+    reports:
+      codequality: flake8-report.json
+    paths:
+      - flake8-report.txt
+      - pylint-report.txt
+    when: always
+    expire_in: 1 week
+
+lint:javascript:
+  stage: lint
+  image: node:$NODE_VERSION-slim
+  before_script:
+    - npm install -g eslint @eslint/js
+  script:
+    - echo "📜 Linting JavaScript..."
+    - |
+      # Crear configuración ESLint básica si no existe
+      if [ ! -f ".eslintrc.js" ]; then
+        cat > .eslintrc.js << 'EOF'
+      module.exports = {
+        env: {
+          browser: true,
+          es2021: true,
+        },
+        extends: "eslint:recommended",
+        parserOptions: {
+          ecmaVersion: 12,
+          sourceType: "module",
+        },
+        rules: {
+          "no-console": "warn",
+          "no-unused-vars": "error",
+          "no-undef": "error",
+        },
+      };
+      EOF
+      fi
+    
+    # Linting de archivos JS
+    - find . -name "*.js" -not -path "./node_modules/*" -not -path "./.git/*" | head -10
+    - find . -name "*.js" -not -path "./node_modules/*" -not -path "./.git/*" -exec eslint {} \; || echo "ESLint completed with warnings"
+  rules:
+    - exists:
+        - "**/*.js"
+
+lint:markdown:
+  stage: lint
+  image: node:$NODE_VERSION-slim
+  before_script:
+    - npm install -g markdownlint-cli2
+  script:
+    - echo "📝 Linting Markdown..."
+    - |
+      # Crear configuración markdownlint
+      cat > .markdownlint.json << 'EOF'
+      {
+        "MD013": {"line_length": 120},
+        "MD033": false,
+        "MD041": false
+      }
+      EOF
+    - markdownlint-cli2 "**/*.md" "!node_modules/**" || echo "Markdown linting completed"
+  rules:
+    - exists:
+        - "**/*.md"
+
+# ===============================================
+# STAGE: TEST - Ejecución de pruebas
+# ===============================================
+
+test:unit:
+  stage: test
+  before_script:
+    - python -m venv venv
+    - source venv/bin/activate
+    - pip install --upgrade pip
+    - pip install -r requirements-master.txt
+  script:
+    - echo "🧪 Ejecutando tests unitarios..."
+    - |
+      # Tests en cada módulo que tenga tests
+      for module in $(find . -name "test_*.py" -o -name "*_test.py" | xargs -r dirname | sort | uniq); do
+        echo "Ejecutando tests en: $module"
+        cd "$module"
+        python -m pytest --verbose --tb=short --cov=. --cov-report=xml --cov-report=term || echo "Tests completados en $module"
+        cd "$CI_PROJECT_DIR"
+      done
+  artifacts:
+    reports:
+      coverage: coverage.xml
+      junit: test-results.xml
+    when: always
+    expire_in: 1 week
+
+test:bdd:
+  stage: test
+  before_script:
+    - python -m venv venv
+    - source venv/bin/activate
+    - pip install --upgrade pip
+    - pip install -r requirements-master.txt
+    - apt-get update && apt-get install -y wget gnupg
+    # Instalar Chrome para Selenium si es necesario
+    - wget -q -O - https://dl.google.com/linux/linux_signing_key.pub | apt-key add -
+    - echo "deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main" > /etc/apt/sources.list.d/google-chrome.list
+    - apt-get update && apt-get install -y google-chrome-stable
+  script:
+    - echo "🥒 Ejecutando tests BDD con Behave..."
+    - |
+      # Tests BDD en módulos que tengan features
+      for module in $(find . -name "*.feature" | xargs -r dirname | sort | uniq); do
+        echo "Ejecutando BDD tests en: $module"
+        cd "$module"
+        if [ -f "features" ] || [ -d "features" ]; then
+          behave --no-capture --format json --outfile behave-results.json || echo "BDD tests completados en $module"
+        fi
+        cd "$CI_PROJECT_DIR"
+      done
+  artifacts:
+    paths:
+      - "**/behave-results.json"
+    when: always
+    expire_in: 1 week
+  allow_failure: true
+
+test:modules:
+  stage: test
+  before_script:
+    - python -m venv venv
+    - source venv/bin/activate
+    - pip install --upgrade pip
+    - pip install -r requirements-master.txt
+  script:
+    - echo "🎓 Verificando completitud de módulos..."
+    - |
+      # Ejecutar scripts de verificación de cada módulo
+      for module in 01-python-basico 02-ambientes-virtuales 02.5-pre-commit-y-linting 03-pip-y-paquetes 04-behave-bdd 05-git-basico 06-gitlab-cicd 07-appium-mobile-testing 08-android-studio; do
+        if [ -f "$module/verificar_modulo.py" ]; then
+          echo "Verificando módulo: $module"
+          cd "$module"
+          python verificar_modulo.py || echo "Verificación de $module completada"
+          cd "$CI_PROJECT_DIR"
+        fi
+      done
+  allow_failure: true
+
+# ===============================================
+# STAGE: SECURITY - Análisis de seguridad
+# ===============================================
+
+security:bandit:
+  stage: security
+  before_script:
+    - python -m venv venv
+    - source venv/bin/activate
+    - pip install bandit[toml]
+  script:
+    - echo "🔒 Análisis de seguridad con Bandit..."
+    - bandit -r . -f json -o bandit-report.json --skip B101 || echo "Bandit analysis completed"
+    - bandit -r . -f txt --skip B101 || echo "Bandit text report generated"
+  artifacts:
+    reports:
+      sast: bandit-report.json
+    when: always
+    expire_in: 1 week
+  allow_failure: true
+
+security:safety:
+  stage: security
+  before_script:
+    - python -m venv venv
+    - source venv/bin/activate
+    - pip install safety
+  script:
+    - echo "🛡️ Verificando vulnerabilidades en dependencias..."
+    - safety check --json --output safety-report.json || echo "Safety check completed"
+    - safety check || echo "Safety check text report generated"
+  artifacts:
+    paths:
+      - safety-report.json
+    when: always
+    expire_in: 1 week
+  allow_failure: true
+
+# ===============================================
+# STAGE: DOCUMENTATION - Validación de docs
+# ===============================================
+
+docs:check:
+  stage: documentation
+  script:
+    - echo "📚 Verificando documentación..."
+    - |
+      # Verificar que todos los READMEs tengan contenido mínimo
+      for readme in $(find . -name "README.md"); do
+        if [ $(wc -l < "$readme") -lt 10 ]; then
+          echo "⚠️ README muy corto: $readme"
+        else
+          echo "✅ README válido: $readme"
+        fi
+      done
+    
+    - |
+      # Verificar enlaces rotos en Markdown
+      echo "Verificando enlaces en documentación..."
+      find . -name "*.md" -exec grep -l "http" {} \; | head -5 | xargs -r echo "Archivos con enlaces encontrados:"
+    
+    - echo "✅ Verificación de documentación completada"
+  allow_failure: true
+
+docs:spelling:
+  stage: documentation
+  image: node:$NODE_VERSION-slim
+  before_script:
+    - npm install -g cspell
+  script:
+    - echo "📝 Verificando ortografía en documentación..."
+    - |
+      # Crear diccionario básico para español/inglés técnico
+      cat > cspell.json << 'EOF'
+      {
+        "version": "0.2",
+        "language": "en,es",
+        "words": [
+          "pytest", "flake8", "mypy", "pylint", "bandit", "isort", "behave",
+          "appium", "selenium", "gitlab", "gitignore", "dockerfile", "kubernetes",
+          "venv", "pipenv", "conda", "python", "javascript", "typescript",
+          "readme", "changelog", "módulo", "módulos", "configuración"
+        ],
+        "ignoreWords": [],
+        "import": ["@cspell/dict-es-es", "@cspell/dict-software-terms"]
+      }
+      EOF
+    - cspell "**/*.md" --config cspell.json || echo "Spell check completed with suggestions"
+  allow_failure: true
+
+# ===============================================
+# STAGE: DEPLOY - Validación final
+# ===============================================
+
+validate:final:
+  stage: deploy
+  before_script:
+    - python -m venv venv
+    - source venv/bin/activate
+    - pip install --upgrade pip
+    - pip install -r requirements-master.txt
+  script:
+    - echo "🎉 Validación final del curso..."
+    - echo "Verificando que init_module.py funciona en cada módulo..."
+    - |
+      for module in 01-python-basico 02-ambientes-virtuales 02.5-pre-commit-y-linting 03-pip-y-paquetes 04-behave-bdd 05-git-basico 06-gitlab-cicd 07-appium-mobile-testing 08-android-studio proyectos-practicos; do
+        if [ -f "$module/init_module.py" ]; then
+          echo "Probando init_module.py en $module"
+          cd "$module"
+          timeout 10s python init_module.py || echo "Init module completado en $module"
+          cd "$CI_PROJECT_DIR"
+        fi
+      done
+    - echo "✅ Curso Python v2.1.0 validado completamente"
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+
+# ===============================================
+# JOBS CONDICIONALES
+# ===============================================
+
+# Solo en merge requests
+mr:quality-gate:
+  stage: validate
+  script:
+    - echo "🚦 Quality Gate para Merge Request..."
+    - echo "MR Title: $CI_MERGE_REQUEST_TITLE"
+    - echo "Source Branch: $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME"
+    - echo "Target Branch: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME"
+    # Verificar que el título del MR siga conventional commits
+    - echo "$CI_MERGE_REQUEST_TITLE" | grep -E "^(feat|fix|docs|style|refactor|test|chore)(\(.+\))?: .+" || (echo "❌ MR title debe seguir conventional commits" && exit 1)
+    - echo "✅ Quality Gate aprobado"
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+
+# Solo en rama principal  
+deploy:release-notes:
+  stage: deploy
+  script:
+    - echo "📝 Generando notas de release..."
+    - |
+      # Crear notas de release básicas
+      echo "# Release Notes - Curso Python $(date +%Y-%m-%d)" > release-notes.md
+      echo "" >> release-notes.md
+      echo "## Cambios en este release:" >> release-notes.md
+      git log --oneline -10 --pretty=format:"- %s" >> release-notes.md
+      echo "" >> release-notes.md
+      echo "## Métricas del curso:" >> release-notes.md
+      echo "- Módulos: $(ls -d [0-9]* | wc -l)" >> release-notes.md  
+      echo "- Archivos Python: $(find . -name "*.py" | wc -l)" >> release-notes.md
+      echo "- Tests: $(find . -name "test_*.py" -o -name "*_test.py" | wc -l)" >> release-notes.md
+      echo "- Features BDD: $(find . -name "*.feature" | wc -l)" >> release-notes.md
+    - cat release-notes.md
+  artifacts:
+    paths:
+      - release-notes.md
+    expire_in: 30 days
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

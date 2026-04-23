@@ -1,0 +1,19 @@
+exclude_dirs:
+  - ./venv
+  - ./.venv 
+  - ./node_modules
+  - ./.git
+  - ./.mypy_cache
+  - ./.pytest_cache
+  - ./build
+  - ./dist
+
+skips:
+  - B101
+  - B404
+  - B602
+  - B603
+  - B607
+
+confidence: MEDIUM
+severity: MEDIUM

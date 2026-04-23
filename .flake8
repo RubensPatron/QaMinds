@@ -1,0 +1,113 @@
+[flake8]
+# Configuración de Flake8 para análisis de código Python
+# Compatible con Black formatter
+
+# Longitud máxima de línea (compatible con Black)
+max-line-length = 88
+
+# Complejidad ciclomática máxima (aumentada para ejemplos educativos)
+max-complexity = 15
+
+# Errores y warnings a ignorar
+# E203: whitespace before ':' (incompatible con Black)
+# W503: line break before binary operator (PEP 8 actualizado)
+# E501: line too long (manejado por Black)
+# F541: f-string sin placeholders (permitido en contexto educativo)
+# E741: nombres de variables ambiguos (permitido en ejemplos)
+extend-ignore = 
+    E203,
+    W503,
+    E501,
+    F541,
+    E741
+
+# Seleccionar errores específicos a verificar
+select = 
+    E,   # pycodestyle errors
+    W,   # pycodestyle warnings  
+    F,   # pyflakes
+    C,   # mccabe complexity
+    B,   # flake8-bugbear
+    I,   # isort
+
+# Directorios y archivos a excluir
+exclude = 
+    .git,
+    __pycache__,
+    .pytest_cache,
+    .mypy_cache,
+    .tox,
+    .venv,
+    venv,
+    env,
+    .env,
+    build,
+    dist,
+    node_modules,
+    */ejercicio_*.py,  # Ejercicios pueden tener ejemplos complejos
+    */ejemplo_*.py    # Ejemplos pueden tener código didáctico
+    dist,
+    *.egg-info,
+    .eggs,
+    migrations,
+    node_modules,
+    .DS_Store
+
+# Ignorar errores específicos por archivo
+per-file-ignores =
+    # __init__.py puede tener imports no usados
+    __init__.py:F401,F403
+    # archivos de configuración pueden tener imports * 
+    settings/*.py:F401,F403
+    # tests pueden tener imports no usados y líneas largas
+    test_*.py:F401,E501
+    tests/*.py:F401,E501
+    # archivos de migración pueden tener nombres largos
+    */migrations/*.py:E501,F401
+    # setup.py puede tener import *
+    setup.py:F401,F403
+
+# Configuración específica para imports
+import-order-style = google
+application-import-names = 
+    mi_proyecto,
+    app,
+    src
+
+# Mostrar estadísticas al final
+statistics = True
+
+# Mostrar el código fuente de las líneas con errores  
+show-source = True
+
+# Formato de salida
+format = %(path)s:%(row)d:%(col)d: %(code)s %(text)s
+
+# Número máximo de errores antes de abandonar
+count = True
+
+# Configuraciones adicionales para plugins
+
+# flake8-docstrings
+docstring-convention = google
+ignore-decorators = @override,@overload
+
+# flake8-quotes  
+quotes = double
+avoid-escape = True
+
+# flake8-naming conventions
+classmethod-decorators = 
+    classmethod,
+    validator,
+    root_validator
+
+staticmethod-decorators = 
+    staticmethod,
+    staticproperty
+
+# flake8-bugbear específico
+extend-immutable-calls = 
+    fastapi.Depends,
+    fastapi.Query,
+    fastapi.Path

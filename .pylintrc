@@ -1,0 +1,314 @@
+# Configuración de Pylint para análisis de código Python
+# Archivo: pylintrc
+
+[MAIN]
+# Archivos o directorios a analizar
+# Si está vacío, se analizan todos los archivos Python en el directorio actual
+# init-hook=
+
+# Lista de plugins de Pylint a cargar
+load-plugins=
+    pylint.extensions.check_elif,
+    pylint.extensions.bad_builtin,
+    pylint.extensions.docparams,
+    pylint.extensions.for_any_all,
+    pylint.extensions.set_membership,
+    pylint.extensions.code_style,
+    pylint.extensions.overlapping_exceptions,
+    pylint.extensions.typing,
+    pylint.extensions.redefined_variable_type,
+
+# Usar múltiples procesos para acelerar Pylint
+jobs=1
+
+# Nivel de confianza para mensajes de violación
+confidence=
+
+# Archivos y directorios a ignorar
+ignore=
+    CVS,
+    .git,
+    __pycache__,
+    .pytest_cache,
+    .mypy_cache,
+    .tox,
+    .coverage,
+    .eggs,
+    *.egg-info,
+    build,
+    dist,
+    venv,
+    .venv,
+    env,
+    .env,
+    node_modules,
+    migrations
+
+# Patrones de archivos a ignorar
+ignore-patterns=
+    test_.*\.py,
+    .*_test\.py,
+    conftest\.py,
+    setup\.py
+
+# Extensiones de archivos Python
+extension-pkg-whitelist=
+
+# Lista de nombres de módulos para los cuales los miembros no verificados no generarán warnings
+ignored-modules=
+
+# Lista de nombres de clases para las cuales los miembros no verificados no generarán warnings
+ignored-classes=
+    optparse.Values,
+    thread._local,
+    _thread._local,
+
+# Codificación del código fuente
+source-roots=
+
+# Directorios que contienen código fuente
+src-roots=
+
+[MESSAGES CONTROL]
+# Solo chequear por los ID de mensaje listados aquí
+# enable=
+
+# Desactivar mensajes específicos o categorías completas
+disable=
+    raw-checker-failed,
+    bad-inline-option,
+    locally-disabled,
+    file-ignored,
+    suppressed-message,
+    useless-suppression,
+    deprecated-pragma,
+    use-symbolic-message-instead,
+    # Desactivar algunos warnings comunes que pueden ser demasiado estrictos
+    too-few-public-methods,
+    too-many-arguments,
+    too-many-locals,
+    too-many-branches,
+    too-many-statements,
+    too-many-instance-attributes,
+    missing-class-docstring,
+    missing-function-docstring,
+    missing-module-docstring,
+    # Compatibilidad con Black
+    line-too-long,
+
+[REPORTS]
+# Configuración de reportes
+output-format=text
+reports=no
+score=yes
+msg-template={path}:{line}:{column}: {msg_id}: {msg} ({symbol})
+
+[REFACTORING]
+# Número máximo de argumentos en funciones/métodos
+max-args=5
+
+# Número máximo de atributos en una clase
+max-attributes=7
+
+# Número máximo de ramas en funciones/métodos
+max-branches=12
+
+# Número máximo de declaraciones en funciones/métodos
+max-statements=50
+
+# Número máximo de variables locales en funciones/métodos
+max-locals=15
+
+# Número máximo de declaraciones return en funciones/métodos
+max-returns=6
+
+# Número máximo de métodos públicos en una clase
+max-public-methods=20
+
+# Número mínimo de métodos públicos en una clase
+min-public-methods=2
+
+[BASIC]
+# Convenciones de nombres
+
+# Expresión regular para nombres de argumentos
+argument-naming-style=snake_case
+argument-rgx=[a-z_][a-z0-9_]{2,30}$
+
+# Expresión regular para nombres de atributos
+attr-naming-style=snake_case
+attr-rgx=[a-z_][a-z0-9_]{2,30}$
+
+# Expresión regular para nombres de clases
+class-naming-style=PascalCase
+class-rgx=[A-Z_][a-zA-Z0-9]+$
+
+# Expresión regular para nombres de constantes
+const-naming-style=UPPER_CASE
+const-rgx=(([A-Z_][A-Z0-9_]*)|(__.*__))$
+
+# Expresión regular para nombres de funciones
+function-naming-style=snake_case
+function-rgx=[a-z_][a-z0-9_]{2,30}$
+
+# Expresión regular para nombres de métodos
+method-naming-style=snake_case
+method-rgx=[a-z_][a-z0-9_]{2,30}$
+
+# Expresión regular para nombres de módulos
+module-naming-style=snake_case
+module-rgx=(([a-z_][a-z0-9_]*)|([A-Z][a-zA-Z0-9]+))$
+
+# Expresión regular para nombres de variables
+variable-naming-style=snake_case
+variable-rgx=[a-z_][a-z0-9_]{2,30}$
+
+# Nombres válidos especiales
+good-names=
+    i,j,k,
+    ex,
+    Run,
+    _,
+    id,
+    pk,
+    db,
+    x,y,z,
+    f,
+    fp,
+
+# Nombres inválidos comunes
+bad-names=
+    foo,
+    bar,
+    baz,
+    toto,
+    tutu,
+    tata
+
+# Incluir hint de nombres
+include-naming-hint=no
+
+[FORMAT]
+# Número máximo de caracteres en una línea (compatible con Black)
+max-line-length=88
+
+# Regex para líneas que pueden ser más largas que el límite
+ignore-long-lines=^\s*(# )?<?https?://\S+>?$
+
+# Número máximo de líneas en un módulo
+max-module-lines=1000
+
+# String usado como indentación
+indent-string='    '
+
+# Número de espacios de indentación
+indent-after-paren=4
+
+# Caracteres esperados al final de línea
+expected-line-ending-format=
+
+[LOGGING]
+# Formato de logging
+logging-format-style=old
+
+# Módulos de logging
+logging-modules=logging
+
+[MISCELLANEOUS]
+# Lista de etiquetas de notas a tomar en cuenta
+notes=FIXME,XXX,TODO
+
+[SIMILARITIES]
+# Número mínimo de líneas similares para detectar duplicación
+min-similarity-lines=4
+
+# Comentarios similares
+ignore-comments=yes
+
+# Docstrings similares
+ignore-docstrings=yes
+
+# Imports similares
+ignore-imports=no
+
+[SPELLING]
+# Configuración de corrección ortográfica
+spelling-dict=
+
+# Lista de palabras conocidas
+spelling-private-dict-file=
+
+# Directorios que contienen diccionarios de palabras
+spelling-store-unknown-words=no
+
+[TYPECHECK]
+# Lista de decoradores que producen miembros dinámicos
+generated-members=
+
+# Lista de nombres de miembros de clase que Pylint no debe verificar
+ignored-members=
+
+# Lista de módulos para los cuales no se deben verificar los miembros
+ignored-modules=
+
+# Lista de clases para las cuales no se deben verificar los miembros válidos
+contextmanager-decorators=contextlib.contextmanager
+
+# Mostrar una sugerencia para nombres de miembros desconocidos
+missing-member-hint-distance=1
+
+# El total de nombres de miembros similares que deben mostrarse máximo
+missing-member-max-choices=1
+
+[VARIABLES]
+# Lista de callback names adicionales
+additional-builtins=
+
+# Lista de strings que pueden identificar un callback
+callbacks=cb_,_cb
+
+# Un patrón regex usado para nombres de variables dummy
+dummy-variables-rgx=_+$|(_[a-zA-Z0-9_]*[a-zA-Z0-9]+?$)|dummy|^ignored_|^unused_
+
+# Argumentos que se ignoran si no se usan
+ignored-argument-names=_.*|^ignored_|^unused_
+
+# Permitir wildcards en nombres de variables no utilizadas
+allow-global-unused-variables=yes
+
+[CLASSES]
+# Lista de nombres de método que son válidos constructores vacíos
+valid-classmethod-first-arg=cls
+
+# Lista de nombres de método que son válidos para métodos de clase
+valid-metaclass-classmethod-first-arg=cls
+
+# Lista de nombres válidos para el primer argumento en un método de clase
+exclude-protected=_asdict,_fields,_replace,_source,_make
+
+[DESIGN]
+# Número máximo de padres en una clase
+max-parents=7
+
+[IMPORTS]
+# Forzar importaciones alfabéticamente ordenadas
+force-alphabetical-sort-within-sections=no
+
+# Gráfico de dependencias
+import-graph=
+
+# Gráfico de dependencias externas
+ext-import-graph=
+
+# Gráfico de dependencias internas
+int-import-graph=
+
+# Módulos conocidos de terceros
+known-third-party=enchant
+
+# Forzar importación usando nombres completos
+known-standard-library=
+
+[EXCEPTIONS]
+# Excepciones que serán emitidas como warning en lugar de error
+overgeneral-exceptions=Exception

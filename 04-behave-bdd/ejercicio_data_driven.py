@@ -12,27 +12,29 @@ Objetivos:
 - Generar reportes de cobertura de datos
 """
 
-import json
 import csv
-import sqlite3
+import json
 import os
-from pathlib import Path
-from typing import Dict, List, Any
-from faker import Faker
 import random
+import sqlite3
 from datetime import datetime, timedelta
+from pathlib import Path
+from typing import Any, Dict, List
+
+from faker import Faker
+
 
 class DataDrivenTestSystem:
     """Sistema para testing data driven con Behave"""
-    
+
     def __init__(self):
         self.base_dir = Path("data_driven_tests")
-        self.fake = Faker('es_ES')
+        self.fake = Faker("es_ES")
         self.setup_project_structure()
-        
+
     def setup_project_structure(self):
         """Crea estructura del proyecto de testing"""
-        
+
         # Crear directorios
         directories = [
             self.base_dir / "features",
@@ -43,16 +45,16 @@ class DataDrivenTestSystem:
             self.base_dir / "features" / "data" / "config",
             self.base_dir / "src",
         ]
-        
+
         for directory in directories:
             directory.mkdir(parents=True, exist_ok=True)
-        
+
         print(f"✅ Estructura de proyecto creada en: {self.base_dir.absolute()}")
-    
+
     def crear_feature_ecommerce(self):
         """Crea feature principal de e-commerce con data driven testing"""
-        
-        feature_content = '''Feature: Sistema de E-commerce Data Driven
+
+        feature_content = """Feature: Sistema de E-commerce Data Driven
   Como desarrollador de QA
   Quiero probar el sistema de e-commerce con múltiples conjuntos de datos
   Para asegurar que funciona correctamente en todos los escenarios
@@ -171,17 +173,17 @@ class DataDrivenTestSystem:
       | cantidad | hilos | tiempo_max | porcentaje_min |
       | 1000     | 20    | 5.0        | 85            |
       | 2000     | 50    | 10.0       | 80            |
-'''
-        
+"""
+
         feature_path = self.base_dir / "features" / "ecommerce.feature"
-        with open(feature_path, 'w', encoding='utf-8') as f:
+        with open(feature_path, "w", encoding="utf-8") as f:
             f.write(feature_content)
-        
+
         print(f"✅ Feature de e-commerce creada: {feature_path}")
-        
+
     def crear_step_definitions(self):
         """Crea step definitions para data driven testing"""
-        
+
         steps_content = '''"""
 Step definitions para Data Driven Testing
 """
@@ -496,16 +498,16 @@ def crear_archivo_ordenes_csv(archivo_path):
         writer.writeheader()
         writer.writerows(ordenes_ejemplo)
 '''
-        
+
         steps_path = self.base_dir / "features" / "steps" / "ecommerce_steps.py"
-        with open(steps_path, 'w', encoding='utf-8') as f:
+        with open(steps_path, "w", encoding="utf-8") as f:
             f.write(steps_content)
-        
+
         print(f"✅ Step definitions creadas: {steps_path}")
-    
+
     def crear_environment_py(self):
         """Crea archivo environment.py para Behave"""
-        
+
         environment_content = '''"""
 Environment configuration for Behave data driven testing
 """
@@ -677,115 +679,118 @@ def generate_final_report(context, total_time):
     
     print(f"💾 Reporte guardado en: {report_file.absolute()}")
 '''
-        
+
         env_path = self.base_dir / "features" / "environment.py"
-        with open(env_path, 'w', encoding='utf-8') as f:
+        with open(env_path, "w", encoding="utf-8") as f:
             f.write(environment_content)
-        
+
         print(f"✅ Environment.py creado: {env_path}")
-    
+
     def crear_datos_prueba(self):
         """Crea archivos de datos para testing"""
-        
+
         # Crear ordenes_prueba.csv
         ordenes_data = []
         for i in range(1, 101):  # 100 órdenes
             orden = {
-                'usuario_id': random.randint(1, 20),
-                'producto_id': random.randint(1, 10),
-                'cantidad': random.randint(1, 5),
-                'total': round(random.uniform(10.0, 500.0), 2)
+                "usuario_id": random.randint(1, 20),
+                "producto_id": random.randint(1, 10),
+                "cantidad": random.randint(1, 5),
+                "total": round(random.uniform(10.0, 500.0), 2),
             }
             ordenes_data.append(orden)
-        
+
         ordenes_csv_path = self.base_dir / "features" / "data" / "ordenes_prueba.csv"
-        with open(ordenes_csv_path, 'w', newline='', encoding='utf-8') as f:
-            writer = csv.DictWriter(f, fieldnames=['usuario_id', 'producto_id', 'cantidad', 'total'])
+        with open(ordenes_csv_path, "w", newline="", encoding="utf-8") as f:
+            writer = csv.DictWriter(
+                f, fieldnames=["usuario_id", "producto_id", "cantidad", "total"]
+            )
             writer.writeheader()
             writer.writerows(ordenes_data)
-        
+
         print(f"✅ Archivo CSV creado: {ordenes_csv_path}")
-        
+
         # Crear catalogo_productos.json
-        categorias = ['Electrónicos', 'Ropa', 'Hogar', 'Deportes', 'Libros']
+        categorias = ["Electrónicos", "Ropa", "Hogar", "Deportes", "Libros"]
         productos_data = {
-            'catalogo': {
-                'version': '1.0',
-                'fecha_actualizacion': datetime.now().isoformat(),
-                'productos': []
+            "catalogo": {
+                "version": "1.0",
+                "fecha_actualizacion": datetime.now().isoformat(),
+                "productos": [],
             }
         }
-        
+
         for i in range(1, 51):  # 50 productos
             producto = {
-                'id': i,
-                'nombre': f'{self.fake.word().title()} {random.choice(["Pro", "Plus", "Max", "Elite"])}',
-                'precio': round(random.uniform(9.99, 999.99), 2),  
-                'categoria': random.choice(categorias),
-                'stock': random.randint(0, 100),
-                'descripcion': self.fake.text(max_nb_chars=100),
-                'activo': random.choice([True, False])
+                "id": i,
+                "nombre": f'{self.fake.word().title()} {random.choice(["Pro", "Plus", "Max", "Elite"])}',
+                "precio": round(random.uniform(9.99, 999.99), 2),
+                "categoria": random.choice(categorias),
+                "stock": random.randint(0, 100),
+                "descripcion": self.fake.text(max_nb_chars=100),
+                "activo": random.choice([True, False]),
             }
-            productos_data['catalogo']['productos'].append(producto)
-        
+            productos_data["catalogo"]["productos"].append(producto)
+
         catalogo_path = self.base_dir / "features" / "data" / "catalogo_productos.json"
-        with open(catalogo_path, 'w', encoding='utf-8') as f:
+        with open(catalogo_path, "w", encoding="utf-8") as f:
             json.dump(productos_data, f, indent=2, ensure_ascii=False)
-        
+
         print(f"✅ Catálogo JSON creado: {catalogo_path}")
-        
+
         # Crear usuarios de prueba
         usuarios_validos = []
         for i in range(20):
             usuario = {
-                'nombre': self.fake.name(),
-                'email': self.fake.email(),
-                'telefono': self.fake.phone_number(),
-                'edad': random.randint(18, 65),
-                'activo': True
+                "nombre": self.fake.name(),
+                "email": self.fake.email(),
+                "telefono": self.fake.phone_number(),
+                "edad": random.randint(18, 65),
+                "activo": True,
             }
             usuarios_validos.append(usuario)
-        
-        usuarios_path = self.base_dir / "features" / "data" / "usuarios" / "usuarios_validos.json"
-        usuarios_data = {'usuarios': usuarios_validos}
-        
-        with open(usuarios_path, 'w', encoding='utf-8') as f:
+
+        usuarios_path = (
+            self.base_dir / "features" / "data" / "usuarios" / "usuarios_validos.json"
+        )
+        usuarios_data = {"usuarios": usuarios_validos}
+
+        with open(usuarios_path, "w", encoding="utf-8") as f:
             json.dump(usuarios_data, f, indent=2, ensure_ascii=False)
-        
+
         print(f"✅ Datos de usuarios creados: {usuarios_path}")
-        
+
         # Crear configuración de test
         test_config = {
-            'database': {
-                'url': 'sqlite:///:memory:',
-                'echo': False
+            "database": {"url": "sqlite:///:memory:", "echo": False},
+            "api": {
+                "base_url": "http://localhost:5000/api",
+                "timeout": 30,
+                "retries": 3,
             },
-            'api': {
-                'base_url': 'http://localhost:5000/api',
-                'timeout': 30,
-                'retries': 3
+            "performance": {
+                "max_response_time": 2.0,
+                "min_success_rate": 95.0,
+                "concurrent_users": 50,
             },
-            'performance': {
-                'max_response_time': 2.0,
-                'min_success_rate': 95.0,
-                'concurrent_users': 50
+            "data_sources": {
+                "usuarios_csv": "usuarios/usuarios_validos.csv",
+                "productos_json": "catalogo_productos.json",
+                "ordenes_csv": "ordenes_prueba.csv",
             },
-            'data_sources': {
-                'usuarios_csv': 'usuarios/usuarios_validos.csv',
-                'productos_json': 'catalogo_productos.json',
-                'ordenes_csv': 'ordenes_prueba.csv'
-            }
         }
-        
-        config_path = self.base_dir / "features" / "data" / "config" / "test_config.json"
-        with open(config_path, 'w', encoding='utf-8') as f:
+
+        config_path = (
+            self.base_dir / "features" / "data" / "config" / "test_config.json"
+        )
+        with open(config_path, "w", encoding="utf-8") as f:
             json.dump(test_config, f, indent=2, ensure_ascii=False)
-        
+
         print(f"✅ Configuración creada: {config_path}")
-    
+
     def crear_runner_script(self):
         """Crea script para ejecutar los tests"""
-        
+
         runner_content = '''#!/usr/bin/env python3
 """
 Runner para Data Driven Testing con Behave
@@ -876,21 +881,21 @@ if __name__ == '__main__':
     success = main()
     sys.exit(0 if success else 1)
 '''
-        
+
         runner_path = self.base_dir.parent / "run_data_driven_tests.py"
-        with open(runner_path, 'w', encoding='utf-8') as f:
+        with open(runner_path, "w", encoding="utf-8") as f:
             f.write(runner_content)
-        
+
         # Hacer ejecutable en sistemas Unix
-        if os.name != 'nt':  # No Windows
+        if os.name != "nt":  # No Windows
             os.chmod(runner_path, 0o755)
-        
+
         print(f"✅ Runner script creado: {runner_path}")
-    
+
     def crear_requirements(self):
         """Crea archivo requirements.txt"""
-        
-        requirements = '''# Data Driven Testing con Behave
+
+        requirements = """# Data Driven Testing con Behave
 behave>=1.2.6
 faker>=18.0.0
 requests>=2.28.0
@@ -906,38 +911,39 @@ sqlite3
 
 # Para análisis de datos
 pandas>=1.5.0
-'''
-        
+"""
+
         req_path = self.base_dir / "requirements.txt"
-        with open(req_path, 'w') as f:
+        with open(req_path, "w") as f:
             f.write(requirements)
-        
+
         print(f"✅ Requirements.txt creado: {req_path}")
+
 
 def main():
     """Función principal para crear el proyecto completo"""
-    
+
     print("🎯 GENERADOR DE PROYECTO DATA DRIVEN TESTING")
-    print("="*60)
-    
+    print("=" * 60)
+
     # Crear sistema
     system = DataDrivenTestSystem()
-    
+
     try:
         print("\\n📋 Creando estructura del proyecto...")
         system.crear_feature_ecommerce()
         system.crear_step_definitions()
         system.crear_environment_py()
-        
+
         print("\\n📊 Generando datos de prueba...")
         system.crear_datos_prueba()
-        
+
         print("\\n🔧 Creando herramientas...")
         system.crear_runner_script()
         system.crear_requirements()
-        
+
         print(f"\\n🎉 ¡PROYECTO CREADO EXITOSAMENTE!")
-        print("="*50)
+        print("=" * 50)
         print(f"📁 Directorio: {system.base_dir.absolute()}")
         print("\\n🚀 Para ejecutar los tests:")
         print("1. cd data_driven_tests")
@@ -945,14 +951,15 @@ def main():
         print("3. behave features/")
         print("\\n🏷️  Para ejecutar tests específicos:")
         print("   behave --tags @usuarios")
-        print("   behave --tags @productos") 
+        print("   behave --tags @productos")
         print("   behave --tags @data_driven")
-        
+
     except Exception as e:
         print(f"❌ Error creando proyecto: {e}")
         return False
-    
+
     return True
+
 
 if __name__ == "__main__":
     main()

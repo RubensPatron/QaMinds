@@ -11,17 +11,21 @@ Objetivos:
 - Manejo de excepciones
 """
 
+
 def sumar(a, b):
     """Suma dos números"""
     return a + b
+
 
 def restar(a, b):
     """Resta dos números"""
     return a - b
 
+
 def multiplicar(a, b):
     """Multiplica dos números"""
     return a * b
+
 
 def dividir(a, b):
     """Divide dos números"""
@@ -29,14 +33,16 @@ def dividir(a, b):
         raise ValueError("No se puede dividir por cero")
     return a / b
 
+
 def mostrar_menu():
     """Muestra el menú de opciones"""
     print("\n=== CALCULADORA ===")
     print("1. Sumar")
-    print("2. Restar") 
+    print("2. Restar")
     print("3. Multiplicar")
     print("4. Dividir")
     print("5. Salir")
+
 
 def obtener_numeros():
     """Obtiene dos números del usuario"""
@@ -48,23 +54,24 @@ def obtener_numeros():
         print("Por favor ingresa números válidos")
         return obtener_numeros()
 
+
 def calculadora():
     """Función principal de la calculadora"""
     operaciones = {
-        '1': ('Suma', sumar),
-        '2': ('Resta', restar),
-        '3': ('Multiplicación', multiplicar),
-        '4': ('División', dividir)
+        "1": ("Suma", sumar),
+        "2": ("Resta", restar),
+        "3": ("Multiplicación", multiplicar),
+        "4": ("División", dividir),
     }
-    
+
     while True:
         mostrar_menu()
         opcion = input("Elige una opción (1-5): ")
-        
-        if opcion == '5':
+
+        if opcion == "5":
             print("¡Hasta luego!")
             break
-        
+
         if opcion in operaciones:
             nombre_op, funcion = operaciones[opcion]
             try:
@@ -75,6 +82,7 @@ def calculadora():
                 print(f"Error: {e}")
         else:
             print("Opción no válida. Por favor elige 1-5.")
+
 
 # TODO: Completar la función calculadora()
 # 1. Implementa el bucle principal

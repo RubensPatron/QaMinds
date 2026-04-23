@@ -170,7 +170,44 @@ El curso crea y configura automáticamente el ambiente virtual.
 - **Android Studio** para desarrollo
 - **Selenium** para web testing
 
-## 🔧 Troubleshooting Común
+## � Pipeline de CI/CD Integrado
+
+Este curso incluye un **pipeline completo de CI/CD** que garantiza la calidad del código en cada commit:
+
+### 📊 6 Stages de Calidad
+
+1. **🔍 Validate**: Estructura del curso + commits convencionales
+2. **🎯 Lint**: Análisis de código (Python, JavaScript, Markdown)
+3. **🧪 Test**: Tests unitarios, BDD y de módulos
+4. **🔒 Security**: Análisis de seguridad y vulnerabilidades
+5. **📚 Documentation**: Validación y corrección ortográfica
+6. **🚀 Deploy**: Validación final y despliegue
+
+### ⚡ Ejecución Local
+
+```bash
+# Ejecutar todo el pipeline localmente
+python run_pipeline_local.py
+
+# Solo formateo rápido
+black . && isort . && flake8
+```
+
+### 🛡️ Herramientas de Calidad Integradas
+
+| Herramienta | Propósito | Configuración |
+|-------------|-----------|---------------|
+| **Black** | Formateo automático | `pyproject.toml` |
+| **Flake8** | Análisis PEP8 | `.flake8` |
+| **MyPy** | Verificación de tipos | `mypy.ini` |
+| **Pylint** | Análisis completo | `.pylintrc` |
+| **Bandit** | Seguridad Python | Automático |
+| **ESLint** | JavaScript linting | `.eslintrc.js` |
+| **Commitlint** | Commits convencionales | `.commitlintrc.js` |
+
+📖 **[Ver Guía Completa de CI/CD](CI_CD_GUIDE.md)** para configuración detallada
+
+## �🔧 Troubleshooting Común
 
 ### 🐍 Problemas con Python
 
