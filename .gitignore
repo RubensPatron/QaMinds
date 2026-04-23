@@ -95,7 +95,17 @@ coverage.xml
 reports/
 screenshots/
 behave_results/
-*.json
+
+# JSON reports (keep config files like package.json, .markdownlint.json)
+**/reporte_verificacion.json
+behave-results.json
+bandit-report.json
+safety-report.json
+pip-audit-report.json
+licenses.json
+flake8-report.json
+coverage.json
+test-results.json
 
 # Unit test / coverage reports
 junit.xml
@@ -147,9 +157,19 @@ config/local_settings.py
 secrets/
 
 # ===== WEB STATIC FILES =====
-# Static files
+# Generated static files (not source code)
 staticfiles/
-static/
+# Django/Flask collected static files
+collected_static/
+# Generated/compiled assets
+dist/assets/
+build/static/
+# But keep source static files like:
+# - src/static/ (source code)
+# - app/static/ (source code) 
+# - static/ in root only if it's generated
+
+# Media files (uploads, user content) 
 media/
 
 # Node modules (if using npm for frontend tools)

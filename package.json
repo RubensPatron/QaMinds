@@ -1,0 +1,43 @@
+{
+  "name": "curso-python-completo",
+  "version": "2.1.0",
+  "description": "Curso completo de Python con testing, mobile testing y DevOps",
+  "private": true,
+  "scripts": {
+    "lint:js": "eslint **/*.js --ignore-pattern node_modules/",
+    "lint:md": "markdownlint-cli2 '**/*.md' --ignore-pattern node_modules/",
+    "commitlint": "commitlint --edit",
+    "validate": "python validate_course.py --validate-only"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^17.6.0",
+    "@commitlint/config-conventional": "^17.6.0",
+    "eslint": "^8.42.0",
+    "markdownlint-cli2": "^0.8.1",
+    "cspell": "^6.31.0"
+  },
+  "commitlint": {
+    "extends": ["@commitlint/config-conventional"]
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/usuario/curso-python-completo.git"
+  },
+  "keywords": [
+    "python",
+    "testing",
+    "appium",
+    "mobile-testing", 
+    "bdd",
+    "behave",
+    "selenium",
+    "devops",
+    "ci-cd",
+    "gitlab",
+    "education",
+    "curso",
+    "aprendizaje"
+  ],
+  "author": "Curso Python Team",
+  "license": "MIT"
+}
