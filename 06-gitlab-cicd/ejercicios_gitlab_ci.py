@@ -299,7 +299,7 @@ class EjerciciosGitLabCI:
             print("\n🔧 PASO 4: Pipeline de seguridad completo")
             self._crear_pipeline_security()
 
-            print("\n💡 Security gates configurados: Bandit, Safety, SonarQube")
+            print("\n💡 Security gates configurados: Bandit, pip-audit, SonarQube")
             return True
 
         except Exception as e:

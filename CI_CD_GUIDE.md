@@ -204,7 +204,7 @@ python validate_course.py
 | **pytest** | Framework de testing | `pyproject.toml` |
 | **behave** | Testing BDD | Automático |
 | **bandit** | Análisis de seguridad | Automático |
-| **safety** | Vulnerabilidades en dependencias | Automático |
+| **pip-audit** | Vulnerabilidades en dependencias | Automático |
 
 ### Node.js Tools
 
@@ -330,9 +330,6 @@ npm install
 # Desactivar colores en salida
 export NO_COLOR=1
 
-# Configurar timeout para safety
-export SAFETY_TIMEOUT=60
-
 # Nivel de verbosidad para pytest
 export PYTEST_VERBOSITY=2
 ```
@@ -374,7 +371,7 @@ El pipeline genera varios reportes:
 3. **Tests primero**: Escribir tests antes que código
 4. **Cobertura alta**: Objetivo mínimo 80%
 5. **Documentación actualizada**: README y docstrings
-6. **Seguridad**: Revisar reportes de bandit y safety
+6. **Seguridad**: Revisar reportes de bandit y pip-audit
 7. **Código limpio**: Seguir PEP8 y configuraciones
 
 ## 📞 Soporte

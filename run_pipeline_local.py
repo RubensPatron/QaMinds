@@ -69,7 +69,7 @@ def check_dependencies():
         ("pytest", "pytest --version"),
         ("behave", "behave --version"),
         ("bandit", "bandit --version"),
-        ("safety", "safety --version"),
+        ("pip-audit", "pip-audit --version"),
     ]
 
     missing_python_deps = []

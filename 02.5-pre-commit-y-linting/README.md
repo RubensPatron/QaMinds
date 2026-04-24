@@ -398,11 +398,9 @@ repos:
       - id: bandit
         args: ["-r", "src/", "-f", "json", "-o", "bandit-report.json"]
 
-  # Security checks
-  - repo: https://github.com/PyCQA/safety
-    rev: 2.3.4
-    hooks:
-      - id: safety
+  # Nota: `safety` (PyUp) requiere cuenta paga desde 2024. El curso
+  # usa `pip-audit` (PyPA) que no tiene hook oficial de pre-commit;
+  # se corre en CI en lugar del pre-commit.
 ```
 
 ## 🧪 Testing de Configuración
@@ -653,7 +651,7 @@ if __name__ == "__main__":
 ### Herramientas Complementarias
 
 - **bandit**: Análisis de seguridad
-- **safety**: Verificación de vulnerabilidades en dependencias
+- **pip-audit**: Verificación de vulnerabilidades en dependencias (reemplaza a `safety`)
 - **mypy**: Type checking estático
 - **pytest-cov**: Cobertura de tests
 
