@@ -1156,3 +1156,12 @@ def sanitizar_entrada(texto: str) -> str:
 **Próximo Módulo**: [02-ambientes-virtuales](../02-ambientes-virtuales/README.md)
 
 **¡Completa todos los ejercicios antes de avanzar al siguiente módulo!** 🚀
+
+## 💡 Soluciones de referencia
+
+Cuando hayas intentado resolver los ejercicios por tu cuenta (¡o te hayas
+implementación de referencia con notas de diseño, errores comunes y
+enlaces para profundizar.
+
+> ⚠️ Evita leerlas antes de intentar. El aprendizaje real está en el proceso
+> de equivocarse, no en copiar la respuesta correcta.

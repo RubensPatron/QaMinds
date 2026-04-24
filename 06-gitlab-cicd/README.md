@@ -571,3 +571,12 @@ debug_job:
 ---
 
 **Archivo siguiente**: `../07-appium-mobile-testing/README.md`
+
+## 💡 Soluciones de referencia
+
+Cuando hayas intentado resolver los ejercicios por tu cuenta (¡o te hayas
+implementación de referencia con notas de diseño, errores comunes y
+enlaces para profundizar.
+
+> ⚠️ Evita leerlas antes de intentar. El aprendizaje real está en el proceso
+> de equivocarse, no en copiar la respuesta correcta.
