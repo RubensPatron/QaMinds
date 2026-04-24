@@ -276,9 +276,14 @@ test:modules:
     - python -m venv venv
     - source venv/bin/activate
     - pip install --upgrade pip
+    # Dependencias minimas para que los checks.py de cada modulo puedan
+    # importar los ejercicios del estudiante (Faker para data-driven en 04).
+    - pip install "faker>=20.0.0" "behave>=1.2.6" "flask>=3.1.3" "requests>=2.33.0"
   script:
     - echo "[MODULE] Evaluando modulos con python -m evaluador..."
-    # El paquete `evaluador/` solo usa stdlib: no requiere instalar nada.
+    # El paquete `evaluador/` solo usa stdlib, pero los checks.py de
+    # algunos modulos importan archivos del estudiante que requieren
+    # dependencias concretas (faker, behave, flask, requests).
     - python -m evaluador --json --strict
   after_script:
     - source venv/bin/activate 2>/dev/null || true

@@ -1,12 +1,17 @@
 exclude_dirs:
-  - ./venv
-  - ./.venv
-  - ./node_modules
-  - ./.git
-  - ./.mypy_cache
-  - ./.pytest_cache
-  - ./build
-  - ./dist
+  - venv
+  - .venv
+  - node_modules
+  - .git
+  - .mypy_cache
+  - .pytest_cache
+  - build
+  - dist
+  # Nota: bandit matches exclude_dirs por substring del path. En
+  # Windows se normaliza a separador nativo, por eso NO se usan "./".
+  # Venvs anidados de los proyectos practicos:
+  - proyectos-practicos/01-calculadora-web/venv
+  - proyectos-practicos/02-task-manager/venv
 
 skips:
   - B101  # assert en tests

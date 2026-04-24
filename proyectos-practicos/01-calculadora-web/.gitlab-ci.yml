@@ -12,9 +12,14 @@ stages:
 
 # Variables globales
 variables:
-  PYTHON_VERSION: "3.11"
+  PYTHON_VERSION: "3.12"
   PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
   DOCKER_IMAGE_TAG: "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA"
+  # UTF-8 para consistencia con el resto del curso
+  PYTHONUTF8: "1"
+  PYTHONIOENCODING: "utf-8"
+  LANG: "C.UTF-8"
+  LC_ALL: "C.UTF-8"
 
 # Cache configuration
 cache:

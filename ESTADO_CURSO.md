@@ -46,7 +46,7 @@
 | Proyecto | Nivel | Estado | Progreso | Tecnologías |
 |----------|-------|--------|----------|-------------|
 | 01-calculadora-web | Básico | ✅ COMPLETADO | 100% | Flask, BDD, CI/CD, Docker |
-| 02-task-manager-mobile | Intermedio | ✅ BACKEND COMPLETO | 60% | Flask REST, pytest, Behave, Docker (Android/Appium pendiente) |
+| 02-task-manager | Intermedio | ⚠️ BACKEND COMPLETO | 60% | Flask REST, pytest, Behave, Docker (Android/Appium pendiente) |
 | 03-ecommerce-api | Avanzado | 📋 PLANIFICADO | 0% | FastAPI, PostgreSQL, K8s |
 | 04-game-testing-suite | Experto | 📋 PLANIFICADO | 0% | Unity, Device Farm, Analytics |
 

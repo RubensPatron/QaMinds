@@ -8,7 +8,7 @@
 ### 🎯 Componentes Implementados
 
 #### 1. Backend API REST (✅ COMPLETO)
-- **Framework**: Flask 2.3.3 con SQLAlchemy 2.0.21
+- **Framework**: Flask >=3.1.3 con SQLAlchemy >=2.0.40
 - **Base de datos**: SQLite con modelos relacionales
 - **Arquitectura**: Clean Architecture con separación de responsabilidades
 
@@ -80,11 +80,11 @@ features/
 ## 🚀 Tecnologías y Dependencias
 
 ### Backend Stack
-- **Python**: 3.8+
-- **Framework Web**: Flask 2.3.3
-- **ORM**: SQLAlchemy 2.0.21
+- **Python**: 3.12+
+- **Framework Web**: Flask >=3.1.3
+- **ORM**: SQLAlchemy >=2.0.40
 - **Base de datos**: SQLite (desarrollo)
-- **CORS**: Flask-CORS 4.0.0 (para mobile)
+- **CORS**: Flask-CORS >=6.0.0 (para mobile)
 
 ### Testing Stack
 - **Unit Testing**: pytest 7.4.2

@@ -13,14 +13,16 @@ Esta guía explica el pipeline de CI/CD implementado para el curso de Python, in
 
 ## 🚀 Resumen del Pipeline
 
-El pipeline consta de 6 stages que se ejecutan secuencialmente:
+El pipeline consta de 8 stages que se ejecutan secuencialmente:
 
 1. **Validate**: Validación de estructura y commits convencionales
 2. **Lint**: Análisis de calidad de código (Python, JavaScript, Markdown)
 3. **Test**: Ejecución de tests unitarios, BDD y de módulos
 4. **Security**: Análisis de seguridad y vulnerabilidades
-5. **Documentation**: Validación de documentación y ortografía
-6. **Deploy**: Validación final y preparación para despliegue
+5. **Build**: Construcción de imagen Docker y paquete distribuible
+6. **Integration**: Tests cross-módulo y end-to-end
+7. **Documentation**: Validación de documentación y ortografía
+8. **Deploy**: Validación final y preparación para despliegue
 
 ## ⚙️ Configuración Local
 

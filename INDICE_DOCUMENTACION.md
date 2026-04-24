@@ -129,7 +129,7 @@ Uso: `python -m evaluador [modulo] [--json] [--strict] [--quiet]`
 | [.env.example](proyectos-practicos/01-calculadora-web/.env.example) | ⚙️ Variables de entorno | ✅ |
 
 ### **Proyectos 2-4** 📋 **PLANIFICADOS**
-- **02-task-manager-mobile/**: � PLANIFICADO
+- **02-task-manager/**: ⚠️ BACKEND COMPLETO (mobile/Appium pendiente)
 - **03-ecommerce-api/**: 📋 Pendiente  
 - **04-game-testing-suite/**: 📋 Pendiente
 

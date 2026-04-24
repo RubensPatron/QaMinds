@@ -73,7 +73,7 @@ competencias.
 | # | Proyecto | Nivel | Estado | Tecnologías | Ir al Proyecto |
 |---|----------|-------|--------|-------------|----------------|
 | 1 | [Calculadora Web](proyectos-practicos/01-calculadora-web/) | Básico | ✅ COMPLETO | Flask, BDD, CI/CD, Docker | 🧮 Full-stack app |
-| 2 | [Task Manager Mobile](proyectos-practicos/02-task-manager-mobile/) | Intermedio | 📋 PLANIFICADO | Android, Backend API, Appium | 📱 Mobile + API |
+| 2 | [Task Manager](proyectos-practicos/02-task-manager/) | Intermedio | ⚠️ BACKEND COMPLETO (mobile pendiente) | Android, Backend API, Appium | 📱 Mobile + API |
 | 3 | [E-commerce API](proyectos-practicos/03-ecommerce-api/) | Avanzado | 📋 PLANIFICADO | FastAPI, PostgreSQL, K8s | 🛒 Enterprise API |
 | 4 | [Game Testing Suite](proyectos-practicos/04-game-testing-suite/) | Experto | 📋 PLANIFICADO | Unity, Device Farm, Analytics | 🎮 Testing suite |
 
@@ -230,4 +230,4 @@ python init_module.py
 
 ---
 
-*Última actualización: 24 de abril de 2026 | Versión del curso: 2.0.0*
+*Última actualización: 24 de abril de 2026 | Versión del curso: 2.1.0*

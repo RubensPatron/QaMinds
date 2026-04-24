@@ -22,7 +22,7 @@ Un proyecto estructurado para aprender Python desde cero hasta testing móvil co
 ### Proyectos Prácticos
 - **proyectos-practicos**: Aplicaciones completas integrando todo lo aprendido
   - **01-calculadora-web**: Calculadora web completa con Flask, BDD, CI/CD (✅ COMPLETADO)
-  - **02-task-manager-mobile**: App móvil con backend API y testing Appium (✅ COMPLETADO)
+  - **02-task-manager**: App con backend API REST, tests pytest/Behave y preparación móvil con Appium (⚠️ Backend completo, Android/Appium pendiente)
   - **03-ecommerce-api**: API completa de e-commerce con FastAPI (📋 PLANIFICADO)
   - **04-game-testing-suite**: Suite experta de testing para videojuegos (📋 PLANIFICADO)
 
@@ -196,14 +196,16 @@ Las soluciones de referencia viven en `<módulo>/soluciones/`.
 
 Este curso incluye un **pipeline completo de CI/CD** que garantiza la calidad del código en cada commit:
 
-### 📊 6 Stages de Calidad
+### 📊 8 Stages de Calidad
 
 1. **🔍 Validate**: Estructura del curso + commits convencionales
 2. **🎯 Lint**: Análisis de código (Python, JavaScript, Markdown)
 3. **🧪 Test**: Tests unitarios, BDD y de módulos
 4. **🔒 Security**: Análisis de seguridad y vulnerabilidades
-5. **📚 Documentation**: Validación y corrección ortográfica
-6. **🚀 Deploy**: Validación final y despliegue
+5. **📦 Build**: Docker image + paquete distribuible
+6. **🔗 Integration**: Tests cross-módulo y end-to-end
+7. **📚 Documentation**: Validación y corrección ortográfica
+8. **🚀 Deploy**: Validación final y despliegue
 
 ### ⚡ Ejecución Local
 

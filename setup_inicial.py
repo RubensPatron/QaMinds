@@ -11,7 +11,7 @@ proyectos prácticos.
 
 Autor: Curso Python Automatizado
 Fecha: 2026-04-24
-Versión: 2.0.0
+Versión: 2.1.0
 ===============================================
 """
 

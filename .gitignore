@@ -98,6 +98,8 @@ behave_results/
 
 # JSON reports (keep config files like package.json, .markdownlint.json)
 **/reporte_verificacion.json
+**/behave_report.json
+**/verification_results.json
 behave-results.json
 bandit-report.json
 safety-report.json
@@ -334,3 +336,4 @@ Thumbs.db
 progreso.json
 04-behave-bdd/behave_report.json
 .bandit-report.json
+.commit-msg.txt

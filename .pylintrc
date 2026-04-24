@@ -364,4 +364,5 @@ known-standard-library=
 
 [EXCEPTIONS]
 # Excepciones que serán emitidas como warning en lugar de error
-overgeneral-exceptions=Exception
+# Nota: pylint >=3 requiere nombres totalmente calificados (builtins.Exception)
+overgeneral-exceptions=builtins.Exception
