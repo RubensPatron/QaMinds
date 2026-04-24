@@ -118,6 +118,22 @@ validate:lockfiles:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
 
 # ===============================================
+# #21: Validacion de configuracion de Renovate
+# ===============================================
+# Renovate (bot de actualizacion automatica de deps) lee renovate.json.
+# Si la config tiene un typo o un schema invalido, los MRs de upgrade
+# se rompen silenciosamente. Este job lo atrapa antes del merge.
+validate:renovate:
+  stage: validate
+  image: node:20-alpine
+  script:
+    - npx --yes --package=renovate -- renovate-config-validator
+  rules:
+    - changes:
+        - "renovate.json"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+# ===============================================
 # STAGE: LINT - Calidad de código
 # ===============================================
 
