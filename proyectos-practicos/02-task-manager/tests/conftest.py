@@ -10,6 +10,12 @@ import pytest
 backend_dir = Path(__file__).parent.parent / "backend"
 sys.path.insert(0, str(backend_dir))
 
+# Add project root so that ``mobile`` (parte mobile del proyecto) sea
+# importable como paquete top-level desde los tests de tests/mobile/.
+project_root = Path(__file__).parent.parent
+if str(project_root) not in sys.path:
+    sys.path.insert(0, str(project_root))
+
 from app import create_task_manager_app  # noqa: E402
 from models import Category, Priority, Status, Task, db  # noqa: E402,F401
 

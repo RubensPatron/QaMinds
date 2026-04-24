@@ -12,8 +12,11 @@ Desarrollar una aplicación móvil completa de gestión de tareas que integre:
 - **Testing BDD** con Behave — ✅ Features implementadas
 - **Pipeline CI/CD** GitLab — ✅ Configurado
 - **Contenedorización** con Docker — ✅ Implementado
-- **Aplicación Android nativa** — 📋 Planificado
-- **Testing automatizado móvil** con Appium — 📋 Planificado
+- **SDK Python para la app móvil** (`mobile/client/`) — ✅ Implementado
+- **Page Objects estilo Appium** (`mobile/app/`) — ✅ Implementado
+- **Driver simulado para CI sin Android** (`FakeAppiumDriver`) — ✅ Implementado
+- **Testing automatizado móvil** con Behave + page objects — ✅ Implementado
+- **Aplicación Android nativa** (APK build) — 📋 Planificado (requiere Android Studio, ver módulo 08)
 
 ## 🏗️ Arquitectura
 

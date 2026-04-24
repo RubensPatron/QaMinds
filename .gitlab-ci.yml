@@ -624,6 +624,51 @@ integration:end-to-end:
   allow_failure: true
 
 # ===============================================
+# #16: Tests de integracion con Testcontainers
+# ===============================================
+# Levanta la imagen Docker real del proyecto 02-task-manager y corre
+# los tests pytest marcados con @pytest.mark.integration. Esto valida
+# el contrato API <-> SDK movil contra un contenedor de produccion,
+# no contra Flask test_client.
+#
+# Requiere docker-in-docker como service. Si por algun motivo el DinD
+# no levanta (runner sin privileged mode, etc.) los tests se skipean
+# limpiamente porque ``shutil.which("docker")`` devuelve None.
+integration:testcontainers:
+  stage: integration
+  image: docker:24.0.5
+  services:
+    - docker:24.0.5-dind
+  variables:
+    # Testcontainers necesita saber donde esta el daemon DinD.
+    DOCKER_HOST: "tcp://docker:2375"
+    DOCKER_TLS_CERTDIR: ""
+    # Evita ryuk (cleanup container) porque a veces falla en DinD.
+    TESTCONTAINERS_RYUK_DISABLED: "true"
+  before_script:
+    - apk add --no-cache python3 py3-pip py3-virtualenv
+    - cd proyectos-practicos/02-task-manager
+    - python3 -m venv venv
+    - . venv/bin/activate
+    - pip install --upgrade pip
+    - pip install -r requirements.txt
+  script:
+    - echo "[INTEGRATION] Levantando contenedor real del Task Manager..."
+    - . venv/bin/activate
+    - python -m pytest tests/integration -v --no-cov --junitxml=integration-results.xml
+  artifacts:
+    when: always
+    expire_in: 1 week
+    reports:
+      junit: proyectos-practicos/02-task-manager/integration-results.xml
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes:
+        - proyectos-practicos/02-task-manager/**/*
+  allow_failure: true
+
+# ===============================================
 # STAGE: DOCUMENTATION - Validación de docs
 # ===============================================
 
