@@ -30,7 +30,7 @@
 | [evaluador/](evaluador/) | 📦 Paquete que corre los `checks.py` de cada módulo (stdlib-only) | ✅ Estable |
 | [tests/](tests/) | 🧪 Meta-tests del paquete evaluador (pytest, 53 tests) | ✅ Verde |
 | `<módulo>/checks.py` | 📝 Contrato declarativo de evaluación por módulo | ✅ 9/9 módulos |
-| `<módulo>/soluciones/` | 💡 Implementaciones de referencia (código en mod.01; guía escrita en mods. 02, 02.5, 03-08) | ✅ 9/9 módulos |
+| `<módulo>/soluciones/` | 💡 Implementaciones de referencia ejecutables | ✅ 9/9 módulos |
 
 Uso: `python -m evaluador [modulo] [--json] [--strict] [--quiet]`
 

@@ -1,5 +1,9 @@
 # Soluciones del Módulo 08: Android Studio
 
+📄 **Verificador ejecutable del entorno**:
+[`verificar_android_solucion.sh`](verificar_android_solucion.sh) — checa
+variables de entorno, PATH, SDK components y device conectado.
+
 ## 🎯 Checklist de instalación
 
 - [ ] Android Studio instalado (Koala o superior)

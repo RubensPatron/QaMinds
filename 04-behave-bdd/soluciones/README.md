@@ -1,5 +1,9 @@
 # Soluciones del Módulo 04: Behave (BDD)
 
+📄 **Ejemplo ejecutable end-to-end**:
+[`calculadora_bdd/`](calculadora_bdd/) — feature file en Gherkin-español,
+environment, steps y lógica. Corre con ``cd calculadora_bdd && behave``.
+
 ## 🎯 Estructura estándar
 
 ```text

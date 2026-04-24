@@ -1,5 +1,9 @@
 # Soluciones del Módulo 05: Git básico
 
+📄 **Demo ejecutable** del flujo mínimo (init → add → commit → branch
+→ merge → log): [`git_workflow_solucion.sh`](git_workflow_solucion.sh).
+Correr con ``bash git_workflow_solucion.sh``.
+
 ## 🎯 Flujo mínimo a dominar
 
 ```bash
