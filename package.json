@@ -4,7 +4,7 @@
   "description": "Curso completo de Python con testing, mobile testing y DevOps",
   "private": true,
   "scripts": {
-    "lint:js": "eslint **/*.js --ignore-pattern node_modules/",
+    "lint:js": "eslint .",
     "lint:md": "markdownlint-cli2 '**/*.md' --ignore-pattern node_modules/",
     "commitlint": "commitlint --edit",
     "validate": "python validate_course.py --validate-only"
@@ -12,7 +12,9 @@
   "devDependencies": {
     "@commitlint/cli": "^17.6.0",
     "@commitlint/config-conventional": "^17.6.0",
-    "eslint": "^8.42.0",
+    "@eslint/js": "^9.20.0",
+    "eslint": "^9.20.0",
+    "globals": "^15.15.0",
     "markdownlint-cli2": "^0.8.1",
     "cspell": "^6.31.0"
   },

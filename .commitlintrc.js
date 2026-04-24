@@ -16,7 +16,7 @@ module.exports = {
         'ci',       // Cambios en la configuración de CI/CD
         'revert',   // Revierte un commit previo
         'wip',      // Work in progress (solo para desarrollo)
-        'module'    // Cambios específicos de módulos del curso
+        'module',    // Cambios específicos de módulos del curso
       ],
     ],
     'type-case': [2, 'always', 'lower-case'],
