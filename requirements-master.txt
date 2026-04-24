@@ -40,9 +40,12 @@ hypothesis>=6.75.1
 
 # ===== WEB FRAMEWORKS Y APIs =====
 # Flask ecosystem
-flask>=2.3.2
+# Notas de seguridad (pip-audit 2026-04):
+#   flask>=3.1.3        -> CVE-2026-27205
+#   flask-cors>=6.0.0   -> CVE-2024-6844, 6866, 6839, 1681, PYSEC-2024-71
+flask>=3.1.3
 flask-restful>=0.3.10
-flask-cors>=4.0.0
+flask-cors>=6.0.0
 flask-jwt-extended>=4.5.2
 gunicorn>=20.1.0
 
@@ -52,8 +55,8 @@ uvicorn[standard]>=0.22.0
 pydantic>=1.10.7
 starlette>=0.27.0
 
-# Requests y HTTP
-requests>=2.31.0
+# Requests y HTTP (requests>=2.33.0 -> CVE-2024-35195, 47081, 2026-25645)
+requests>=2.33.0
 httpx>=0.24.1
 urllib3>=2.0.2
 
@@ -84,7 +87,7 @@ docker>=6.1.2
 
 # Environment management
 python-decouple>=3.8
-python-dotenv>=1.0.0
+python-dotenv>=1.2.2  # CVE-2026-28684
 
 # ===== UTILIDADES Y DESARROLLO =====
 # Logging y configuración
@@ -258,7 +261,7 @@ mkdocs-material>=8.5.0
 
 # ===== UTILITIES =====
 # Configuración y variables de entorno
-python-dotenv>=0.20.0
+python-dotenv>=1.2.2  # CVE-2026-28684
 pydantic>=1.10.0
 
 # CLI tools
