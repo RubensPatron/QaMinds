@@ -230,4 +230,4 @@ python init_module.py
 
 ---
 
-*Última actualización: 23 de abril de 2026 | Versión del curso: 2.0.0*
+*Última actualización: 24 de abril de 2026 | Versión del curso: 2.0.0*

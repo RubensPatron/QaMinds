@@ -256,4 +256,4 @@ Uso: `python -m evaluador [modulo] [--json] [--strict] [--quiet]`
 
 ---
 
-*Última actualización: 23 de abril de 2026 | Documentación v2.0.0*
+*Última actualización: 24 de abril de 2026 | Documentación v2.0.0*

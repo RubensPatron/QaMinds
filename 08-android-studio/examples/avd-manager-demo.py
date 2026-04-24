@@ -460,7 +460,9 @@ class AVDManager:
             if self.create_avd(config_name):
                 created_count += 1
 
-        print(f"\n📊 Suite de testing: {created_count}/{len(test_configs)} AVDs creados")
+        print(
+            f"\n📊 Suite de testing: {created_count}/{len(test_configs)} AVDs creados"
+        )
         return created_count == len(test_configs)
 
     def demonstrate_avd_management(self):

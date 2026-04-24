@@ -392,7 +392,12 @@ class ProjectVerifier:
         summary = self.results["summary"]
 
         # Status icon
-        status_icons = {"excellent": "🟢", "good": "🟡", "fair": "🟠", "needs_work": "🔴"}
+        status_icons = {
+            "excellent": "🟢",
+            "good": "🟡",
+            "fair": "🟠",
+            "needs_work": "🔴",
+        }
 
         status = summary["project_status"]
         icon = status_icons.get(status, "⚪")

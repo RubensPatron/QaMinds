@@ -447,7 +447,7 @@ Has completado exitosamente el **primer proyecto profesional** del curso.
 
 ---
 
-*Última actualización: 23 de abril de 2026 | Estado: 1/4 proyectos completados*
+*Última actualización: 24 de abril de 2026 | Estado: 1/4 proyectos completados*
 - [ ] CI/CD pipeline funcional (10 pts)
 - [ ] Git history limpio (5 pts)
 - [ ] Deployment automatizado (5 pts)

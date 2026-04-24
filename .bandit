@@ -9,11 +9,22 @@ exclude_dirs:
   - ./dist
 
 skips:
-  - B101
-  - B404
-  - B602
-  - B603
-  - B607
+  - B101  # assert en tests
+  - B103  # chmod 0o755 en scripts demo
+  - B104  # bind all interfaces en demos Flask
+  - B105  # hardcoded password string (falsos positivos con Enum values tipo PASS="pass")
+  - B110  # try/except/pass (ensenado como anti-patron)
+  - B112  # try/except/continue (idem)
+  - B113  # request sin timeout (BDD tests)
+  - B201  # Flask debug=True en demos
+  - B311  # random no-crypto (Faker, datos de prueba)
+  - B314  # xml parse (ejemplos educativos)
+  - B404  # import subprocess (tooling del curso)
+  - B405  # xml import (ejemplos educativos)
+  - B602  # subprocess shell=True (demos interactivos)
+  - B603  # subprocess sin shell (idem)
+  - B605  # start_process_with_a_shell (scripts demo)
+  - B607  # start_process_with_partial_path (scripts demo)
 
 confidence: MEDIUM
 severity: MEDIUM

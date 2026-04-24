@@ -169,8 +169,7 @@ def menu_principal():
 # Ejercicios prácticos para el estudiante:
 def ejercicios_sugeridos():
     """Lista de ejercicios para practicar"""
-    print(
-        """
+    print("""
 🎯 EJERCICIOS ADICIONALES:
 
 1. Crea tres ambientes diferentes:
@@ -190,8 +189,7 @@ def ejercicios_sugeridos():
    - Prueba pipenv o poetry si estás avanzado
 
 5. Configura tu IDE favorito para usar el ambiente virtual
-"""
-    )
+""")
 
 
 if __name__ == "__main__":
