@@ -46,7 +46,7 @@ source venv/bin/activate
 pip install -r requirements-master.txt
 
 # 3. Instalar herramientas adicionales de Python
-pip install black flake8 isort mypy pylint pytest behave bandit safety
+pip install black flake8 isort mypy pylint pytest behave bandit pip-audit
 
 # 4. Instalar dependencias de Node.js (opcional)
 npm install
@@ -164,8 +164,8 @@ score por módulo, competencias y detalle por check. Ver
 # Análisis de seguridad con bandit
 bandit -r . -f json -o bandit-report.json
 
-# Verificación de dependencias con safety
-safety check --json --output safety-report.json
+# Verificación de vulnerabilidades en dependencias con pip-audit
+pip-audit --format=json --output=pip-audit-report.json
 ```
 
 ### Stage 5: Documentation
@@ -264,7 +264,7 @@ python -c "from run_pipeline_local import stage_lint; stage_lint()"
 
 # Limpiar archivos temporales
 rm -rf .pytest_cache/ .mypy_cache/ __pycache__/ .coverage htmlcov/
-rm -f bandit-report.json safety-report.json behave-results.json
+rm -f bandit-report.json pip-audit-report.json behave-results.json
 ```
 
 ## 🔧 Solución de Problemas
@@ -363,7 +363,7 @@ El pipeline genera varios reportes:
 
 - **coverage.xml** - Cobertura de tests
 - **bandit-report.json** - Análisis de seguridad
-- **safety-report.json** - Vulnerabilidades de dependencias
+- **pip-audit-report.json** - Vulnerabilidades de dependencias
 - **behave-results.json** - Resultados de tests BDD
 - **pylint-report.txt** - Análisis completo de código
 

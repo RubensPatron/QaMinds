@@ -752,14 +752,14 @@ build-app:
 security-scan:
   stage: security
   before_script:
-    - pip install bandit safety
+    - pip install bandit pip-audit
   script:
     - bandit -r src/ -f json -o bandit-report.json || true
-    - safety check --json --output safety-report.json || true
+    - pip-audit --format=json --output=pip-audit-report.json || true
   artifacts:
     paths:
       - bandit-report.json
-      - safety-report.json
+      - pip-audit-report.json
     expire_in: 1 week
   allow_failure: true
 

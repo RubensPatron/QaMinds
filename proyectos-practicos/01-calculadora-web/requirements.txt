@@ -42,7 +42,7 @@ sentry-sdk[flask]>=1.9.0
 # ===== SECURITY =====
 # bandit>=1.8 es requerido para Python 3.12+ (remueve el uso de ast.Num)
 bandit>=1.8.0
-safety>=2.2.0
+pip-audit>=2.7.0
 
 # ===== UTILITIES =====
 # Date/time handling

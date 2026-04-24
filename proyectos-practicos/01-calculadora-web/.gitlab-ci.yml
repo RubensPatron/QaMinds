@@ -184,13 +184,13 @@ security:dependency-scan:
   stage: security
   image: python:${PYTHON_VERSION}-slim
   before_script:
-    - pip install safety
+    - pip install pip-audit
   script:
-    - safety check --json --output=safety-report.json || true
-    - safety check --requirement requirements.txt || echo "⚠️  Vulnerabilidades encontradas en dependencias"
+    - pip-audit --format=json --output=pip-audit-report.json || true
+    - pip-audit --requirement requirements.txt || echo "⚠️  Vulnerabilidades encontradas en dependencias"
   artifacts:
     reports:
-      sast: safety-report.json
+      dependency_scanning: pip-audit-report.json
     expire_in: 1 week
   allow_failure: true
 

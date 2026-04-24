@@ -6,7 +6,33 @@ en menos de 15 minutos. Si algo falla, salta a [Troubleshooting](#-troubleshooti
 > **Requisitos previos**: Python **3.12+**, Git, una terminal
 > (PowerShell, bash o zsh). Nada más.
 
-## ⏱️ Los 5 pasos
+## 🛣️ Elige tu camino
+
+| Camino | Cuándo usarlo | Tiempo |
+|--------|---------------|--------|
+| **A. Automatizado** (`setup_inicial.py`) | Primera vez, máquina limpia, quieres todo listo de una. | ≈8 min |
+| **B. Manual** (5 pasos) | Quieres entender cada pieza, ya tienes venv, o el automático falló. | ≈15 min |
+
+### Camino A: Automatizado (recomendado)
+
+```bash
+git clone https://gitlab.com/jpgarduno-cursos/python.git curso-python
+cd curso-python
+python setup_inicial.py        # crea venv, instala deps, configura git hooks
+# Luego:
+#   Linux/Mac:           source venv/bin/activate
+#   Git Bash (Windows):  source venv/Scripts/activate
+#   PowerShell:          venv\Scripts\Activate.ps1
+python -m evaluador
+```
+
+Salta directo a [📊 Qué significa cada estado](#-qué-significa-cada-estado).
+Si `setup_inicial.py` falla, usa el camino manual y revisa
+[Troubleshooting](#-troubleshooting).
+
+---
+
+## ⏱️ Camino B: Los 5 pasos manuales
 
 ### 1. Clonar (≈1 min)
 
@@ -176,6 +202,48 @@ chcp 65001
 ```
 
 O usa Windows Terminal (recomendado) en vez de `cmd.exe` clásico.
+
+### `pre-commit` falla en el primer commit
+
+Es normal la primera vez: instala los hooks en cada entorno.
+
+```bash
+pre-commit install            # instala los hooks git locales
+pre-commit run --all-files    # corre todo manualmente
+```
+
+Si un hook modifica archivos (black/isort normalmente hacen eso),
+vuelve a `git add` los cambios y commit de nuevo.
+
+### `commitlint` rechaza mi commit
+
+El título debe seguir [Conventional Commits](https://www.conventionalcommits.org/):
+`tipo(scope): mensaje`, minúsculas, sin punto final. Ejemplos válidos:
+
+```text
+feat(evaluador): agrega check de docstrings
+fix(ci): corrige ruta del reporte JUnit
+docs(rubrica): clarifica categoría competencia
+```
+
+Tipos aceptados: `feat`, `fix`, `docs`, `style`, `refactor`, `test`,
+`chore`, `perf`, `ci`, `build`, `revert`.
+
+### `pip-audit` reporta vulnerabilidades
+
+1. Revisa la recomendación que imprime (usualmente un bump de versión).
+2. Actualiza `requirements-master.txt` (o el del proyecto) al mínimo
+   seguro.
+3. Si no hay fix upstream, documenta la decisión en el PR.
+
+### `validate_course.py` falla pero todo parece bien
+
+```bash
+python validate_course.py --validate-only
+cat validation-report.xml    # mira exactamente qué caso falló
+```
+
+Cada falla tiene un `<failure message="...">` con el detalle.
 
 ## 🎯 Siguiente paso
 

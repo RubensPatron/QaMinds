@@ -107,7 +107,7 @@ lint:python:
     - source venv/bin/activate
     - pip install --upgrade pip
     # bandit>=1.8 es necesario para Python 3.12+ (removio ast.Num)
-    - pip install "black==23.9.1" "flake8==7.1.1" "isort==5.13.2" "pylint==3.3.1" "bandit>=1.8.0,<2" safety
+    - pip install "black==23.9.1" "flake8==7.1.1" "isort==5.13.2" "pylint==3.3.1" "bandit>=1.8.0,<2"
   script:
     - echo "[PYTHON] Linting Python..."
 
@@ -298,17 +298,15 @@ security:dependency-scan:
   stage: security
   image: python:3.12-slim
   before_script:
-    - pip install safety pip-audit
+    - pip install pip-audit
   script:
     - echo "[SEARCH] Escaneando dependencias por vulnerabilidades..."
-    - safety check --json --output safety-report.json || echo "Safety scan completed"
     - pip-audit --format=json --output=pip-audit-report.json || echo "Pip-audit scan completed"
     - pip-audit --format=cyclonedx --output=sbom.json || echo "SBOM generated"
   artifacts:
     reports:
       dependency_scanning: pip-audit-report.json
     paths:
-      - safety-report.json
       - sbom.json
     expire_in: 1 week
   allow_failure: true
@@ -346,22 +344,9 @@ security:bandit:
     expire_in: 1 week
   allow_failure: true
 
-security:safety:
-  stage: security
-  before_script:
-    - python -m venv venv
-    - source venv/bin/activate
-    - pip install safety
-  script:
-    - echo "[PROTECT] Verificando vulnerabilidades en dependencias..."
-    - safety check --json --output safety-report.json || echo "Safety check completed"
-    - safety check || echo "Safety check text report generated"
-  artifacts:
-    paths:
-      - safety-report.json
-    when: always
-    expire_in: 1 week
-  allow_failure: true
+# Nota: `safety` fue removido (requiere cuenta paga desde 2024); `pip-audit`
+# cubre el mismo caso de uso usando la Python Vulnerability Database (PyPI
+# Advisory DB + OSV) y es el scanner recomendado por PyPA.
 
 # ===============================================
 # STAGE: BUILD - Construcción de artefactos

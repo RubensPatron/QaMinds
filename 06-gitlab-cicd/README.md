@@ -194,14 +194,14 @@ security_scan:
   stage: security
   image: python:3.12
   before_script:
-    - pip install bandit safety
+    - pip install bandit pip-audit
   script:
     - bandit -r src/ -f json -o bandit-report.json
-    - safety check --json --output safety-report.json
+    - pip-audit --format=json --output=pip-audit-report.json
   artifacts:
     paths:
       - bandit-report.json
-      - safety-report.json
+      - pip-audit-report.json
     expire_in: 1 week
   allow_failure: true
 

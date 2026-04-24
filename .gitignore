@@ -102,7 +102,6 @@ behave_results/
 **/verification_results.json
 behave-results.json
 bandit-report.json
-safety-report.json
 pip-audit-report.json
 licenses.json
 flake8-report.json

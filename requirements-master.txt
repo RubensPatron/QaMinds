@@ -116,7 +116,8 @@ pydocstyle>=6.3.0
 autopep8>=2.0.2
 
 # Security
-safety>=2.3.5
+# safety removido: requiere cuenta paga desde 2024. Usamos pip-audit (PyPA).
+pip-audit>=2.7.0
 semgrep>=1.25.0
 
 # Performance
@@ -251,7 +252,7 @@ pre-commit-hooks>=4.4.0
 
 # ===== SECURITY =====
 bandit>=1.7.0
-safety>=2.2.0
+# safety reemplazado por pip-audit (ver arriba)
 
 # ===== DOCUMENTATION =====
 sphinx>=5.0.0

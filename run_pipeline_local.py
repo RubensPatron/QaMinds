@@ -273,13 +273,13 @@ def stage_security():
         print("⚠️ Bandit encontró problemas de seguridad")
         success = False
 
-    # Safety dependency check
+    # Dependency vulnerability scan con pip-audit
     if not run_command(
-        "safety check --json --output safety-report.json",
-        "Verificando dependencias con safety",
+        "pip-audit --format=json --output=pip-audit-report.json",
+        "Verificando dependencias con pip-audit",
         check_exit_code=False,
     ):
-        print("⚠️ Safety encontró vulnerabilidades en dependencias")
+        print("⚠️ pip-audit encontró vulnerabilidades en dependencias")
 
     return success
 

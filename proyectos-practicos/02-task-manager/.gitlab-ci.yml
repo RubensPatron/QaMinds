@@ -55,19 +55,19 @@ validate:security:
     - python -m venv venv
     - source venv/bin/activate
     - pip install --upgrade pip
-    - pip install bandit safety
+    - pip install bandit pip-audit
   script:
     - echo "🔒 Running security validation..."
     - cd proyectos-practicos/02-task-manager
     - bandit -r backend/ -f json -o bandit-report.json || true
-    - safety check --json --output safety-report.json || true
+    - pip-audit --format=json --output=pip-audit-report.json || true
     - echo "✅ Security validation completed"
   artifacts:
     reports:
       sast:
         - proyectos-practicos/02-task-manager/bandit-report.json
     paths:
-      - proyectos-practicos/02-task-manager/safety-report.json
+      - proyectos-practicos/02-task-manager/pip-audit-report.json
     expire_in: 1 week
   rules:
     - if: $CI_COMMIT_BRANCH
