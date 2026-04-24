@@ -68,6 +68,7 @@ python run_pipeline_local.py
 **Propósito**: Validar estructura del curso y commits convencionales
 
 **Comandos**:
+
 ```bash
 # Validar estructura
 python validate_course.py --validate-only
@@ -77,6 +78,7 @@ npx commitlint --from HEAD~1 --to HEAD
 ```
 
 **Archivos de configuración**:
+
 - `.commitlintrc.js` - Reglas para commits convencionales
 
 ### Stage 2: Lint
@@ -119,6 +121,7 @@ npx markdownlint-cli2 '**/*.md' --ignore-pattern node_modules/
 ```
 
 **Archivos de configuración**:
+
 - `.flake8` - Configuración de flake8
 - `mypy.ini` - Configuración de mypy
 - `.pylintrc` - Configuración de pylint
@@ -175,6 +178,7 @@ npx cspell '**/*.md' '**/*.py' --config cspell.json
 ```
 
 **Archivos de configuración**:
+
 - `cspell.json` - Diccionario y configuración ortográfica
 
 ### Stage 6: Deploy
@@ -268,6 +272,7 @@ rm -f bandit-report.json safety-report.json behave-results.json
 ### Problemas Comunes
 
 #### 1. Black formatting errors
+
 ```bash
 # Problema: "would reformat X files"
 # Solución: Aplicar formato automáticamente
@@ -275,6 +280,7 @@ black .
 ```
 
 #### 2. Import order errors (isort)
+
 ```bash
 # Problema: "Imports are incorrectly sorted"
 # Solución: Reordenar imports automáticamente
@@ -282,6 +288,7 @@ isort .
 ```
 
 #### 3. Flake8 line length
+
 ```bash
 # Problema: "E501 line too long"
 # Solución: Configurar en .flake8 o refactorizar
@@ -289,6 +296,7 @@ isort .
 ```
 
 #### 4. MyPy type errors
+
 ```bash
 # Problema: "error: Cannot determine type"
 # Solución: Añadir type hints o ignore
@@ -296,6 +304,7 @@ isort .
 ```
 
 #### 5. Tests no encontrados
+
 ```bash
 # Problema: "No tests ran"
 # Solución: Verificar estructura de tests
@@ -304,6 +313,7 @@ isort .
 ```
 
 #### 6. Dependencias Node.js faltantes
+
 ```bash
 # Problema: "npx: command not found"
 # Solución: Instalar Node.js y dependencias
@@ -330,7 +340,9 @@ export PYTEST_VERBOSITY=2
 ### Configuración de IDE
 
 #### VS Code
+
 Añadir a `.vscode/settings.json`:
+
 ```json
 {
   "python.formatting.provider": "black",

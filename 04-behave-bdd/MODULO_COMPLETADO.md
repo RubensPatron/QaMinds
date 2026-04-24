@@ -25,77 +25,85 @@ El **Módulo 4: Behave BDD** está **100% completo** e incluye una implementaci�
 ## 📁 Componentes Implementados
 
 ### 1. **README.md** (📚 Tutorial Completo)
+
 - **Tamaño:** ~700 líneas
 - **Contenido:** Tutorial exhaustivo de BDD con Behave
 - **Incluye:**
-  - Conceptos fundamentales de BDD
-  - Sintaxis completa de Gherkin  
-  - Configuración de Behave
-  - Data Driven Testing avanzado
-  - Patrón Scenario Outline
-  - Integración con CSV/JSON
-  - Datos generados dinámicamente
-  - Seguridad en testing
-  - Integración con base de datos
+    - Conceptos fundamentales de BDD
+    - Sintaxis completa de Gherkin  
+    - Configuración de Behave
+    - Data Driven Testing avanzado
+    - Patrón Scenario Outline
+    - Integración con CSV/JSON
+    - Datos generados dinámicamente
+    - Seguridad en testing
+    - Integración con base de datos
 
 ### 2. **ejercicio_data_driven.py** (⚙️ Sistema Avanzado)
+
 - **Tamaño:** ~958 líneas
 - **Características:**
-  - Sistema completo de Data Driven Testing
-  - Generación automática de proyecto Behave
-  - Simulador de e-commerce para testing
-  - Step definitions completas
-  - Environment configuration
-  - Generación de datos de prueba (CSV/JSON)
-  - Runner script para ejecución
-  - Sistema de reportes avanzado
+    - Sistema completo de Data Driven Testing
+    - Generación automática de proyecto Behave
+    - Simulador de e-commerce para testing
+    - Step definitions completas
+    - Environment configuration
+    - Generación de datos de prueba (CSV/JSON)
+    - Runner script para ejecución
+    - Sistema de reportes avanzado
 
 ### 3. **features/calculadora.feature** (🥒 Feature Funcional)
+
 - **Contenido:**
-  - Feature completa de calculadora
-  - Scenarios básicos y avanzados
-  - Scenario Outline con Examples
-  - Manejo de casos edge (división por cero)
-  - Tags para organización (@calculadora, @basico, @avanzado)
+    - Feature completa de calculadora
+    - Scenarios básicos y avanzados
+    - Scenario Outline con Examples
+    - Manejo de casos edge (división por cero)
+    - Tags para organización (@calculadora, @basico, @avanzado)
 
 ### 4. **features/environment.py** (🌍 Configuration)
+
 - **Funcionalidades:**
-  - Hooks completos (before_all, after_all, etc.)
-  - Sistema de logging detallado
-  - Manejo de configuración JSON
-  - Generación automática de reportes
-  - Estadísticas por features y tags
-  - Manejo de excepciones robusto
+    - Hooks completos (before_all, after_all, etc.)
+    - Sistema de logging detallado
+    - Manejo de configuración JSON
+    - Generación automática de reportes
+    - Estadísticas por features y tags
+    - Manejo de excepciones robusto
 
 ### 5. **features/steps/calculadora_steps.py** (🎯 Step Definitions)
+
 - **Implementación:**
-  - Clase Calculadora completa con todas las operaciones
-  - Step definitions para todos los scenarios
-  - Manejo de errores y excepciones
-  - Sistema de historial de operaciones
-  - Steps de debugging y verificación
-  - Soporte para operaciones múltiples
+    - Clase Calculadora completa con todas las operaciones
+    - Step definitions para todos los scenarios
+    - Manejo de errores y excepciones
+    - Sistema de historial de operaciones
+    - Steps de debugging y verificación
+    - Soporte para operaciones múltiples
 
 ### 6. **verificar_modulo.py** (🔍 Sistema de Verificación)
+
 - **Capacidades:**
-  - Verificación completa de estructura
-  - Validación de contenido y sintaxis
-  - Tests de funcionalidad automáticos  
-  - Verificación de dependencias
-  - Tests de integración
-  - Reporte detallado en JSON
+    - Verificación completa de estructura
+    - Validación de contenido y sintaxis
+    - Tests de funcionalidad automáticos  
+    - Verificación de dependencias
+    - Tests de integración
+    - Reporte detallado en JSON
 
 ---
 
 ## 🧪 Tests y Validación
 
 ### Verificación Automática
+
 ```bash
 # Ejecutar verificación completa del módulo
 python verificar_modulo.py
 ```
 
 **Resultados de Tests:**
+
 - ✅ **Estructura de archivos:** 5/5 archivos presentes
 - ✅ **Sintaxis Python:** 3/3 archivos válidos
 - ✅ **Sintaxis Gherkin:** 1/1 features válidas
@@ -104,6 +112,7 @@ python verificar_modulo.py
 - ✅ **Integración:** Sistema completo funcional
 
 ### Tests de Funcionalidad
+
 1. **✅ Suma:** `5 + 3 = 8`
 2. **✅ Resta:** `10 - 4 = 6`  
 3. **✅ Multiplicación:** `3 * 4 = 12`
@@ -116,12 +125,14 @@ python verificar_modulo.py
 ## 🚀 Funcionalidades Destacadas
 
 ### 📊 Data Driven Testing Avanzado
+
 - **Scenario Outline** con múltiples conjuntos de Examples
 - Integración con **archivos CSV y JSON** para datos externos
 - **Faker** para generación de datos dinámicos
 - Soporte para **múltiples ambientes** (dev, staging, prod)
 
 ### 🎯 Sistema de E-commerce Completo
+
 - Simulación de registro de usuarios con validaciones
 - Gestión de productos con categorías
 - Procesamiento de órdenes en batch
@@ -129,6 +140,7 @@ python verificar_modulo.py
 - Tests de performance y carga
 
 ### 📈 Reporting Profesional
+
 - Reportes automáticos en **JSON**
 - Estadísticas por **features y tags**
 - Análisis de **performance** y tiempos
@@ -136,6 +148,7 @@ python verificar_modulo.py
 - Integración con **sistemas CI/CD**
 
 ### 🔧 Herramientas de Desarrollo
+
 - **Runner script** personalizable
 - **Environment configuration** flexible  
 - Sistema de **logs** estructurado
@@ -147,16 +160,19 @@ python verificar_modulo.py
 ## 📝 Comandos de Ejecución
 
 ### Verificación del Módulo
+
 ```bash
 python verificar_modulo.py
 ```
 
 ### Ejecutar Sistema Data Driven
+
 ```bash
 python ejercicio_data_driven.py
 ```
 
 ### Ejecutar Tests BDD (después de generar proyecto)
+
 ```bash
 cd data_driven_tests
 pip install -r requirements.txt
@@ -164,6 +180,7 @@ behave features/
 ```
 
 ### Ejecutar Tests con Tags Específicos
+
 ```bash
 behave --tags @usuarios
 behave --tags @productos
@@ -175,21 +192,25 @@ behave --tags @data_driven
 ## 🎓 Aprendizajes Clave
 
 ### 1. **BDD Methodology**
+
 - Colaboración entre técnicos y no-técnicos
 - Documentación viviente con Gherkin
 - Testing centrado en el comportamiento del usuario
 
 ### 2. **Data Driven Testing**
+
 - Separación de datos y lógica de testing
 - Reutilización de scenarios con múltiples datasets
 - Mantenimiento simplificado de tests
 
 ### 3. **Professional Testing**
+
 - Estructura de proyecto escalable
 - Reporting automático y detallado
 - Integración con pipelines CI/CD
 
 ### 4. **Behave Framework**
+
 - Environment hooks para configuración
 - Step definitions reutilizables
 - Tags para organización y filtrado

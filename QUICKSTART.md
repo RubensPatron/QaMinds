@@ -117,7 +117,7 @@ Para detalles de pesos, categorías y competencias, consulta
 
 Dentro de cada módulo:
 
-```
+```text
 <módulo>/
 ├── README.md            ← Empieza aquí
 ├── ejercicio_*.py       ← Los ejercicios que debes resolver

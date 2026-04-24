@@ -78,7 +78,7 @@ adb shell input tap 500 1000          # tap en coordenadas
 
 ## 🏗️ Estructura del proyecto Android
 
-```
+```text
 MiApp/
 ├── app/
 │   ├── build.gradle.kts
@@ -113,7 +113,7 @@ Android, prefiere **Espresso**. Para QA externo o multi-plataforma,
 ## 🐛 Errores comunes
 
 1. **`INSTALL_FAILED_INSUFFICIENT_STORAGE`** → AVD con poca RAM/disco.
-   En AVD Manager: *Show Advanced Settings* → SD Card 1GB+.
+   En AVD Manager: _Show Advanced Settings_ → SD Card 1GB+.
 2. **Emulador lentísimo** → instala HAXM (Intel) o habilita Hyper-V
    (Windows). Usa image **x86_64**, no ARM.
 3. **`adb` no detecta dispositivo** → Windows: instala driver del

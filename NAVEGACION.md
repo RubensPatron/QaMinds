@@ -82,12 +82,14 @@ competencias.
 ## 📖 Documentación Clave
 
 ### 📄 Documentos Principales
+
 - 📋 **[README Principal](README.md)** - Visión general del curso
 - 📊 **[Estado del Curso](ESTADO_CURSO.md)** - Progreso detallado y logros
 - ⚙️ **[Setup Inicial](setup_inicial.py)** - Script de configuración automática
 - 📦 **[Requirements Master](requirements-master.txt)** - Todas las dependencias
 
 ### 📚 Por Módulo
+
 - 📖 Cada módulo tiene su **README.md** con objetivos y contenido
 - ✅ **MODULO_COMPLETADO.md** - Verificación de completitud
 - 🔧 **verificar_modulo.py** - Scripts de verificación automática
@@ -98,6 +100,7 @@ competencias.
 ## 🛠️ Herramientas y Configuración
 
 ### 🔧 Setup Automatizado
+
 ```bash
 # 1. Ejecutar configuración completa
 python setup_inicial.py
@@ -111,11 +114,13 @@ python init_module.py
 ```
 
 **🆕 Script `init_module.py` disponible en todos los módulos:**
+
 - ✅ Verifica que el ambiente virtual esté activo
 - 🔄 Te guía para activarlo si no está activo
 - 🚀 Te permite empezar inmediatamente
 
 ### 📦 Dependencias por Categoría
+
 - **🔍 Calidad**: black, flake8, mypy, bandit, pre-commit
 - **🧪 Testing**: pytest, behave, selenium, appium-python-client
 - **🌐 Web**: flask, fastapi, requests, gunicorn
@@ -128,27 +133,35 @@ python init_module.py
 ## 🎯 Rutas de Aprendizaje
 
 ### 🆕 **Para Principiantes**
-```
+
+```text
 01 → 02 → 02.5 → 03 → 04 → 05 → 06 → 07 → 08 → Proyectos
 ```
+
 *Estimación: 10-14 semanas*
 
 ### ⚡ **Para Desarrolladores Experimentados**
-```
+
+```text
 01 (repaso) → 02.5 → 04 → 06 → 07 → 08 → Proyectos
 ```
+
 *Estimación: 6-8 semanas*
 
 ### 🎯 **Especialización Testing**
-```
+
+```text
 01 → 04 → 06 → 07 → 08 → Proyectos (enfoque testing)
 ```
+
 *Estimación: 8-10 semanas*
 
 ### 🚀 **Especialización DevOps**
-```
+
+```text
 01 → 02 → 02.5 → 05 → 06 → Proyectos (enfoque CI/CD)
 ```
+
 *Estimación: 6-8 semanas*
 
 ---
@@ -156,6 +169,7 @@ python init_module.py
 ## 📞 Enlaces Útiles
 
 ### 🔗 Recursos Externos
+
 - [Python.org Documentation](https://docs.python.org/)
 - [Behave Documentation](https://behave.readthedocs.io/)
 - [Appium Documentation](http://appium.io/docs/)
@@ -163,6 +177,7 @@ python init_module.py
 - [Flask Documentation](https://flask.palletsprojects.com/)
 
 ### 🏆 Herramientas Recomendadas
+
 - **IDE**: VS Code, PyCharm
 - **Terminal**: Windows Terminal, iTerm2
 - **Git GUI**: GitKraken, SourceTree
@@ -174,21 +189,25 @@ python init_module.py
 ## 🎯 Objetivos por Perfil
 
 ### 👨‍💻 **QA Automation Engineer**
+
 **Módulos clave**: 4, 6, 7, 8 + Proyectos 1, 2
 **Tiempo**: 8-10 semanas
 **Salida**: Portfolio con testing automatizado web y móvil
 
 ### 🔧 **DevOps Engineer**
+
 **Módulos clave**: 2, 2.5, 5, 6 + Proyecto 1
 **Tiempo**: 6-8 semanas  
 **Salida**: CI/CD pipelines, containerización, automation
 
 ### 📱 **Mobile Test Engineer**
+
 **Módulos clave**: 7, 8 + Proyectos 2, 4
 **Tiempo**: 6-8 semanas
 **Salida**: Expertise en testing móvil con Appium
 
 ### 🌐 **Full-Stack Developer**
+
 **Módulos clave**: Todos + Proyectos 1, 3
 **Tiempo**: 10-12 semanas
 **Salida**: Web apps completas con testing
@@ -198,18 +217,21 @@ python init_module.py
 ## ✅ Lista de Verificación
 
 ### 📋 Antes de Empezar
+
 - [ ] Python 3.9+ instalado
 - [ ] Git configurado
 - [ ] Editor/IDE preparado
 - [ ] Ejecutado `setup_inicial.py`
 
 ### 📋 Por Módulo
+
 - [ ] Leer README del módulo
 - [ ] Completar ejercicios
 - [ ] Ejecutar `verificar_modulo.py`
 - [ ] Confirmar `MODULO_COMPLETADO.md`
 
 ### 📋 Proyectos
+
 - [ ] Revisar requisitos previos
 - [ ] Configurar entorno específico
 - [ ] Implementar funcionalidades
@@ -218,7 +240,7 @@ python init_module.py
 
 ---
 
-## 🎉 ¡Comenzar Ahora!
+## 🎉 ¡Comenzar Ahora
 
 **¿Nuevo en el curso?** → [Módulo 1: Python Básico](01-python-basico/)
 

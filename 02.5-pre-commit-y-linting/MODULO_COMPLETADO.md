@@ -26,58 +26,64 @@ El **Módulo 2.5: Pre-commit y Linting** está **100% completo** e incluye una i
 ## 📁 Componentes Implementados
 
 ### 1. **README.md** (📚 Tutorial Completo)
+
 - **Tamaño:** ~400+ líneas
 - **Contenido:** Tutorial exhaustivo de pre-commit y linting
 - **Incluye:**
-  - Conceptos fundamentales de calidad de código
-  - Configuración paso a paso de pre-commit
-  - Guías detalladas para cada herramienta de linting
-  - Ejemplos de código antes/después del formateo
-  - Configuraciones de ejemplo para proyectos
-  - Integración con editores e IDEs
-  - Mejores prácticas y troubleshooting
+    - Conceptos fundamentales de calidad de código
+    - Configuración paso a paso de pre-commit
+    - Guías detalladas para cada herramienta de linting
+    - Ejemplos de código antes/después del formateo
+    - Configuraciones de ejemplo para proyectos
+    - Integración con editores e IDEs
+    - Mejores prácticas y troubleshooting
 
 ### 2. **ejercicios_precommit.py** (⚙️ Sistema Interactivo)
+
 - **Tamaño:** ~1000+ líneas
 - **Características:**
-  - Clase `EjerciciosPreCommit` completa con 12 ejercicios
-  - Sistema de menú interactivo organizado por dificultad
-  - Configuración automática de herramientas de linting
-  - Verificación de instalación de dependencias
-  - Generación de configuraciones personalizadas
-  - Sistema de troubleshooting integrado
-  - Reportes de calidad de código
-  - Integración con CI/CD automatizada
+    - Clase `EjerciciosPreCommit` completa con 12 ejercicios
+    - Sistema de menú interactivo organizado por dificultad
+    - Configuración automática de herramientas de linting
+    - Verificación de instalación de dependencias
+    - Generación de configuraciones personalizadas
+    - Sistema de troubleshooting integrado
+    - Reportes de calidad de código
+    - Integración con CI/CD automatizada
 
 ### 3. **configuraciones/** (📋 Ejemplos de Configuración)
+
 - **Contenido:**
-  - `.pre-commit-config.yaml`: Configuración completa de pre-commit
-  - `pyproject.toml`: Configuración moderna de herramientas
-  - `.flake8`: Configuración específica de Flake8
-  - `setup.cfg`: Configuración legacy compatible
-  - `.isort.cfg`: Configuración detallada de isort
-  - Ejemplos para diferentes tipos de proyectos
+    - `.pre-commit-config.yaml`: Configuración completa de pre-commit
+    - `pyproject.toml`: Configuración moderna de herramientas
+    - `.flake8`: Configuración específica de Flake8
+    - `setup.cfg`: Configuración legacy compatible
+    - `.isort.cfg`: Configuración detallada de isort
+    - Ejemplos para diferentes tipos de proyectos
 
 ### 4. **verificar_modulo.py** (🔍 Sistema de Verificación)
+
 - **Capacidades:**
-  - Verificación completa de estructura
-  - Validación de contenido y sintaxis
-  - Tests de funcionalidad automáticos
-  - Verificación de herramientas de linting disponibles
-  - Tests de integración de configuraciones
-  - Reporte detallado en JSON
+    - Verificación completa de estructura
+    - Validación de contenido y sintaxis
+    - Tests de funcionalidad automáticos
+    - Verificación de herramientas de linting disponibles
+    - Tests de integración de configuraciones
+    - Reporte detallado en JSON
 
 ---
 
 ## 🧪 Tests y Validación
 
 ### Verificación Automática
+
 ```bash
 # Ejecutar verificación completa del módulo
 python verificar_modulo.py
 ```
 
 **Resultados de Tests:**
+
 - ✅ **Estructura de archivos:** 3/3 componentes presentes
 - ✅ **Sintaxis Python:** 1/1 archivos válidos
 - ✅ **Funcionalidad:** 6/6 tests pasando
@@ -86,6 +92,7 @@ python verificar_modulo.py
 - ✅ **Integración:** Sistema completo funcional
 
 ### Tests de Funcionalidad
+
 1. **✅ Importación:** EjerciciosPreCommit instanciado correctamente
 2. **✅ Inicialización:** Atributos proyecto_actual y ejercicios_completados
 3. **✅ Menú interactivo:** Salida formateada correctamente
@@ -100,6 +107,7 @@ python verificar_modulo.py
 ### 🔧 Herramientas de Linting Completas
 
 #### **Black - Formateo Automático**
+
 ```python
 # Antes del formateo
 def mi_funcion( x,y ):
@@ -116,17 +124,20 @@ def mi_funcion(x, y):
 ```
 
 #### **Flake8 - Análisis de Estilo**
+
 - Error E401: múltiples imports en una línea
 - Error E201: espacios después de paréntesis
 - Warning W293: línea en blanco con espacios
 - Verificación PEP 8 completa
 
 #### **isort - Ordenamiento de Imports**
+
 - Separación automática de imports estándar, terceros y locales
 - Ordenamiento alfabético dentro de cada categoría
 - Configuración personalizable por proyecto
 
 #### **MyPy - Verificación de Tipos**
+
 - Análisis estático de tipos
 - Detección de inconsistencias de tipos
 - Compatibilidad con type hints de Python
@@ -134,6 +145,7 @@ def mi_funcion(x, y):
 ### 📋 Sistema de Ejercicios Interactivo
 
 **Ejercicios Básicos (1-4):**
+
 1. **Configurar Pre-commit Básico**: Instalación y setup inicial
 2. **Configurar Black**: Formateo automático de código  
 3. **Configurar Flake8**: Linting y análisis de estilo
@@ -154,6 +166,7 @@ def mi_funcion(x, y):
 ### 🔗 Integración Profesional
 
 #### **Pre-commit Configuration**
+
 ```yaml
 repos:
   - repo: https://github.com/psf/black
@@ -176,6 +189,7 @@ repos:
 ```
 
 #### **CI/CD Integration**
+
 - GitHub Actions workflows
 - GitLab CI pipelines  
 - Jenkins pipeline scripts
@@ -186,23 +200,27 @@ repos:
 ## 📝 Comandos de Ejecución
 
 ### Verificación del Módulo
+
 ```bash
 python verificar_modulo.py
 ```
 
 ### Sistema Interactivo de Ejercicios
+
 ```bash
 python ejercicios_precommit.py
 ```
 
 ### Configuración Manual de Herramientas
 
-#### Instalar herramientas:
+#### Instalar herramientas
+
 ```bash
 pip install pre-commit black flake8 isort pylint mypy bandit
 ```
 
-#### Configurar pre-commit:
+#### Configurar pre-commit
+
 ```bash
 # Instalar hooks
 pre-commit install
@@ -214,7 +232,8 @@ pre-commit run --all-files
 pre-commit run black --all-files
 ```
 
-#### Formateo directo:
+#### Formateo directo
+
 ```bash
 # Black - formateo automático
 black archivo.py
@@ -234,16 +253,19 @@ mypy archivo.py
 ## 🎓 Aprendizajes Clave
 
 ### 1. **Calidad de Código Automatizada**
+
 - Validaciones automáticas antes de cada commit
 - Formateo consistente sin intervención manual
 - Detección temprana de errores y problemas de estilo
 
 ### 2. **Estándares de Desarrollo Profesional**
+
 - Cumplimiento automático de PEP 8
 - Configuraciones compartidas en el equipo
 - Integración con workflows de desarrollo
 
 ### 3. **Herramientas Especializadas**
+
 - **Formateo**: Black para consistency automática
 - **Linting**: Flake8 para análisis de estilo
 - **Imports**: isort para organización  
@@ -251,6 +273,7 @@ mypy archivo.py
 - **Seguridad**: Bandit para análisis de vulnerabilidades
 
 ### 4. **Integración DevOps**
+
 - Pre-commit hooks en desarrollo local
 - Verificaciones automáticas en CI/CD
 - Reportes de calidad integrados
@@ -284,6 +307,7 @@ Con el **Módulo 2.5** completado, el estudiante está preparado para:
 ## 🛠️ Configuraciones de Ejemplo
 
 ### **pyproject.toml** (Configuración Moderna)
+
 ```toml
 [tool.black]
 line-length = 88
@@ -303,6 +327,7 @@ disallow_untyped_defs = true
 ```
 
 ### **.flake8** (Configuración Legacy)
+
 ```ini
 [flake8]
 max-line-length = 88

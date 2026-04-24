@@ -13,7 +13,9 @@ module.exports = {
   },
   rules: {
     // Errores
-    'no-console': 'warn',
+    // console.log es warning; console.warn / console.error son OK
+    // en catch blocks (practica estandar en apps web).
+    'no-console': ['warn', { allow: ['warn', 'error'] }],
     'no-unused-vars': 'error',
     'no-undef': 'error',
     'no-unreachable': 'error',

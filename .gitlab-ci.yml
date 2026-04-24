@@ -160,7 +160,7 @@ lint:javascript:
     # .eslintrc.js del repo ya tiene las ignorePatterns (node_modules,
     # venv, dist, build, htmlcov, *.min.js). Pasamos los archivos con
     # globbing y dejamos que ESLint aplique la config.
-    - eslint "**/*.js" --ignore-pattern "node_modules/**" --ignore-pattern "**/venv/**" --ignore-pattern "**/htmlcov/**"
+    - eslint "**/*.js" --max-warnings=0 --ignore-pattern "node_modules/**" --ignore-pattern "**/venv/**" --ignore-pattern "**/htmlcov/**"
   rules:
     - exists:
         - "**/*.js"
@@ -172,16 +172,8 @@ lint:markdown:
     - npm install -g markdownlint-cli2
   script:
     - echo "[MD] Linting Markdown..."
-    - |
-      # Crear configuración markdownlint
-      cat > .markdownlint.json << 'EOF'
-      {
-        "MD013": {"line_length": 120},
-        "MD033": false,
-        "MD041": false
-      }
-      EOF
-    - markdownlint-cli2 "**/*.md" "!node_modules/**" || echo "Markdown linting completed"
+    # Usa .markdownlint.json commiteado en el repo (no se regenera en CI)
+    - markdownlint-cli2 "**/*.md" "#node_modules" "#venv" "#**/venv" "#**/htmlcov" "#.mypy_cache" "#.pytest_cache"
   rules:
     - exists:
         - "**/*.md"

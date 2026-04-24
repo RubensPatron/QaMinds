@@ -1,24 +1,29 @@
 # Guía de GitLab CI/CD
 
-## ¿Qué es GitLab CI/CD?
+## ¿Qué es GitLab CI/CD
 
 GitLab CI/CD es una herramienta integrada de integración continua y despliegue continuo que permite automatizar el proceso de construcción, prueba y despliegue de aplicaciones.
 
 ## Conceptos Clave
 
 ### Pipeline
+
 Un pipeline es una colección de jobs que se ejecutan en stages. Los pipelines son la base de la CI/CD en GitLab.
 
 ### Stages
+
 Los stages son grupos lógicos de jobs que se ejecutan secuencialmente. Todos los jobs en un stage se ejecutan en paralelo.
 
 ### Jobs
+
 Los jobs son las tareas individuales que se ejecutan en un pipeline. Cada job se ejecuta en un contenedor separado.
 
 ### Artifacts
+
 Los artifacts son archivos generados por un job que pueden ser descargados o pasados a jobs posteriores.
 
 ### Cache
+
 El cache permite reutilizar dependencias entre jobs para acelerar el pipeline.
 
 ## Configuración Básica

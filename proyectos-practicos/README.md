@@ -4,6 +4,7 @@
 > **Progreso**: 25% completado | Calculadora Web funcional, 3 proyectos por implementar
 
 ## 📖 Objetivos
+
 - ✅ Integrar todas las tecnologías aprendidas en proyectos reales
 - ✅ Aplicar buenas prácticas de desarrollo y testing
 - ✅ Crear portfolios de código demostrable
@@ -13,6 +14,7 @@
 ## 🚀 Estructura de Proyectos
 
 Cada proyecto incluye:
+
 - ✅ **Código Python** con buenas prácticas
 - ✅ **Ambiente virtual** configurado
 - ✅ **Testing BDD** con Behave
@@ -24,6 +26,7 @@ Cada proyecto incluye:
 ## 📋 Lista de Proyectos - Estado Actual
 
 ### 1. 🧑‍💻 Calculadora Web (Nivel Básico) ✅ **COMPLETADO**
+
 **Tecnologías**: Flask, Behave, GitLab CI/CD, Docker
 
 **Estado**: ✅ **PROYECTO COMPLETADO** - Totalmente funcional y deployable
@@ -31,6 +34,7 @@ Cada proyecto incluye:
 **Descripción**: Aplicación web de calculadora con interfaz HTML moderna y API REST completa.
 
 **Features Implementadas**:
+
 - ✅ Operaciones básicas (suma, resta, multiplicación, división)
 - ✅ Operaciones avanzadas (potencias, raíz cuadrada, porcentajes)
 - ✅ Interfaz web responsive con JavaScript interactivo
@@ -43,7 +47,8 @@ Cada proyecto incluye:
 - ✅ Documentación profesional completa
 
 **Estructura**:
-```
+
+```text
 calculadora-web/
 ├── src/
 │   ├── app.py              # Flask application
@@ -64,6 +69,7 @@ calculadora-web/
 ```
 
 ### 2. 📱 Task Manager Mobile (Nivel Intermedio) 🚧 **EN PLANIFICACIÓN**
+
 **Tecnologías**: Android App, Python Backend, Appium, Behave
 
 **Estado**: 📋 **PLANIFICADO** - Próximo proyecto a implementar
@@ -71,6 +77,7 @@ calculadora-web/
 **Descripción**: Aplicación móvil de gestión de tareas con backend Python.
 
 **Features Planificadas**:
+
 - 📋 CRUD de tareas (crear, leer, actualizar, eliminar)
 - 📋 Categorías y prioridades
 - 📋 Sincronización con backend
@@ -78,7 +85,8 @@ calculadora-web/
 - 📋 Testing móvil con Appium
 
 **Estructura**:
-```
+
+```text
 task-manager/
 ├── backend/
 │   ├── api/
@@ -101,6 +109,7 @@ task-manager/
 ```
 
 ### 3. 🛍️ E-commerce API (Nivel Avanzado) 📋 **PLANIFICADO**
+
 **Tecnologías**: FastAPI, PostgreSQL, Docker, Comprehensive Testing
 
 **Estado**: 📋 **PLANIFICADO** - Proyecto avanzado pendiente
@@ -108,6 +117,7 @@ task-manager/
 **Descripción**: API completa de e-commerce con todas las funcionalidades típicas.
 
 **Features Planificadas**:
+
 - 📋 Gestión de usuarios y autenticación JWT
 - 📋 Catálogo de productos con categorías
 - 📋 Carrito de compras y checkout
@@ -116,7 +126,8 @@ task-manager/
 - Panel de administración
 
 **Estructura**:
-```
+
+```text
 ecommerce-api/
 ├── src/
 │   ├── auth/              # Autenticación
@@ -141,11 +152,13 @@ ecommerce-api/
 ```
 
 ### 4. 🎮 Game Testing Suite (Nivel Experto)
+
 **Tecnologías**: Unity Game + Python Testing + Mobile + Web
 
 **Descripción**: Suite completa de testing para videojuego multiplataforma.
 
 **Features**:
+
 - Testing automatizado de gameplay
 - Testing de UI/UX
 - Testing de performance
@@ -154,7 +167,8 @@ ecommerce-api/
 - Reporting avanzado
 
 **Estructura**:
-```
+
+```text
 game-testing-suite/
 ├── game/
 │   └── UnityProject/      # Juego Unity
@@ -179,6 +193,7 @@ game-testing-suite/
 ## 🛠️ Configuración Base para Proyectos
 
 ### requirements.txt Template
+
 ```txt
 # Web Framework
 flask>=2.3.0
@@ -211,6 +226,7 @@ sphinx>=5.0.0
 ```
 
 ### .gitlab-ci.yml Template
+
 ```yaml
 stages:
   - validate
@@ -267,6 +283,7 @@ mobile_tests:
 ```
 
 ### Docker Configuration
+
 ```dockerfile
 # Multi-stage build
 FROM python:3.12-slim as builder
@@ -288,25 +305,29 @@ CMD ["python", "-m", "src.main"]
 ## 📊 Metodología de Desarrollo
 
 ### 1. Planning
+
 - [ ] Definir requirements funcionales
 - [ ] Crear user stories
 - [ ] Diseñar arquitectura básica
 - [ ] Planificar sprints/iteraciones
 
 ### 2. Setup
+
 - [ ] Crear repositorio en GitLab
 - [ ] Configurar ambiente virtual
 - [ ] Setup inicial de CI/CD
 - [ ] Configurar herramientas de desarrollo
 
 ### 3. Development Cycle
-```
+
+```text
 Feature Branch → Develop → Write BDD Tests →
 Implement Code → Unit Tests → Code Review →
 Merge → CI/CD Pipeline → Deploy
 ```
 
 ### 4. Testing Strategy
+
 - **Unit Tests**: Cada función/método
 - **Integration Tests**: Interacciones entre componentes
 - **BDD Tests**: Scenarios de usuario final
@@ -317,12 +338,14 @@ Merge → CI/CD Pipeline → Deploy
 ## 📈 Métricas y KPIs
 
 ### Code Quality
+
 - **Cobertura de tests**: >90%
 - **Complejidad ciclomática**: <10
 - **Code duplication**: <5%
 - **Technical debt**: <1 día
 
 ### Pipeline Performance
+
 - **Build time**: <10 minutos
 - **Test execution**: <15 minutos
 - **Deploy time**: <5 minutos
@@ -333,21 +356,25 @@ Merge → CI/CD Pipeline → Deploy
 ### Criterios de Evaluación (100 puntos)
 
 #### Funcionalidad (30 puntos)
+
 - [ ] Todos los requirements implementados (15 pts)
 - [ ] Manejo de errores apropiado (8 pts)
 - [ ] Interfaz de usuario intuitiva (7 pts)
 
 #### Calidad de Código (25 puntos)
+
 - [ ] Código limpio y legible (8 pts)
 - [ ] Buenas prácticas Python (8 pts)
 - [ ] Documentación apropiada (9 pts)
 
 #### Testing (25 puntos)
+
 - [ ] Cobertura de tests >85% (10 pts)
 - [ ] BDD scenarios completos (8 pts)
 - [ ] Mobile testing funcional (7 pts)
 
 #### DevOps (20 puntos)
+
 - [ ] CI/CD pipeline funcional (12 pts)
 - [ ] Docker containerization (8 pts)
 
@@ -356,7 +383,8 @@ Merge → CI/CD Pipeline → Deploy
 ## 📊 Estado Actual del Portfolio
 
 ### 🎯 Progreso General
-```
+
+```text
 ✅ Proyecto 1: Calculadora Web    ████████████████████ 100%
 🚧 Proyecto 2: Task Manager       ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒   0%
 📋 Proyecto 3: E-commerce API     ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒   0%
@@ -366,6 +394,7 @@ Merge → CI/CD Pipeline → Deploy
 **Portfolio Completado**: 25% (1/4 proyectos)
 
 ### 🏆 Logros Desbloqueados
+
 - ✅ **Full-Stack Web Development**: Flask + JavaScript + HTML/CSS
 - ✅ **API REST Completa**: Endpoints, validación, documentación
 - ✅ **Testing Profesional**: BDD + Unit tests + Integration tests
@@ -373,6 +402,7 @@ Merge → CI/CD Pipeline → Deploy
 - ✅ **Documentación Técnica**: READMEs, API docs, user guides
 
 ### 🎯 Competencias Demostradas
+
 - **Backend Development**: Flask, Python, API design
 - **Frontend Development**: JavaScript, HTML5, CSS3, responsive design
 - **Quality Assurance**: Behave BDD, Selenium, pytest
@@ -384,6 +414,7 @@ Merge → CI/CD Pipeline → Deploy
 ## 🚀 Próximos Pasos
 
 ### 🎯 Inmediato (Próximas 2 semanas)
+
 1. **Implementar Task Manager Mobile**
    - Backend API con FastAPI
    - App Android con Kotlin
@@ -391,6 +422,7 @@ Merge → CI/CD Pipeline → Deploy
    - Integración CI/CD
 
 ### 📋 Medio Plazo (1-2 meses)
+
 2. **Desarrollar E-commerce API**
    - Arquitectura microservicios
    - Base de datos PostgreSQL
@@ -404,6 +436,7 @@ Merge → CI/CD Pipeline → Deploy
    - Advanced reporting
 
 ### 🏁 Objetivos de Portfolio Completo
+
 - **4/4 proyectos implementados**
 - **Competencia técnica demostrada** en múltiples dominios
 - **Portfolio profesional** listo para entrevistas
@@ -414,18 +447,21 @@ Merge → CI/CD Pipeline → Deploy
 ## 📞 Recursos y Soporte
 
 ### 📚 Documentación de Referencia
+
 - [Calculadora Web - Documentación Completa](01-calculadora-web/README.md)
 - [Flask Official Docs](https://flask.palletsprojects.com/)
 - [Behave BDD Framework](https://behave.readthedocs.io/)
 - [GitLab CI/CD Guide](https://docs.gitlab.com/ee/ci/)
 
 ### 🛠️ Herramientas Recomendadas
+
 - **Development**: VS Code, PyCharm Professional
 - **Testing**: Postman, Selenium IDE, Appium Inspector
 - **DevOps**: Docker Desktop, GitLab Runner
 - **Mobile**: Android Studio, Xcode, Firebase Console
 
 ### 🎓 Certificaciones Sugeridas
+
 - AWS Certified Developer Associate
 - Google Associate Android Developer
 - Certified Kubernetes Application Developer (CKAD)
@@ -433,11 +469,12 @@ Merge → CI/CD Pipeline → Deploy
 
 ---
 
-## ✨ ¡Felicidades por el Progreso Alcanzado!
+## ✨ ¡Felicidades por el Progreso Alcanzado
 
 Has completado exitosamente el **primer proyecto profesional** del curso.
 
 **La Calculadora Web** demuestra competencia en:
+
 - ✅ Desarrollo full-stack completo
 - ✅ Testing automatizado profesional  
 - ✅ Pipelines DevOps funcionales
@@ -448,6 +485,7 @@ Has completado exitosamente el **primer proyecto profesional** del curso.
 ---
 
 *Última actualización: 24 de abril de 2026 | Estado: 1/4 proyectos completados*
+
 - [ ] CI/CD pipeline funcional (10 pts)
 - [ ] Git history limpio (5 pts)
 - [ ] Deployment automatizado (5 pts)
@@ -455,21 +493,25 @@ Has completado exitosamente el **primer proyecto profesional** del curso.
 ## 🚀 Roadmap de Proyectos
 
 ### Semana 1-2: Calculadora Web
+
 - Setup básico y desarrollo
 - Testing BDD implementado
 - CI/CD básico funcionando
 
 ### Semana 3-4: Task Manager Mobile
+
 - Backend API completo
 - App móvil básica
 - Testing móvil con Appium
 
 ### Semana 5-6: E-commerce API
+
 - API completa con autenticación
 - Testing comprehensive
 - Deployment en contenedores
 
 ### Semana 7-8: Game Testing Suite
+
 - Suite completa de testing
 - Múltiples plataformas
 - Dashboard de métricas
@@ -477,12 +519,14 @@ Has completado exitosamente el **primer proyecto profesional** del curso.
 ## 📚 Recursos Adicionales
 
 ### Templates y Boilerplates
+
 - **Flask Starter**: Template básico con autenticación
 - **FastAPI Template**: API moderna con async
 - **Mobile Test Suite**: Base para testing móvil
 - **DevOps Templates**: CI/CD para diferentes casos
 
 ### Herramientas Recomendadas
+
 - **Poetry**: Para gestión avanzada de dependencias
 - **Pre-commit**: Hooks de calidad de código
 - **SonarQube**: Análisis estático de código

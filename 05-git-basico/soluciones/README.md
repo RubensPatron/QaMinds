@@ -55,7 +55,7 @@ git push --force-with-lease          # push "seguro" tras rebase
 
 Conventional Commits:
 
-```
+```text
 feat(auth): agregar login con OAuth
 ^^^^ ^^^^   ^^^^^^^^^^^^^^^^^^^^^^^^^^
 type scope  descripción en imperativo

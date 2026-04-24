@@ -136,7 +136,7 @@ Estado de una competencia:
 
 Al correr `python -m evaluador`, verás algo así:
 
-```
+```text
 ▶ 01-python-basico
   ──────────────────
   ✅ Existe ejercicio_calculadora.py (1pt)

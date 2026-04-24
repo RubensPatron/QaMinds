@@ -5,30 +5,35 @@ Un proyecto estructurado para aprender Python desde cero hasta testing móvil co
 ## 📋 Ruta de Aprendizaje
 
 ### Nivel Básico - Fundamentos
+
 - **01-python-basico**: Fundamentos completos del lenguaje Python (✅ COMPLETADO)
 - **02-ambientes-virtuales**: Gestión de entornos virtuales (venv, virtualenv, conda) (✅ COMPLETADO)
 - **02.5-pre-commit-y-linting**: Pre-commit hooks, linters y herramientas de calidad (✅ COMPLETADO)
 - **03-pip-y-paquetes**: Instalación y gestión de paquetes Python (✅ COMPLETADO)
 
 ### Nivel Intermedio - Testing y Control de Versiones
+
 - **04-behave-bdd**: Testing con Behavior Driven Development + Data Driven Testing (✅ COMPLETADO)
 - **05-git-basico**: Control de versiones con Git (✅ COMPLETADO)
 - **06-gitlab-cicd**: CI/CD con GitLab + integración de calidad y testing (✅ COMPLETADO)
 
 ### Nivel Avanzado - Mobile Testing
+
 - **07-appium-mobile-testing**: Automatización de testing en móviles (✅ COMPLETADO)
 - **08-android-studio**: Configuración para desarrollo Android (✅ COMPLETADO)
 
 ### Proyectos Prácticos
+
 - **proyectos-practicos**: Aplicaciones completas integrando todo lo aprendido
-  - **01-calculadora-web**: Calculadora web completa con Flask, BDD, CI/CD (✅ COMPLETADO)
-  - **02-task-manager**: App con backend API REST, tests pytest/Behave y preparación móvil con Appium (⚠️ Backend completo, Android/Appium pendiente)
-  - **03-ecommerce-api**: API completa de e-commerce con FastAPI (📋 PLANIFICADO)
-  - **04-game-testing-suite**: Suite experta de testing para videojuegos (📋 PLANIFICADO)
+    - **01-calculadora-web**: Calculadora web completa con Flask, BDD, CI/CD (✅ COMPLETADO)
+    - **02-task-manager**: App con backend API REST, tests pytest/Behave y preparación móvil con Appium (⚠️ Backend completo, Android/Appium pendiente)
+    - **03-ecommerce-api**: API completa de e-commerce con FastAPI (📋 PLANIFICADO)
+    - **04-game-testing-suite**: Suite experta de testing para videojuegos (📋 PLANIFICADO)
 
 ## 🎯 Objetivos del Proyecto
 
 Al completar este curso sabrás:
+
 - ✅ Programar en Python con buenas prácticas y estilo profesional
 - ✅ Configurar pre-commit hooks y herramientas de linting automático
 - ✅ Gestionar ambientes virtuales y dependencias
@@ -54,6 +59,7 @@ El curso crea y configura automáticamente el ambiente virtual.
 
 1. **Instala Python**: Asegúrate de tener Python 3.12+ instalado
 2. **🛠️ Setup Automatizado (Recomendado)**:
+
    ```bash
    # El script crea el ambiente virtual Y lo configura automáticamente
    python setup_inicial.py
@@ -63,6 +69,7 @@ El curso crea y configura automáticamente el ambiente virtual.
    ```
 
 3. **🔍 Setup Manual (Solo si es necesario)**:
+
    ```bash
    # Crear ambiente virtual
    python -m venv venv
@@ -96,6 +103,7 @@ Las soluciones de referencia viven en `<módulo>/soluciones/`.
 ## 🆕 Novedades en Esta Versión
 
 ### ✨ Nuevo Módulo: Pre-commit y Linting (2.5)
+
 - Configuración completa de pre-commit hooks
 - Integración de Black, Flake8, isort, MyPy
 - Automatización de calidad de código
@@ -103,6 +111,7 @@ Las soluciones de referencia viven en `<módulo>/soluciones/`.
 - Ejercicios prácticos interactivos
 
 ### 🔄 Behave Expandido con Data Driven Testing
+
 - Scenario Outline con múltiples Examples
 - Carga de datos desde CSV y JSON
 - Data providers dinámicos con Faker
@@ -111,6 +120,7 @@ Las soluciones de referencia viven en `<módulo>/soluciones/`.
 - Reportes avanzados de cobertura de datos
 
 ### 🚀 GitLab CI/CD Mejorado
+
 - Integración completa con pre-commit hooks
 - Pipelines de calidad automatizados
 - Testing data driven en CI/CD
@@ -118,6 +128,7 @@ Las soluciones de referencia viven en `<módulo>/soluciones/`.
 - Métricas de código y reportes automáticos
 
 ### 📁 Estructura Optimizada
+
 - Eliminados módulos duplicados
 - Organización mejorada de contenidos
 - Documentación más detallada
@@ -126,6 +137,7 @@ Las soluciones de referencia viven en `<módulo>/soluciones/`.
 ## 📚 Recursos Adicionales
 
 ### 📖 **Documentación Completa**
+
 - 📋 **[Guía de Navegación](NAVEGACION.md)** - Acceso rápido a todos los módulos y proyectos
 - 📊 **[Estado del Curso](ESTADO_CURSO.md)** - Progreso detallado y logros desbloqueados  
 - 📚 **[Índice de Documentación](INDICE_DOCUMENTACION.md)** - Catálogo completo de toda la documentación
@@ -133,6 +145,7 @@ Las soluciones de referencia viven en `<módulo>/soluciones/`.
 - 📦 **[Requirements Master](requirements-master.txt)** - 150+ dependencias organizadas
 
 ### 🌐 **Referencias Técnicas**
+
 - [Documentación oficial de Python](https://docs.python.org/)
 - [Pre-commit Documentation](https://pre-commit.com/)
 - [Black Code Formatter](https://black.readthedocs.io/)
@@ -150,7 +163,7 @@ Las soluciones de referencia viven en `<módulo>/soluciones/`.
 
 ## 📊 Progreso del Curso
 
-```
+```text
 ✅ Módulos Básicos (1-3)     ████████████████████ 100%
 ✅ Módulos Intermedios (4-6) ████████████████████ 100%
 ✅ Módulos Avanzados (7-8)   ████████████████████ 100%
@@ -162,11 +175,13 @@ Las soluciones de referencia viven en `<módulo>/soluciones/`.
 ## 🛠️ Herramientas que Aprenderás
 
 ### 🐍 Python y Ecosistema
+
 - Python 3.12+ con buenas prácticas
 - Gestión de ambientes virtuales
 - Instalación y manejo de paquetes
 
 ### 🔧 Calidad de Código
+
 - **Pre-commit hooks** para validación automática
 - **Black** para formateo consistente
 - **Flake8** para análisis de estilo
@@ -175,6 +190,7 @@ Las soluciones de referencia viven en `<módulo>/soluciones/`.
 - **Bandit** para análisis de seguridad
 
 ### 🧪 Testing Avanzado
+
 - **Behave** para BDD (Behavior Driven Development)
 - **Data Driven Testing** con múltiples fuentes de datos
 - **Scenario Outline** con Examples
@@ -182,12 +198,14 @@ Las soluciones de referencia viven en `<módulo>/soluciones/`.
 - **Pytest** para testing unitario
 
 ### 🔄 DevOps y CI/CD
+
 - **Git** para control de versiones
 - **GitLab CI/CD** para pipelines automatizados
 - **Docker** para contenedores
 - Despliegue automático con calidad
 
 ### 📱 Mobile Testing
+
 - **Appium** para automatización móvil
 - **Android Studio** para desarrollo
 - **Selenium** para web testing
@@ -236,16 +254,19 @@ black . && isort . && flake8
 ### 🐍 Problemas con Python
 
 **Error: "pip no reconocido como comando"**
+
 - **Windows**: Reinstalar Python marcando "Add to PATH"
 - **Linux/Mac**: `sudo apt install python3-pip` o `brew install python`
 - **Verificar**: `python --version` y `pip --version`
 
 **Error: "Permiso denegado al instalar paquetes"**
+
 - **Nunca uses sudo con pip** - usar ambiente virtual
 - Crear venv: `python -m venv mi_proyecto`
 - Activar venv y luego instalar: `pip install paquete`
 
 **Error: "ModuleNotFoundError" después de instalar**
+
 - Verificar que estés en el ambiente virtual correcto
 - Verificar intérprete en tu IDE (VS Code/PyCharm)
 - Reinstalar en el ambiente correcto
@@ -253,6 +274,7 @@ black . && isort . && flake8
 ### 🔧 Problemas con Pre-commit
 
 **Pre-commit hooks fallan constantemente**
+
 ```bash
 # Actualizar hooks
 pre-commit autoupdate
@@ -265,7 +287,9 @@ git commit --no-verify -m "mensaje"
 ```
 
 **Black y Flake8 en conflicto**
+
 - Usar configuración en `pyproject.toml`:
+
 ```toml
 [tool.flake8]
 max-line-length = 88
@@ -275,11 +299,13 @@ extend-ignore = ["E203", "W503"]
 ### 🧪 Problemas con Testing
 
 **Behave no encuentra archivos .feature**
+
 - Verificar estructura: `features/` con `steps/` y archivos `.feature`
 - Ejecutar desde directorio raíz del proyecto
 - Verificar que `environment.py` esté configurado
 
 **Tests pasan localmente pero fallan en CI/CD**
+
 - Verificar dependencias en `requirements.txt`
 - Problemas de paths absolutos vs relativos
 - Variables de entorno faltantes
@@ -288,11 +314,13 @@ extend-ignore = ["E203", "W503"]
 ### 📱 Problemas con Mobile Testing
 
 **Appium no se conecta al emulador Android**
+
 - Verificar que ADB esté en PATH: `adb devices`
 - Verificar emulador encendido: Android Studio > AVD Manager
 - Verificar puertos: Appium en 4723, emulador en 5554
 
 **Error: "Selenium WebDriver not found"**
+
 ```bash
 # Instalar webdriver-manager
 pip install webdriver-manager
@@ -305,6 +333,7 @@ driver = webdriver.Chrome(ChromeDriverManager().install())
 ### 🌐 Problemas con Git/GitLab
 
 **Error: "Permission denied (publickey)"**
+
 ```bash
 # Generar nueva clave SSH
 ssh-keygen -t ed25519 -C "tu-email@ejemplo.com"
@@ -317,6 +346,7 @@ cat ~/.ssh/id_ed25519.pub
 ```
 
 **Pipeline de GitLab CI/CD falla**
+
 - Verificar sintaxis de `.gitlab-ci.yml` en GitLab > CI/CD > Lint
 - Revisar logs detallados en GitLab > CI/CD > Pipelines
 - Verificar variables de entorno en Settings > CI/CD > Variables
@@ -324,11 +354,13 @@ cat ~/.ssh/id_ed25519.pub
 ### 🖥️ Problemas con IDEs
 
 **VS Code no reconoce intérprete de Python**
+
 - `Ctrl+Shift+P` → "Python: Select Interpreter"
 - Seleccionar el intérprete del ambiente virtual
 - Reiniciar VS Code si es necesario
 
 **PyCharm problemas con ambiente virtual**
+
 - File > Settings > Project > Python Interpreter
 - Add Interpreter > Existing Environment
 - Seleccionar `venv/Scripts/python.exe` (Windows) o `venv/bin/python` (Linux/Mac)
@@ -336,6 +368,7 @@ cat ~/.ssh/id_ed25519.pub
 ### 🆘 Obtener Ayuda
 
 **Recursos recomendados:**
+
 - 📚 [Documentación oficial Python](https://docs.python.org/)
 - 💬 [Stack Overflow Python](https://stackoverflow.com/questions/tagged/python)
 - 🐛 [Documentación del proyecto](docs/) o Issues en tu repositorio
@@ -343,6 +376,7 @@ cat ~/.ssh/id_ed25519.pub
 - 📖 [Real Python](https://realpython.com/)
 
 **Al reportar problemas, incluye:**
+
 - Versión de Python: `python --version`
 - Sistema operativo y versión
 - Comando exacto que ejecutaste
@@ -368,6 +402,7 @@ cat ~/.ssh/id_ed25519.pub
 - 🆕 **Scripts de inicialización automática** en **TODOS los módulos** (12 ubicaciones)
 
 ### 🗺️ **Navegación Rápida de Documentación**
+
 - **¿Nuevo en el curso?** → [Guía de Navegación](NAVEGACION.md)  
 - **¿Ver progreso actual?** → [Estado del Curso](ESTADO_CURSO.md)
 - **¿Buscar documentación específica?** → [Índice Completo](INDICE_DOCUMENTACION.md)
@@ -392,13 +427,14 @@ python init_module.py  # Verifica ambiente virtual automáticamente
 ```
 
 💡 **¡NUEVO!** Cada módulo principal incluye `init_module.py` que:
+
 - ✅ Verifica automáticamente si el ambiente virtual está activo
 - 🔄 Te guía para activarlo si no está activo  
 - 🚀 Te permite empezar a programar inmediatamente
 
 ---
 
-## 🎉 ¡Felicidades por Llegar Hasta Aquí!
+## 🎉 ¡Felicidades por Llegar Hasta Aquí
 
 **Has accedido a un curso de Python completamente implementado y documentado:**
 

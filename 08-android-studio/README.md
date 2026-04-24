@@ -6,6 +6,7 @@
 ## 📖 Objetivos
 
 Al completar este módulo, podrás:
+
 - ✅ Dominar Android Studio para desarrollo y testing
 - ✅ Configurar entornos de desarrollo móvil completos
 - ✅ Crear y gestionar emuladores Android (AVDs)
@@ -22,6 +23,7 @@ Al completar este módulo, podrás:
 ✅ **Si ejecutaste `python setup_inicial.py`, el entorno base está listo!**
 
 **Para verificar tu configuración:**
+
 ```bash
 # 🆕 Verificar ambiente virtual automáticamente
 python init_module.py
@@ -36,6 +38,7 @@ https://developer.android.com/studio
 ## Contenido
 
 Este módulo cubre los siguientes temas:
+
 - Instalación y configuración completa de Android Studio
 - Android SDK Manager y herramientas de desarrollo
 - Creación y gestión de Android Virtual Devices (AVDs)
@@ -50,6 +53,7 @@ Este módulo cubre los siguientes temas:
 ## Ejercicios
 
 El módulo incluye 8 ejercicios prácticos progresivos:
+
 1. **Instalación y Setup** - Configuración completa del entorno
 2. **Android SDK Manager** - Gestión de herramientas y APIs
 3. **AVD Management** - Emuladores y configuraciones
@@ -62,6 +66,7 @@ El módulo incluye 8 ejercicios prácticos progresivos:
 ## Ejemplos
 
 Se incluyen ejemplos completos de configuración:
+
 - `android-studio-setup.py` - Setup automatizado completo
 - `avd-manager-demo.py` - Gestión de emuladores
 - `device-debugging.py` - Configuración de debugging
@@ -71,7 +76,7 @@ Se incluyen ejemplos completos de configuración:
 
 ### Componentes Principales
 
-```
+```text
 📱 Android Studio IDE ←→ 🛠️ Android SDK ←→ 🤖 AVD/Devices
          ↓                    ↓                   ↓
    Editor & Tools        Build Tools         Test Targets
@@ -87,6 +92,7 @@ Se incluyen ejemplos completos de configuración:
 ## 📋 Instalación y Configuración
 
 ### System Requirements
+
 ```bash
 # Windows Requirements
 - Windows 10/11 (64-bit)
@@ -103,6 +109,7 @@ Se incluyen ejemplos completos de configuración:
 ```
 
 ### Android SDK Setup
+
 ```bash
 # SDK Components Esenciales
 - Android SDK Platform-Tools (ADB, Fastboot)
@@ -119,6 +126,7 @@ export PATH=$PATH:$ANDROID_HOME/build-tools/latest
 ```
 
 ### Verificación de Instalación
+
 ```bash
 # Verificar ADB
 adb version
@@ -134,6 +142,7 @@ gradlew --version
 ## 🎯 Android SDK Manager
 
 ### Gestión de Components
+
 ```bash
 # Instalar via Command Line
 sdkmanager "platforms;android-33"
@@ -148,6 +157,7 @@ sdkmanager --update
 ```
 
 ### SDK Tools Esenciales
+
 ```bash
 # Platform Tools
 - adb (Android Debug Bridge)
@@ -167,6 +177,7 @@ sdkmanager --update
 ## 🤖 Android Virtual Devices (AVDs)
 
 ### Crear AVD desde Command Line
+
 ```bash
 # Crear AVD básico
 avdmanager create avd \
@@ -184,6 +195,7 @@ avdmanager create avd \
 ```
 
 ### Gestión de AVDs
+
 ```bash
 # Listar AVDs
 avdmanager list avd
@@ -199,6 +211,7 @@ emulator -avd Pixel_4_API_33 \
 ```
 
 ### Configuraciones Optimizadas para Testing
+
 ```python
 # Configuración AVD para Testing
 avd_config = {
@@ -223,6 +236,7 @@ avd_config = {
 ## 🔧 Device Configuration
 
 ### USB Debugging Setup
+
 ```bash
 # Habilitar Developer Options
 1. Settings → About Phone
@@ -235,6 +249,7 @@ adb shell getprop ro.build.version.release
 ```
 
 ### Wireless Debugging (Android 11+)
+
 ```bash
 # Configurar WiFi debugging
 adb tcpip 5555
@@ -245,6 +260,7 @@ adb devices
 ```
 
 ### Device Monitoring
+
 ```bash
 # Monitoreo básico
 adb shell top
@@ -259,6 +275,7 @@ adb logcat -s "TAG:PRIORITY"
 ## 🔍 Debugging Tools
 
 ### Android Debug Bridge (ADB)
+
 ```bash
 # Comandos esenciales
 adb shell                    # Shell interactivo
@@ -274,6 +291,7 @@ adb shell pm list packages   # Paquetes instalados
 ```
 
 ### Logcat Analysis
+
 ```bash
 # Filtros de Logcat
 adb logcat *:E              # Solo errores
@@ -286,6 +304,7 @@ adb logcat -s "MyApp:D"     # Solo debug de MyApp
 ```
 
 ### Memory Analysis
+
 ```bash
 # Análisis de memoria
 adb shell dumpsys meminfo <package>
@@ -300,6 +319,7 @@ adb pull /data/local/tmp/heap.dump
 ## 🎨 Layout Inspector
 
 ### Uso del Layout Inspector
+
 ```python
 # Conexión programática al Layout Inspector
 class LayoutInspectorHelper:
@@ -320,6 +340,7 @@ class LayoutInspectorHelper:
 ```
 
 ### View Hierarchy Analysis
+
 ```bash
 # Capturar jerarquía de vistas
 adb exec-out uiautomator dump
@@ -332,6 +353,7 @@ adb shell dumpsys activity top
 ## 🧪 UI Automator Integration
 
 ### UI Automator Viewer
+
 ```python
 class UIAutomatorHelper:
     def __init__(self):
@@ -364,6 +386,7 @@ class UIAutomatorHelper:
 ## 📊 Performance Profiling
 
 ### CPU Profiler
+
 ```python
 def profile_cpu_usage(package_name, duration=30):
     """Profile CPU usage de una app"""
@@ -386,6 +409,7 @@ def profile_cpu_usage(package_name, duration=30):
 ```
 
 ### Memory Profiler
+
 ```python
 def analyze_memory(package_name):
     """Analizar uso de memoria"""
@@ -405,6 +429,7 @@ def analyze_memory(package_name):
 ```
 
 ### Network Analysis
+
 ```bash
 # Monitorear tráfico de red
 adb shell tcpdump -i any -w /data/local/tmp/network.pcap
@@ -417,6 +442,7 @@ adb shell netstat -an
 ## 🚀 Firebase Test Lab Integration
 
 ### Configuración de Firebase Test Lab
+
 ```yaml
 # firebase-test-config.yml
 testSpecification:
@@ -438,6 +464,7 @@ testSpecification:
 ```
 
 ### Automated Test Execution
+
 ```python
 class FirebaseTestLab:
     def __init__(self, project_id):
@@ -463,6 +490,7 @@ class FirebaseTestLab:
 ## 🔗 Appium Integration
 
 ### Bridge Android Studio + Appium
+
 ```python
 class AndroidStudioAppiumBridge:
     def __init__(self):
@@ -505,6 +533,7 @@ class AndroidStudioAppiumBridge:
 ## 🎨 Advanced IDE Features
 
 ### Code Templates
+
 ```xml
 <!-- Live Template for Espresso Test -->
 <template name="espresso_test" value="@Test
@@ -519,6 +548,7 @@ public void test$METHOD_NAME$() {
 ```
 
 ### Custom Run Configurations
+
 ```json
 {
   "name": "Appium Test Run",
@@ -534,6 +564,7 @@ public void test$METHOD_NAME$() {
 ## 📈 Build Optimization
 
 ### Gradle Performance
+
 ```gradle
 // build.gradle optimizations
 android {
@@ -564,6 +595,7 @@ gradle.projectsEvaluated {
 ```
 
 ### ProGuard Configuration
+
 ```pro
 # proguard-rules.pro for testing
 -keepattributes *Annotation*
@@ -578,6 +610,7 @@ gradle.projectsEvaluated {
 ## 🐛 Troubleshooting Common Issues
 
 ### ADB Issues
+
 ```bash
 # ADB not responding
 adb kill-server
@@ -593,6 +626,7 @@ lsusb | grep -i android
 ```
 
 ### Emulator Issues
+
 ```bash
 # Emulator won't start
 emulator -list-avds
@@ -607,6 +641,7 @@ bcdedit /set hypervisorlaunchtype off
 ```
 
 ### Build Issues
+
 ```bash
 # Gradle sync failed
 ./gradlew clean
@@ -620,6 +655,7 @@ sdkmanager --update
 ## 📚 Best Practices
 
 ### Development Environment
+
 ```bash
 # Optimal Android Studio settings
 - Enable offline mode for faster builds
@@ -629,6 +665,7 @@ sdkmanager --update
 ```
 
 ### Testing Setup
+
 ```python
 # Testing environment checklist
 testing_checklist = [
@@ -644,6 +681,7 @@ testing_checklist = [
 ```
 
 ### Performance Optimization
+
 ```gradle
 // Optimized gradle.properties
 org.gradle.jvmargs=-Xmx8192m -Dfile.encoding=UTF-8
@@ -659,6 +697,7 @@ android.enableR8.fullMode=true
 ## 🚀 Próximos Pasos
 
 Una vez completado este módulo, estarás preparado para:
+
 - 📱 Configurar entornos completos de desarrollo móvil
 - 🛠️ Gestionar herramientas de Android de forma profesional
 - 🧪 Implementar testing automatizado avanzado
@@ -676,6 +715,7 @@ Una vez completado este módulo, estarás preparado para:
 ---
 
 **¡Domina Android Studio para desarrollo y testing profesional!** 📱🚀
+
 - Android SDK Manager
 - AVD Manager (Android Virtual Device)
 - Layout Editor visual
@@ -695,6 +735,7 @@ Una vez completado este módulo, estarás preparado para:
 #### 1. Requisitos del Sistema
 
 **Windows:**
+
 - Windows 10/11 (64-bit)
 - 8 GB RAM mínimo (16 GB recomendado)
 - 4 GB de espacio libre (8 GB recomendado)
@@ -702,12 +743,14 @@ Una vez completado este módulo, estarás preparado para:
 - Virtualización habilitada en BIOS
 
 **macOS:**
+
 - macOS 10.14 (API level 27) o superior
 - 8 GB RAM mínimo
 - 4 GB de espacio libre
 - Resolución 1280 x 800 mínimo
 
 **Linux:**
+
 - Ubuntu 18.04 LTS o superior
 - 8 GB RAM mínimo
 - 4 GB de espacio libre
@@ -732,6 +775,7 @@ sudo snap install android-studio --classic
 ```
 
 **Configuración Inicial:**
+
 1. Ejecutar Android Studio
 2. Seguir el Setup Wizard
 3. Aceptar licencias de Android SDK
@@ -751,6 +795,7 @@ cd $ANDROID_HOME/tools/bin
 ```
 
 **Paquetes Esenciales:**
+
 - Android SDK Platform (API level 28-33)
 - Android SDK Build-Tools (última versión)
 - Android Emulator
@@ -763,6 +808,7 @@ cd $ANDROID_HOME/tools/bin
 #### 1. Crear AVD Básico
 
 **Desde Android Studio:**
+
 1. Tools > AVD Manager
 2. "Create Virtual Device"
 3. Seleccionar hardware (ej: Pixel 4)
@@ -771,6 +817,7 @@ cd $ANDROID_HOME/tools/bin
 6. Finish y Launch
 
 **Desde Línea de Comandos:**
+
 ```bash
 # Listar dispositivos disponibles
 avdmanager list device
@@ -788,6 +835,7 @@ emulator -avd TestDevice
 #### 2. Configuración Optimizada para Testing
 
 **AVD Configuration avanzada:**
+
 ```bash
 # Crear AVD con configuración específica para testing
 avdmanager create avd \
@@ -917,6 +965,7 @@ class AVDManager:
 #### 1. Habilitar Opciones de Desarrollador
 
 **En el dispositivo Android:**
+
 1. Ir a Configuración > Acerca del teléfono
 2. Tocar "Número de compilación" 7 veces
 3. Volver a Configuración > Opciones de desarrollador
@@ -965,6 +1014,7 @@ adb shell getprop ro.product.manufacturer   # Fabricante
 #### 1. Configuración de Variables de Entorno
 
 **Windows (PowerShell):**
+
 ```powershell
 # Configurar ANDROID_HOME
 $env:ANDROID_HOME = "C:\Users\$env:USERNAME\AppData\Local\Android\Sdk"
@@ -976,6 +1026,7 @@ $newPath = $env:PATH + ";" + "$env:ANDROID_HOME\platform-tools" + ";" + "$env:AN
 ```
 
 **macOS/Linux (Bash):**
+
 ```bash
 # Agregar al ~/.bashrc o ~/.zshrc
 export ANDROID_HOME="$HOME/Android/Sdk"
@@ -1332,17 +1383,20 @@ echo "4. Inicia emulador con 'emulator -avd TestDevice_API30'"
 ### 🛠️ Ejercicios Prácticos Avanzados
 
 #### Ejercicio 1: Setup Completo Automatizado
+
 1. Ejecutar script de verificación
 2. Corregir problemas encontrados
 3. Crear múltiples AVDs para testing
 4. Probar conectividad con Appium
 
 #### Ejercicio 2: Configuración Multi-Dispositivo
+
 1. Configurar farm de dispositivos virtuales
 2. Gestionar múltiples emuladores concurrentes
 3. Balanceo de carga para tests paralelos
 
 #### Ejercicio 3: Integración con CI/CD
+
 1. Containerizar Android SDK
 2. Configurar headless emulators
 3. Integrar con GitLab CI
@@ -1350,6 +1404,7 @@ echo "4. Inicia emulador con 'emulator -avd TestDevice_API30'"
 ### 🚨 Troubleshooting Común
 
 #### Problemas de Emulador
+
 ```bash
 # Problema: Emulador no inicia
 # Solución: Verificar aceleración hardware
@@ -1365,6 +1420,7 @@ emulator -avd TestDevice -gpu auto
 ```
 
 #### Problemas de ADB
+
 ```bash
 # Problema: device unauthorized  
 # Solución: Reset ADB y reconectar

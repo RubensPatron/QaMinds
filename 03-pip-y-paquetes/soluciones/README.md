@@ -10,7 +10,7 @@
 
 ## 📄 Estructura mínima de un paquete
 
-```
+```text
 mi_paquete/
 ├── pyproject.toml
 ├── src/

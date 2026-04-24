@@ -6,6 +6,7 @@
 ## 📖 Objetivos
 
 Al completar este módulo, podrás:
+
 - ✅ Configurar pipelines de CI/CD en GitLab
 - ✅ Automatizar tests, builds y despliegues
 - ✅ Implementar estrategias de deployment multi-ambiente
@@ -21,6 +22,7 @@ Al completar este módulo, podrás:
 ✅ **Si ejecutaste `python setup_inicial.py`, las herramientas de CI/CD están instaladas!**
 
 **Para verificar tu entorno:**
+
 ```bash
 # 🆕 Verificar ambiente virtual automáticamente
 python init_module.py
@@ -33,6 +35,7 @@ git --version
 ### Conceptos de CI/CD
 
 Este módulo cubre los siguientes temas:
+
 - Conceptos fundamentales de CI/CD y GitLab
 - Configuración de pipelines con .gitlab-ci.yml
 - Integración con Docker y containerización
@@ -44,6 +47,7 @@ Este módulo cubre los siguientes temas:
 ## Ejercicios
 
 El módulo incluye 8 ejercicios prácticos progresivos:
+
 1. **Pipeline Básico con Python** - Configuración inicial
 2. **Pipeline con Docker Integration** - Containerización
 3. **Multi-Environment Setup** - Múltiples ambientes
@@ -56,16 +60,18 @@ El módulo incluye 8 ejercicios prácticos progresivos:
 ## Ejemplos
 
 Se incluyen ejemplos completos de configuración:
+
 - `pipeline-basico.yml` - Pipeline básico para Python
 - `docker-pipeline.yml` - Pipeline con Docker integration
 - `multi-environment.yml` - Configuración multi-ambiente
 - `security-pipeline.yml` - Pipeline con security scanning
 
-## ❓ ¿Qué es GitLab CI/CD?
+## ❓ ¿Qué es GitLab CI/CD
 
 **GitLab CI/CD** es una plataforma integrada que automatiza el proceso de desarrollo de software desde el código hasta la producción.
 
 ### 🔄 Continuous Integration (CI)
+
 - **Automatización de builds**: Compilación automática del código
 - **Ejecución de tests**: Tests unitarios, integración y E2E
 - **Validación de calidad**: Linting, formateo y análisis estático
@@ -73,6 +79,7 @@ Se incluyen ejemplos completos de configuración:
 - **Pre-commit integration**: Validación antes de commits
 
 ### 🚀 Continuous Deployment (CD)
+
 - **Despliegues automáticos**: Deploy a staging y producción
 - **Estrategias avanzadas**: Blue-Green, Canary, Rolling updates
 - **Rollbacks automáticos**: Reversión en caso de errores
@@ -83,7 +90,7 @@ Se incluyen ejemplos completos de configuración:
 
 ### Componentes Principales
 
-```
+```text
 📋 Pipeline → 📊 Stages → ⚙️ Jobs → 🤖 Runners
      ↓             ↓          ↓          ↓
   Workflow    Fases del   Tareas    Ejecutores
@@ -538,7 +545,8 @@ debug_job:
 
 ## 🎯 Buenas Prácticas
 
-### ✅ DO:
+### ✅ DO
+
 - **Usa cache inteligentemente** para optimizar builds
 - **Paraleliza jobs** independientes
 - **Implementa health checks** en todos los servicios
@@ -548,7 +556,8 @@ debug_job:
 - **Usa variables de entorno** para configuración
 - **Implementa quality gates** obligatorios
 
-### ❌ DON'T:
+### ❌ DON'T
+
 - No hardcodees **credenciales** en .gitlab-ci.yml
 - No hagas **builds monolíticos** muy lentos
 - No ignores **tests fallidos**

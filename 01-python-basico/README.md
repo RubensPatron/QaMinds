@@ -1,4 +1,5 @@
 # 🐍 Módulo 1: Python Básico ✅ COMPLETADO
+
 ## Fundamentos Completos de Programación en Python
 
 > **Estado**: ✅ **MÓDULO COMPLETADO** - Todos los ejercicios y ejemplos están implementados y verificados.
@@ -7,6 +8,7 @@
 ### 📖 Objetivos de Aprendizaje
 
 Al completar este módulo, serás capaz de:
+
 - ✅ Escribir programas Python usando sintaxis correcta
 - ✅ Manipular diferentes tipos de datos y estructuras
 - ✅ Crear y usar funciones con diferentes tipos de argumentos
@@ -14,9 +16,10 @@ Al completar este módulo, serás capaz de:
 - ✅ Manejar archivos y excepciones de forma segura
 - ✅ Aplicar mejores prácticas de código Python
 
-### 🎯 ¿Por qué Python?
+### 🎯 ¿Por qué Python
 
 Python es uno de los lenguajes más populares porque:
+
 - **Sintaxis clara y legible** - fácil de aprender y mantener
 - **Versatilidad** - web, data science, automatización, AI
 - **Gran ecosistema** - miles de librerías disponibles
@@ -37,6 +40,7 @@ source venv/bin/activate  # Windows: venv\Scripts\activate
 ```
 
 **¿No has ejecutado el setup aún? ¡Hazlo ahora!**
+
 ```bash
 # Volver al directorio principal y ejecutar setup
 cd ..
@@ -126,6 +130,7 @@ no_en_lista = 6 not in lista # True
 #### Estructuras de Control
 
 **Condicionales:**
+
 ```python
 # if básico
 edad = 18
@@ -153,6 +158,7 @@ def procesar_calificacion(nota):
 ```
 
 **Bucles:**
+
 ```python
 # for con range
 for i in range(5):          # 0, 1, 2, 3, 4
@@ -835,24 +841,29 @@ with temporizador():
 ## 🛠️ Ejercicios Prácticos
 
 ### Ejercicio 1: Calculadora Básica (`ejercicio_calculadora.py`)
+
 **Objetivo**: Aplicar funciones, manejo de entrada del usuario y excepciones.
 
 **Funcionalidades**:
+
 - ✅ Operaciones aritméticas básicas (+, -, *, /)
 - ✅ Interfaz de menú interactiva
 - ✅ Manejo de errores (división por cero, entradas inválidas)
 - ✅ Validación de entrada del usuario
 
 **Conceptos practicados**:
+
 - Definición de funciones
 - Diccionarios para mapear operaciones
 - Bucles while para interfaz continua
 - Manejo de excepciones ValueError y ZeroDivisionError
 
 ### Ejercicio 2: Gestor de Tareas (`ejercicio_tareas.py`)
+
 **Objetivo**: Implementar programación orientada a objetos y persistencia de datos.
 
 **Funcionalidades**:
+
 - ✅ Crear, listar, completar y eliminar tareas
 - ✅ Categorización por prioridad (alta, normal, baja)
 - ✅ Persistencia en archivos JSON
@@ -860,6 +871,7 @@ with temporizador():
 - ✅ Interfaz de línea de comandos
 
 **Conceptos practicados**:
+
 - Clases y objetos
 - Métodos de instancia y clase
 - Serialización JSON
@@ -867,9 +879,11 @@ with temporizador():
 - Type hints
 
 ### Ejercicio 3: Analizador de Texto (`ejercicio_texto.py`)
+
 **Objetivo**: Manipulación avanzada de strings y estructuras de datos.
 
 **Funcionalidades**:
+
 - 📊 Contar palabras, caracteres y líneas
 - 🔍 Encontrar palabras más frecuentes
 - 📈 Análisis de legibilidad básico
@@ -877,6 +891,7 @@ with temporizador():
 - 📋 Generación de reportes
 
 **Conceptos practicados**:
+
 - Manipulación de strings
 - Diccionarios y contadores
 - Expresiones regulares básicas
@@ -884,9 +899,11 @@ with temporizador():
 - Funciones de orden superior
 
 ### Ejercicio 4: Sistema de Biblioteca (`ejercicio_biblioteca.py`)
+
 **Objetivo**: Sistema completo con múltiples clases y relaciones.
 
 **Funcionalidades**:
+
 - 📚 Gestión de libros (título, autor, ISBN, disponibilidad)
 - 👥 Gestión de usuarios (miembros de la biblioteca)
 - 🔄 Sistema de préstamos y devoluciones
@@ -895,6 +912,7 @@ with temporizador():
 - 📊 Reportes estadísticos
 
 **Conceptos practicados**:
+
 - Múltiples clases con relaciones
 - Herencia y composición
 - Manejo de fechas con datetime
@@ -902,9 +920,11 @@ with temporizador():
 - Sistema de persistencia robusto
 
 ### Ejercicio 5: Quiz Interactivo (`quiz.py`)
+
 **Objetivo**: Evaluación de conocimientos adquiridos.
 
 **Funcionalidades**:
+
 - ❓ Preguntas de múltiple opción aleatorias
 - ⏱️ Sistema de tiempo límite
 - 📊 Calificación automática
@@ -912,6 +932,7 @@ with temporizador():
 - 🏆 Ranking de mejores puntuaciones
 
 **Conceptos practicados**:
+
 - Todos los conceptos del módulo
 - Programación con tiempo (threading básico)
 - Aleatorización de datos
@@ -951,6 +972,7 @@ with temporizador():
    - Validación robusta de entrada
 
 **Rúbrica de evaluación**:
+
 - ⭐ (40%) Implementación correcta de clases
 - ⭐ (25%) Manejo de archivos y persistencia
 - ⭐ (20%) Interfaz de usuario funcional
@@ -1075,12 +1097,14 @@ def sanitizar_entrada(texto: str) -> str:
 ## 📝 Lista de Verificación del Módulo
 
 ### Fundamentos
+
 - [ ] Comprendo la sintaxis básica de Python
 - [ ] Puedo crear y usar variables de diferentes tipos
 - [ ] Manejo operadores aritméticos, lógicos y de comparación
 - [ ] Uso estructuras de control (if, for, while) correctamente
 
 ### Estructuras de Datos
+
 - [ ] Trabajo con listas: acceso, modificación, métodos
 - [ ] Uso tuplas para datos inmutables
 - [ ] Manejo diccionarios para mapear clave-valor
@@ -1088,6 +1112,7 @@ def sanitizar_entrada(texto: str) -> str:
 - [ ] Creo comprensiones de listas, diccionarios y conjuntos
 
 ### Funciones
+
 - [ ] Defino funciones con diferentes tipos de argumentos
 - [ ] Uso *args y **kwargs apropiadamente
 - [ ] Creo funciones lambda para operaciones simples
@@ -1095,13 +1120,15 @@ def sanitizar_entrada(texto: str) -> str:
 - [ ] Aplico decoradores básicos
 
 ### Programación Orientada a Objetos
+
 - [ ] Creo clases con atributos y métodos
 - [ ] Implemento herencia entre clases
-- [ ] Uso métodos especiales (__init__, __str__, etc.)
+- [ ] Uso métodos especiales (**init**, **str**, etc.)
 - [ ] Entiendo encapsulación y principios OOP
 - [ ] Aplico polimorfismo básico
 
 ### Manejo de Archivos y Errores
+
 - [ ] Leo y escribo archivos de texto
 - [ ] Trabajo con formatos JSON y CSV
 - [ ] Uso context managers (with statement)
@@ -1109,6 +1136,7 @@ def sanitizar_entrada(texto: str) -> str:
 - [ ] Creo excepciones personalizadas
 
 ### Mejores Prácticas
+
 - [ ] Sigo convenciones de PEP 8
 - [ ] Escribo código legible y documentado
 - [ ] Uso type hints para claridad
@@ -1120,16 +1148,19 @@ def sanitizar_entrada(texto: str) -> str:
 ## ⏱️ Cronograma Sugerido
 
 ### Semana 1: Fundamentos
+
 - **Días 1-2**: Sintaxis básica y tipos de datos
 - **Días 3-4**: Estructuras de control y bucles
 - **Días 5-7**: Estructuras de datos (listas, tuplas, diccionarios)
 
 ### Semana 2: Funciones y OOP
+
 - **Días 8-10**: Funciones y argumentos
 - **Días 11-12**: Programación orientada a objetos
 - **Días 13-14**: Herencia y métodos especiales
 
 ### Semana 3: Archivos y Práctica
+
 - **Días 15-16**: Manejo de archivos y excepciones
 - **Días 17-19**: Ejercicios prácticos 1-3
 - **Días 20-21**: Ejercicios 4-5 y proyecto final
@@ -1137,16 +1168,19 @@ def sanitizar_entrada(texto: str) -> str:
 ## 🔗 Recursos Adicionales
 
 ### Documentación Oficial
+
 - [Tutorial oficial de Python](https://docs.python.org/3/tutorial/)
 - [Referencia del lenguaje](https://docs.python.org/3/reference/)
 - [PEP 8 - Guía de estilo](https://www.python.org/dev/peps/pep-0008/)
 
 ### Herramientas Útiles
+
 - [Python Tutor](http://pythontutor.com/) - Visualización de ejecución
 - [Repl.it](https://replit.com/) - Editor online
 - [PyCharm Community](https://www.jetbrains.com/pycharm/) - IDE gratuito
 
 ### Práctica Adicional
+
 - [HackerRank Python](https://www.hackerrank.com/domains/python)
 - [LeetCode](https://leetcode.com/) - Problemas de algoritmos
 - [Codewars](https://www.codewars.com/) - Desafíos de programación

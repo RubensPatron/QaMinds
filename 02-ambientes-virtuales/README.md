@@ -4,14 +4,16 @@
 > **Progreso del Curso**: 2/8 módulos principales | 🎯 Preparación para desarrollo profesional
 
 ## 📖 Objetivos
+
 - ✅ Entender qué son los ambientes virtuales y por qué son importantes
 - ✅ Crear y gestionar ambientes virtuales con diferentes herramientas
 - ✅ Manejar dependencias de proyectos de forma aislada
 - ✅ Configurar ambientes para diferentes proyectos
 
-## ❓ ¿Por qué Ambientes Virtuales?
+## ❓ ¿Por qué Ambientes Virtuales
 
 Los ambientes virtuales permiten:
+
 - 🚫 **Evitar conflictos** entre versiones de paquetes
 - 🔒 **Aislar dependencias** por proyecto
 - 🌍 **Compartir configuraciones** reproducibles
@@ -20,33 +22,39 @@ Los ambientes virtuales permiten:
 ## 🛠️ Herramientas Cubiertas
 
 ### 2.1 venv (Recomendado para principiantes)
+
 - Incluido con Python 3.3+
 - Ligero y simple
 - Ideal para proyectos básicos
 
 ### 2.2 virtualenv
+
 - Más potente que venv
 - Compatible con Python 2 y 3
 - Más opciones de configuración
 
 ### 2.3 conda
+
 - Gestor de paquetes y ambientes
 - Ideal para ciencia de datos
 - Maneja dependencias no-Python
 
 ### 2.4 pipenv
+
 - Combina pip y virtualenv
 - Usa archivos Pipfile
 - Gestión moderna de dependencias
 
 ### 2.5 poetry
+
 - Gestión avanzada de dependencias
 - Construcción y publicación de paquetes
 - Resolución inteligente de conflictos
 
 ## 📋 Comandos Esenciales
 
-### Con venv:
+### Con venv
+
 ```bash
 # Crear ambiente
 python -m venv nombre_ambiente
@@ -70,7 +78,8 @@ pip freeze > requirements.txt
 pip install -r requirements.txt
 ```
 
-### Con conda:
+### Con conda
+
 ```bash
 # Crear ambiente
 conda create -n nombre_ambiente python=3.12
@@ -100,7 +109,7 @@ conda env create -f environment.yml
 
 ## 📁 Estructura Recomendada
 
-```
+```text
 mi-proyecto/
 │
 ├── venv/                 # Ambiente virtual (no subir a git)
@@ -117,6 +126,7 @@ mi-proyecto/
 ✅ **Si ejecutaste `python setup_inicial.py`, tu ambiente virtual está listo!**
 
 **Para verificar tu configuración en este módulo:**
+
 ```bash
 # 🆕 Script de verificación automática
 python init_module.py
@@ -134,11 +144,13 @@ python -c "import sys; print('✅ Ambiente virtual activo' if sys.prefix != sys.
 ## 🔧 Configuración de IDEs
 
 ### VS Code
+
 1. Instalar extensión Python
 2. Seleccionar intérprete del ambiente virtual
 3. Configurar terminal integrado
 
 ### PyCharm
+
 1. Project Interpreter → Add → Virtual Environment  
 2. Seleccionar ambiente existente o crear nuevo
 

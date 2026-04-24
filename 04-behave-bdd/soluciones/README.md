@@ -2,7 +2,7 @@
 
 ## 🎯 Estructura estándar
 
-```
+```text
 04-behave-bdd/
 ├── features/
 │   ├── calculadora.feature
