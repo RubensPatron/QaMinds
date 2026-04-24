@@ -656,3 +656,12 @@ La implementación de pre-commit hooks y herramientas de linting es **esencial**
 4. Entrenar al equipo en el uso de las herramientas
 
 **¡Una inversión inicial en configuración de herramientas de calidad ahorra horas de debugging y refactoring futuro!** 🚀
+
+## 💡 Soluciones de referencia
+
+Cuando hayas intentado resolver los ejercicios por tu cuenta (¡o te hayas
+implementación de referencia con notas de diseño, errores comunes y
+enlaces para profundizar.
+
+> ⚠️ Evita leerlas antes de intentar. El aprendizaje real está en el proceso
+> de equivocarse, no en copiar la respuesta correcta.

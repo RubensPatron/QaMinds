@@ -1388,3 +1388,12 @@ adb -s DEVICE_ID shell
 
 **Próximo**: [Proyectos Prácticos](../proyectos-practicos/)  
 **Módulo Anterior**: [Módulo 7: Appium Mobile Testing](../07-appium-mobile-testing/)
+
+## 💡 Soluciones de referencia
+
+Cuando hayas intentado resolver los ejercicios por tu cuenta (¡o te hayas
+implementación de referencia con notas de diseño, errores comunes y
+enlaces para profundizar.
+
+> ⚠️ Evita leerlas antes de intentar. El aprendizaje real está en el proceso
+> de equivocarse, no en copiar la respuesta correcta.
