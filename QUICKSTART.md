@@ -102,6 +102,9 @@ módulo siguiente.
 |  ⏭   | SKIP    | No aplica aún (suele ser por dependencias opcionales). |
 |  🟡   | partial | En competencias: algunos checks ligados pasan y otros no. |
 
+Para detalles de pesos, categorías y competencias, consulta
+[RUBRICA.md](RUBRICA.md).
+
 ## 🗺️ Orden recomendado de estudio
 
 1. `01-python-basico` — si es tu primera vez con Python.
