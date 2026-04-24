@@ -12,12 +12,9 @@ Módulo: 04-behave-bdd
 
 import json
 import os
-import re
-import subprocess
 import sys
 from datetime import datetime
 from pathlib import Path
-from typing import Any, Dict, List, Tuple
 
 
 class VerificadorModuloBehave:
@@ -174,9 +171,7 @@ class VerificadorModuloBehave:
 
             for elemento in elementos_requeridos:
                 if elemento not in content:
-                    self.errores.append(
-                        f"❌ Elemento faltante en ejercicio: {elemento}"
-                    )
+                    self.errores.append(f"❌ Elemento faltante en ejercicio: {elemento}")
                     success = False
 
             print("✅ ejercicio_data_driven.py verificado")
@@ -326,7 +321,7 @@ class VerificadorModuloBehave:
 
             # Verificar que exista la clase principal
             if hasattr(ejercicio_module, "DataDrivenTestSystem"):
-                sistema = ejercicio_module.DataDrivenTestSystem()
+                ejercicio_module.DataDrivenTestSystem()
                 print("✅ DataDrivenTestSystem instanciado correctamente")
             else:
                 self.errores.append("❌ Clase DataDrivenTestSystem no encontrada")
@@ -373,10 +368,9 @@ class VerificadorModuloBehave:
     def _setup_behave_mock(self):
         """Configura mock de behave si no está disponible"""
         try:
-            import behave
+            import behave  # noqa: F401
         except ImportError:
             # Crear mock module para behave
-            import sys
 
             class MockModule:
                 def given(self, step_text):
@@ -502,9 +496,9 @@ class VerificadorModuloBehave:
     def _generar_reporte_final(self):
         """Genera reporte final de la verificación"""
 
-        print(f"\n{'='*60}")
+        print(f"\n{'=' * 60}")
         print("📊 REPORTE FINAL DE VERIFICACIÓN")
-        print(f"{'='*60}")
+        print(f"{'=' * 60}")
 
         # Estadísticas básicas
         print(f"📁 Módulo: 04-behave-bdd")
@@ -537,9 +531,7 @@ class VerificadorModuloBehave:
         componentes = {
             "README.md": "✅" if (self.modulo_path / "README.md").exists() else "❌",
             "ejercicio_data_driven.py": (
-                "✅"
-                if (self.modulo_path / "ejercicio_data_driven.py").exists()
-                else "❌"
+                "✅" if (self.modulo_path / "ejercicio_data_driven.py").exists() else "❌"
             ),
             "features/calculadora.feature": (
                 "✅"
@@ -547,9 +539,7 @@ class VerificadorModuloBehave:
                 else "❌"
             ),
             "features/environment.py": (
-                "✅"
-                if (self.modulo_path / "features/environment.py").exists()
-                else "❌"
+                "✅" if (self.modulo_path / "features/environment.py").exists() else "❌"
             ),
             "features/steps/calculadora_steps.py": (
                 "✅"
@@ -594,7 +584,7 @@ class VerificadorModuloBehave:
         except Exception as e:
             print(f"\n⚠️  No se pudo guardar el reporte: {e}")
 
-        print(f"\n{'='*60}")
+        print(f"\n{'=' * 60}")
 
 
 def main():

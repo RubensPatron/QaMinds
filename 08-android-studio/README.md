@@ -305,13 +305,13 @@ adb pull /data/local/tmp/heap.dump
 class LayoutInspectorHelper:
     def __init__(self, device_id):
         self.device_id = device_id
-    
+
     def capture_layout(self, package_name):
         """Capturar layout actual"""
         cmd = f"adb -s {self.device_id} exec-out uiautomator dump"
         result = subprocess.run(cmd.split(), capture_output=True, text=True)
         return result.stdout
-    
+
     def find_elements(self, xml_content, resource_id):
         """Encontrar elementos por resource-id"""
         import xml.etree.ElementTree as ET
@@ -336,22 +336,22 @@ adb shell dumpsys activity top
 class UIAutomatorHelper:
     def __init__(self):
         self.device = self.get_device()
-    
+
     def get_device(self):
         """Obtener device conectado"""
         import subprocess
-        result = subprocess.run(['adb', 'devices'], 
+        result = subprocess.run(['adb', 'devices'],
                               capture_output=True, text=True)
-        devices = [line.split()[0] for line in result.stdout.split('\n')[1:] 
+        devices = [line.split()[0] for line in result.stdout.split('\n')[1:]
                   if line.strip() and 'device' in line]
         return devices[0] if devices else None
-    
+
     def dump_ui_hierarchy(self):
         """Capturar jerarquía UI"""
         cmd = ['adb', 'exec-out', 'uiautomator', 'dump']
         result = subprocess.run(cmd, capture_output=True, text=True)
         return result.stdout
-    
+
     def find_by_text(self, text):
         """Encontrar elemento por texto"""
         hierarchy = self.dump_ui_hierarchy()
@@ -368,19 +368,19 @@ class UIAutomatorHelper:
 def profile_cpu_usage(package_name, duration=30):
     """Profile CPU usage de una app"""
     import subprocess
-    
+
     # Iniciar profiling
-    cmd = ['adb', 'shell', 'am', 'profile', 'start', package_name, 
+    cmd = ['adb', 'shell', 'am', 'profile', 'start', package_name,
            '/data/local/tmp/profile.trace']
     subprocess.run(cmd)
-    
+
     # Esperar duración especificada
     time.sleep(duration)
-    
+
     # Parar profiling
     cmd = ['adb', 'shell', 'am', 'profile', 'stop', package_name]
     subprocess.run(cmd)
-    
+
     # Obtener archivo de profile
     subprocess.run(['adb', 'pull', '/data/local/tmp/profile.trace'])
 ```
@@ -391,16 +391,16 @@ def analyze_memory(package_name):
     """Analizar uso de memoria"""
     cmd = ['adb', 'shell', 'dumpsys', 'meminfo', package_name]
     result = subprocess.run(cmd, capture_output=True, text=True)
-    
+
     lines = result.stdout.split('\n')
     memory_info = {}
-    
+
     for line in lines:
         if 'TOTAL' in line:
             parts = line.split()
             memory_info['total_pss'] = parts[1] if len(parts) > 1 else 0
             break
-    
+
     return memory_info
 ```
 
@@ -428,7 +428,7 @@ testSpecification:
         label: "basic-loop"
       - loopTimeout: 60s
         label: "extended-loop"
-        
+
   androidInstrumentationTest:
     appApk:
       gcsPath: gs://your-bucket/app-debug.apk
@@ -442,11 +442,11 @@ testSpecification:
 class FirebaseTestLab:
     def __init__(self, project_id):
         self.project_id = project_id
-    
+
     def run_test(self, app_apk, test_apk, device_models):
         """Ejecutar tests en Firebase Test Lab"""
         import subprocess
-        
+
         cmd = [
             'gcloud', 'firebase', 'test', 'android', 'run',
             '--app', app_apk,
@@ -456,7 +456,7 @@ class FirebaseTestLab:
             '--locales', 'en',
             '--orientations', 'portrait'
         ]
-        
+
         return subprocess.run(cmd, capture_output=True, text=True)
 ```
 
@@ -468,14 +468,14 @@ class AndroidStudioAppiumBridge:
     def __init__(self):
         self.adb_path = self.find_adb_path()
         self.avd_manager = self.find_avd_manager()
-    
+
     def find_adb_path(self):
         """Encontrar path de ADB"""
         android_home = os.environ.get('ANDROID_HOME')
         if android_home:
             return os.path.join(android_home, 'platform-tools', 'adb')
         return 'adb'  # Asumir que está en PATH
-    
+
     def start_avd_for_testing(self, avd_name):
         """Iniciar AVD optimizado para testing"""
         cmd = [
@@ -487,18 +487,18 @@ class AndroidStudioAppiumBridge:
             '-no-snapshot'
         ]
         return subprocess.Popen(cmd)
-    
+
     def wait_for_device_ready(self, timeout=120):
         """Esperar a que device esté listo"""
         start_time = time.time()
-        
+
         while time.time() - start_time < timeout:
             result = subprocess.run([self.adb_path, 'shell', 'getprop', 'sys.boot_completed'],
                                   capture_output=True, text=True)
             if result.stdout.strip() == '1':
                 return True
             time.sleep(2)
-        
+
         return False
 ```
 
@@ -512,7 +512,7 @@ public void test$METHOD_NAME$() {
     onView(withId(R.id.$VIEW_ID$))
         .check(matches(isDisplayed()))
         .perform(click());
-        
+
     onView(withText(&quot;$EXPECTED_TEXT$&quot;))
         .check(matches(isDisplayed()));
 }" />
@@ -538,16 +538,16 @@ public void test$METHOD_NAME$() {
 // build.gradle optimizations
 android {
     compileSdkVersion 33
-    
+
     defaultConfig {
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
-        
+
         // Optimize for testing
         testOptions {
             execution 'ANDROIDX_TEST_ORCHESTRATOR'
         }
     }
-    
+
     // Build performance
     dexOptions {
         maxProcessCount 4
@@ -818,7 +818,7 @@ class AVDManager:
         self.android_home = os.environ.get('ANDROID_HOME')
         self.avdmanager = Path(self.android_home) / "cmdline-tools" / "latest" / "bin" / "avdmanager"
         self.emulator = Path(self.android_home) / "emulator" / "emulator"
-        
+
     def create_test_avds(self):
         """Crear AVDs para diferentes tipos de testing"""
         avd_configs = [
@@ -828,20 +828,20 @@ class AVDManager:
                 "device": "pixel_4"
             },
             {
-                "name": "Tablet_API28_Testing", 
+                "name": "Tablet_API28_Testing",
                 "package": "system-images;android-28;google_apis;x86_64",
                 "device": "pixel_c"
             },
             {
                 "name": "Phone_API33_Testing",
-                "package": "system-images;android-33;google_apis;x86_64", 
+                "package": "system-images;android-33;google_apis;x86_64",
                 "device": "pixel_6"
             }
         ]
-        
+
         for config in avd_configs:
             self.create_avd(**config)
-            
+
     def create_avd(self, name, package, device):
         """Crear un AVD individual"""
         cmd = [
@@ -851,7 +851,7 @@ class AVDManager:
             "-d", device,
             "--force"
         ]
-        
+
         try:
             result = subprocess.run(cmd, capture_output=True, text=True, input="no\n")
             if result.returncode == 0:
@@ -861,12 +861,12 @@ class AVDManager:
                 print(f"❌ Error creando AVD '{name}': {result.stderr}")
         except Exception as e:
             print(f"❌ Exception creando AVD '{name}': {e}")
-            
+
     def configure_avd_for_testing(self, avd_name):
         """Configurar AVD específicamente para testing automatizado"""
         avd_path = Path.home() / ".android" / "avd" / f"{avd_name}.avd"
         config_path = avd_path / "config.ini"
-        
+
         if config_path.exists():
             # Configuraciones adicionales para testing
             with open(config_path, "a") as f:
@@ -876,22 +876,22 @@ class AVDManager:
                 f.write("hw.ramSize=2048\n")
                 f.write("vm.heapSize=256\n")
                 f.write("disk.dataPartition.size=2048M\n")
-                
+
             print(f"✅ AVD '{avd_name}' configurado para testing")
-            
+
     def list_avds(self):
         """Listar AVDs disponibles"""
         cmd = [str(self.avdmanager), "list", "avd"]
         result = subprocess.run(cmd, capture_output=True, text=True)
         return result.stdout
-        
+
     def start_emulator(self, avd_name, additional_args=None):
         """Iniciar emulador"""
         cmd = [str(self.emulator), "-avd", avd_name]
-        
+
         if additional_args:
             cmd.extend(additional_args)
-            
+
         # Argumentos comunes para testing
         testing_args = [
             "-no-snapshot-save",  # No guardar snapshots
@@ -900,9 +900,9 @@ class AVDManager:
             "-no-audio",          # Sin audio
             "-gpu", "auto",       # Aceleración GPU automática
         ]
-        
+
         cmd.extend(testing_args)
-        
+
         try:
             process = subprocess.Popen(cmd)
             print(f"🚀 Emulador '{avd_name}' iniciado (PID: {process.pid})")
@@ -951,7 +951,7 @@ adb devices
 
 # Si aparece "unauthorized":
 # 1. Verificar que aparece diálogo en dispositivo
-# 2. Tocar "Permitir siempre desde esta PC" 
+# 2. Tocar "Permitir siempre desde esta PC"
 # 3. Tocar "Permitir"
 
 # Información del dispositivo
@@ -998,20 +998,20 @@ class AndroidSetupVerifier:
     def __init__(self):
         self.android_home = os.environ.get('ANDROID_HOME')
         self.results = {}
-        
+
     def verify_installation(self):
         """Verificar instalación completa de Android"""
         print("🔍 Verificando configuración de Android...")
-        
+
         self.check_android_home()
         self.check_sdk_tools()
         self.check_platform_tools()
         self.check_emulator()
         self.check_avds()
         self.check_devices()
-        
+
         self.show_results()
-        
+
     def check_android_home(self):
         """Verificar ANDROID_HOME"""
         if self.android_home and Path(self.android_home).exists():
@@ -1026,7 +1026,7 @@ class AndroidSetupVerifier:
                 'path': self.android_home or 'No configurado',
                 'message': 'ANDROID_HOME no configurado o directorio no existe'
             }
-            
+
     def check_sdk_tools(self):
         """Verificar SDK tools"""
         if self.android_home:
@@ -1041,11 +1041,11 @@ class AndroidSetupVerifier:
                     'status': '⚠️',
                     'message': 'SDK tools no encontrados, instalar desde SDK Manager'
                 }
-                
+
     def check_platform_tools(self):
         """Verificar platform-tools (ADB)"""
         try:
-            result = subprocess.run(['adb', 'version'], 
+            result = subprocess.run(['adb', 'version'],
                                   capture_output=True, text=True)
             if result.returncode == 0:
                 version = result.stdout.split('\n')[0]
@@ -1063,11 +1063,11 @@ class AndroidSetupVerifier:
                 'status': '❌',
                 'message': 'ADB no encontrado en PATH'
             }
-            
+
     def check_emulator(self):
         """Verificar emulador"""
         try:
-            result = subprocess.run(['emulator', '-version'], 
+            result = subprocess.run(['emulator', '-version'],
                                   capture_output=True, text=True)
             if result.returncode == 0:
                 self.results['Emulator'] = {
@@ -1084,13 +1084,13 @@ class AndroidSetupVerifier:
                 'status': '❌',
                 'message': 'Emulador no encontrado en PATH'
             }
-            
+
     def check_avds(self):
         """Verificar AVDs disponibles"""
         if self.android_home:
             try:
                 avdmanager_path = Path(self.android_home) / "cmdline-tools" / "latest" / "bin" / "avdmanager"
-                result = subprocess.run([str(avdmanager_path), 'list', 'avd'], 
+                result = subprocess.run([str(avdmanager_path), 'list', 'avd'],
                                       capture_output=True, text=True)
                 if result.returncode == 0:
                     avd_count = result.stdout.count('Name:')
@@ -1108,17 +1108,17 @@ class AndroidSetupVerifier:
                     'status': '❌',
                     'message': f'Error verificando AVDs: {e}'
                 }
-                
+
     def check_devices(self):
         """Verificar dispositivos conectados"""
         try:
-            result = subprocess.run(['adb', 'devices'], 
+            result = subprocess.run(['adb', 'devices'],
                                   capture_output=True, text=True)
             if result.returncode == 0:
                 lines = result.stdout.strip().split('\n')[1:]  # Skip header
                 devices = [line for line in lines if line.strip()]
                 device_count = len(devices)
-                
+
                 self.results['Connected Devices'] = {
                     'status': '✅' if device_count > 0 else '⚠️',
                     'message': f'{device_count} dispositivos conectados',
@@ -1134,60 +1134,60 @@ class AndroidSetupVerifier:
                 'status': '❌',
                 'message': f'Error: {e}'
             }
-            
+
     def show_results(self):
         """Mostrar resultados de verificación"""
         print("\n" + "="*60)
         print("📊 RESULTADOS DE VERIFICACIÓN")
         print("="*60)
-        
+
         for component, result in self.results.items():
             status = result['status']
             message = result['message']
             print(f"{status} {component}: {message}")
-            
+
             if 'path' in result:
                 print(f"   📁 Path: {result['path']}")
             if 'devices' in result and result['devices']:
                 for device in result['devices']:
                     print(f"   📱 {device}")
-                    
+
         print("\n💡 Recomendaciones:")
-        
+
         # Verificar si todo está OK
         all_ok = all(r['status'] == '✅' for r in self.results.values())
-        
+
         if all_ok:
             print("✅ Todo está configurado correctamente!")
             print("🚀 Listo para usar Appium con Android")
         else:
             warnings = [k for k, v in self.results.items() if v['status'] == '⚠️']
             errors = [k for k, v in self.results.items() if v['status'] == '❌']
-            
+
             if errors:
                 print(f"❌ Corregir errores en: {', '.join(errors)}")
             if warnings:
                 print(f"⚠️ Revisar advertencias en: {', '.join(warnings)}")
-                
+
     def generate_appium_capabilities(self):
         """Generar capabilities para Appium"""
         if self.android_home:
             try:
                 # Obtener AVDs disponibles
                 avdmanager_path = Path(self.android_home) / "cmdline-tools" / "latest" / "bin" / "avdmanager"
-                result = subprocess.run([str(avdmanager_path), 'list', 'avd'], 
+                result = subprocess.run([str(avdmanager_path), 'list', 'avd'],
                                       capture_output=True, text=True)
-                
+
                 if result.returncode == 0:
                     # Parsear primera AVD disponible
                     lines = result.stdout.split('\n')
                     avd_name = None
-                    
+
                     for line in lines:
                         if 'Name:' in line:
                             avd_name = line.split(':')[1].strip()
                             break
-                            
+
                     if avd_name:
                         capabilities = {
                             "platformName": "Android",
@@ -1196,15 +1196,15 @@ class AndroidSetupVerifier:
                             "automationName": "UiAutomator2",
                             "newCommandTimeout": 300
                         }
-                        
+
                         print("\n📋 Capabilities sugeridas para Appium:")
                         print(json.dumps(capabilities, indent=2))
-                        
+
                         return capabilities
-                        
+
             except Exception as e:
                 print(f"Error generando capabilities: {e}")
-                
+
         return None
 
 # Función para crear configuración rápida
@@ -1212,9 +1212,9 @@ def quick_android_setup():
     """Setup rápido de Android para testing"""
     verifier = AndroidSetupVerifier()
     verifier.verify_installation()
-    
+
     capabilities = verifier.generate_appium_capabilities()
-    
+
     if capabilities:
         print("\n🎯 Para usar con Appium Python:")
         print(f"""
@@ -1287,7 +1287,7 @@ yes | sdkmanager --licenses
 # Instalar paquetes esenciales
 echo "📦 Instalando paquetes SDK..."
 sdkmanager "platforms;android-30"
-sdkmanager "platforms;android-31" 
+sdkmanager "platforms;android-31"
 sdkmanager "platforms;android-32"
 sdkmanager "build-tools;30.0.3"
 sdkmanager "build-tools;31.0.0"
@@ -1311,7 +1311,7 @@ if [ -n "$SHELL_RC" ]; then
     echo "# Android SDK" >> "$SHELL_RC"
     echo "export ANDROID_HOME=\"$ANDROID_HOME\"" >> "$SHELL_RC"
     echo "export PATH=\"\$PATH:\$ANDROID_HOME/platform-tools:\$ANDROID_HOME/cmdline-tools/latest/bin:\$ANDROID_HOME/emulator\"" >> "$SHELL_RC"
-    
+
     echo "✅ Variables agregadas a $SHELL_RC"
     echo "🔄 Ejecuta 'source $SHELL_RC' para aplicar cambios"
 fi

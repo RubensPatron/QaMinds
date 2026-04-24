@@ -21,7 +21,7 @@ import re
 import time
 from dataclasses import dataclass
 from enum import Enum
-from typing import Dict, List, Optional, Tuple, Union
+from typing import Dict, List, Union
 
 
 class TipoPregunta(Enum):
@@ -71,7 +71,7 @@ class Pregunta:
             respuesta_correcta_norm = str(self.respuesta_correcta).lower()
             return respuesta_norm in [
                 respuesta_correcta_norm,
-                "v" if respuesta_correcta_norm == "verdadero" else "f",
+                "v" if respuesta_correcta_norm == "verdadero" else "",
                 "true" if respuesta_correcta_norm == "verdadero" else "false",
             ]
 
@@ -111,17 +111,17 @@ class Pregunta:
             TipoPregunta.DEFINICION: "📖",
         }
 
-        print(f"\n{'='*80}")
+        print(f"\n{'=' * 80}")
         print(
             f"❓ PREGUNTA {numero} {dificultad_emoji[self.dificultad]} {tipo_emoji[self.tipo]}"
         )
         print(f"📚 Tema: {self.tema} | Puntos: {self.puntos}")
-        print(f"{'='*80}")
+        print(f"{'=' * 80}")
 
         print(f"\n{self.enunciado}")
 
         if self.codigo_ejemplo:
-            print(f"\n💻 Código:")
+            print("\n💻 Código:")
             print("-" * 40)
             print(self.codigo_ejemplo)
             print("-" * 40)
@@ -194,9 +194,9 @@ class ResultadoQuiz:
 
     def mostrar_resumen(self):
         """Muestra un resumen del resultado"""
-        print(f"\n{'='*80}")
-        print(f"📊 RESULTADO DEL QUIZ")
-        print(f"{'='*80}")
+        print(f"\n{'=' * 80}")
+        print("📊 RESULTADO DEL QUIZ")
+        print(f"{'=' * 80}")
 
         print(f"📅 Fecha: {self.fecha.strftime('%Y-%m-%d %H:%M:%S')}")
         print(f"⏱️  Tiempo total: {self.tiempo_total:.1f} segundos")
@@ -220,7 +220,7 @@ class ResultadoQuiz:
                 if detalle["correcta"]:
                     temas_rendimiento[tema]["correctas"] += 1
 
-            print(f"\n📚 Rendimiento por tema:")
+            print("\n📚 Rendimiento por tema:")
             for tema, stats in temas_rendimiento.items():
                 porcentaje_tema = (stats["correctas"] / stats["total"]) * 100
                 print(
@@ -229,15 +229,15 @@ class ResultadoQuiz:
 
         # Comentario motivacional
         if self.porcentaje >= 90:
-            print(f"\n🎉 ¡Excelente trabajo! Dominas muy bien los conceptos.")
+            print("\n🎉 ¡Excelente trabajo! Dominas muy bien los conceptos.")
         elif self.porcentaje >= 75:
-            print(f"\n👍 ¡Buen trabajo! Tienes una base sólida.")
+            print("\n👍 ¡Buen trabajo! Tienes una base sólida.")
         elif self.porcentaje >= 60:
-            print(f"\n📚 Buen esfuerzo. Revisa los temas con más dificultades.")
+            print("\n📚 Buen esfuerzo. Revisa los temas con más dificultades.")
         else:
-            print(f"\n💪 Sigue practicando. La programación mejora con la práctica.")
+            print("\n💪 Sigue practicando. La programación mejora con la práctica.")
 
-        print(f"\n{'='*80}")
+        print(f"\n{'=' * 80}")
 
 
 class BancoPreguntasPython:
@@ -392,7 +392,7 @@ print(len(modificar_lista()))""",
                     tipo=TipoPregunta.MULTIPLE_CHOICE,
                     dificultad=DificultadPregunta.INTERMEDIO,
                     tema="Programación Orientada a Objetos",
-                    enunciado="¿Cuál es el propósito del parámetro 'self' en los métodos de clase?",
+                    enunciado="¿Cuál es el propósito del parámetro 'sel' en los métodos de clase?",
                     opciones=[
                         "Es una palabra clave reservada obligatoria",
                         "Hace referencia a la instancia actual del objeto",
@@ -400,7 +400,7 @@ print(len(modificar_lista()))""",
                         "Indica que el método es público",
                     ],
                     respuesta_correcta=1,  # Referencia a la instancia actual
-                    explicacion="'self' es una referencia a la instancia actual del objeto, permitiendo acceso a sus atributos y métodos.",
+                    explicacion="'sel' es una referencia a la instancia actual del objeto, permitiendo acceso a sus atributos y métodos.",
                     puntos=2,
                 ),
             ]
@@ -540,7 +540,7 @@ class QuizPython:
             pregunta.mostrar(i)
 
             while True:
-                respuesta = input(f"\n🎯 Tu respuesta: ").strip()
+                respuesta = input("\n🎯 Tu respuesta: ").strip()
 
                 if respuesta.lower() in ["salir", "exit", "quit"]:
                     print("\n⚠️ Quiz abandonado por el usuario")
@@ -622,8 +622,8 @@ class QuizPython:
             print("📊 No hay historial de quizzes")
             return
 
-        print(f"\n📊 ESTADÍSTICAS DEL HISTORIAL")
-        print(f"{'='*50}")
+        print("\n📊 ESTADÍSTICAS DEL HISTORIAL")
+        print(f"{'=' * 50}")
         print(f"📈 Total de quizzes: {len(self.historial_resultados)}")
 
         # Estadísticas básicas
@@ -651,7 +651,7 @@ class QuizPython:
             letra = resultado.calificacion_letra
             calificaciones[letra] = calificaciones.get(letra, 0) + 1
 
-        print(f"\n📋 Distribución de calificaciones:")
+        print("\n📋 Distribución de calificaciones:")
         for letra in sorted(calificaciones.keys()):
             print(f"  {letra}: {calificaciones[letra]} vez(es)")
 
@@ -710,7 +710,7 @@ class QuizPython:
             print(f"❌ Error guardando historial: {e}")
 
 
-def menu_principal():
+def menu_principal():  # noqa: C901
     """Menú principal del sistema de quiz"""
     quiz_system = QuizPython()
 
@@ -718,9 +718,9 @@ def menu_principal():
     print("📚 Pon a prueba tus conocimientos de programación")
 
     while True:
-        print(f"\n{'='*60}")
+        print(f"\n{'=' * 60}")
         print("🧠 QUIZ PYTHON - MENÚ PRINCIPAL")
-        print(f"{'='*60}")
+        print(f"{'=' * 60}")
 
         print("🎯 REALIZAR QUIZ:")
         print("  1. Quiz rápido (5 preguntas aleatorias)")
@@ -736,7 +736,7 @@ def menu_principal():
         print("  7. Acerca del quiz")
 
         print("\n🚪 8. Salir")
-        print(f"{'='*60}")
+        print(f"{'=' * 60}")
 
         try:
             opcion = input("🎯 Selecciona una opción (1-8): ").strip()
@@ -783,7 +783,7 @@ def menu_principal():
                 temas_disponibles = (
                     quiz_system.banco_preguntas.obtener_temas_disponibles()
                 )
-                print(f"\n📚 Temas disponibles:")
+                print("\n📚 Temas disponibles:")
                 for i, tema in enumerate(temas_disponibles, 1):
                     print(f"  {i}. {tema}")
 
@@ -803,7 +803,7 @@ def menu_principal():
                         pass
 
                 # Filtro por dificultad (opcional)
-                print(f"\n🎚️ Nivel de dificultad:")
+                print("\n🎚️ Nivel de dificultad:")
                 print("  1. Básico 🟢")
                 print("  2. Intermedio 🟡")
                 print("  3. Avanzado 🔴")
@@ -867,7 +867,7 @@ def menu_principal():
                 # Acerca del quiz
                 total_preguntas = len(quiz_system.banco_preguntas.preguntas)
 
-                print(f"\n📚 ACERCA DEL QUIZ DE PYTHON")
+                print("\n📚 ACERCA DEL QUIZ DE PYTHON")
                 print("=" * 40)
                 print("Este quiz evalúa tus conocimientos fundamentales de Python.")
                 print(f"📊 Total de preguntas disponibles: {total_preguntas}")
@@ -886,17 +886,17 @@ def menu_principal():
                         f"  {emoji} {dificultad.value.capitalize()}: {count} preguntas"
                     )
 
-                print(f"\n📚 Temas cubiertos:")
+                print("\n📚 Temas cubiertos:")
                 temas = quiz_system.banco_preguntas.obtener_temas_disponibles()
                 for tema in sorted(temas):
                     print(f"  • {tema}")
 
-                print(f"\n🎯 Tipos de pregunta:")
-                print(f"  🔤 Múltiple opción")
-                print(f"  ✅❌ Verdadero/Falso")
-                print(f"  💻 Completar código")
-                print(f"  📤 Predecir output")
-                print(f"  📖 Definiciones")
+                print("\n🎯 Tipos de pregunta:")
+                print("  🔤 Múltiple opción")
+                print("  ✅❌ Verdadero/Falso")
+                print("  💻 Completar código")
+                print("  📤 Predecir output")
+                print("  📖 Definiciones")
 
             elif opcion == "8":
                 # Salir

@@ -17,10 +17,7 @@ import json
 import os
 import shutil
 import subprocess
-import sys
-import tempfile
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
 
 import yaml
 
@@ -225,14 +222,14 @@ def funcion_mal_formateada( x , y ):
 class MiClase:
     def __init__(self,valor):
         self.valor=valor
-        
+
     def metodo_largo(self,parametro_uno,parametro_dos,parametro_tres,parametro_cuatro):
         return parametro_uno+parametro_dos+parametro_tres+parametro_cuatro
 
 # Lista mal formateada
 mi_lista=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]
 
-# Diccionario mal formateado  
+# Diccionario mal formateado
 mi_dict={"clave_uno":1,"clave_dos":2,"clave_tres":3}
 """
 
@@ -372,7 +369,7 @@ def funcion_problemas( x,y ):  # E201, E202: whitespace issues
         resultado= z*2  # E225: missing whitespace
     else:
         resultado=0  # E225: missing whitespace
-    
+
     return resultado
 
 # E303: too many blank lines
@@ -384,7 +381,7 @@ class MiClase:  # E302: expected 2 blank lines
     def __init__(self, valor):
         self.valor = valor
         unused_var = "no usado"  # F841: local variable not used
-    
+
     def metodo_largo(self):  # E302: expected 2 blank lines
         # E501: line too long
         mi_string_muy_largo = "Esta es una línea extremadamente larga que viola la regla de 79 caracteres por línea de PEP 8"
@@ -407,8 +404,9 @@ class MiClase:  # E302: expected 2 blank lines
             for linea in resultado.split("\n")[:10]:  # Mostrar primeros 10 errores
                 if linea.strip():
                     print(f"  {linea}")
-            if len(resultado.split("\n")) > 10:
-                print(f"  ... y {len(resultado.split('\n')) - 10} errores más")
+            lineas_total = len(resultado.split("\n"))
+            if lineas_total > 10:
+                print(f"  ... y {lineas_total - 10} errores más")
         else:
             print("🎯 No se encontraron errores")
 
@@ -417,7 +415,7 @@ class MiClase:  # E302: expected 2 blank lines
 
         config_flake8 = """[flake8]
 max-line-length = 88
-exclude = 
+exclude =
     .git,
     __pycache__,
     build,
@@ -425,9 +423,9 @@ exclude =
     *.egg-info,
     .venv,
     .pytest_cache
-ignore = 
+ignore =
     E203,  # whitespace before ':'
-    W503,  # line break before binary operator  
+    W503,  # line break before binary operator
     E501   # line too long (handled by black)
 per-file-ignores =
     __init__.py:F401  # imported but unused
@@ -457,16 +455,16 @@ def funcion_corregida(x, y):
         resultado = z * 2
     else:
         resultado = 0
-    
+
     return resultado
 
 
 class MiClase:
     """Clase de ejemplo con estilo correcto."""
-    
+
     def __init__(self, valor):
         self.valor = valor
-    
+
     def metodo_corregido(self):
         """Método con línea de longitud apropiada."""
         mi_string = "Esta línea respeta el límite de 88 caracteres"
@@ -774,7 +772,7 @@ def test_function( x,y ):
                         print(f"  ✅ Hooks configurados y funcionales")
                     else:
                         print(f"  ⚠️ Hooks pueden tener problemas")
-                except:
+                except Exception:
                     print(f"  ⚠️ No se pudieron verificar los hooks")
             else:
                 print(f"  ❌ Pre-commit no funcional")
@@ -789,7 +787,7 @@ def test_function( x,y ):
         total = 8  # Número total de ejercicios principales
 
         print(f"🎯 Ejercicios completados: {completados}/{total}")
-        print(f"📈 Progreso: {(completados/total*100):.0f}%")
+        print(f"📈 Progreso: {(completados / total * 100):.0f}%")
 
         if completados >= 4:
             print(f"✅ ¡Configuración básica completa!")
@@ -830,7 +828,7 @@ def test_function( x,y ):
                 errores_flake8 = (
                     int(resultado_flake8.split("\n")[-2]) if resultado_flake8 else 0
                 )
-            except:
+            except Exception:
                 errores_flake8 = 0
 
             reporte["herramientas"]["flake8"] = {

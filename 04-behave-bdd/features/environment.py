@@ -6,7 +6,6 @@ Configura el entorno de ejecución para los tests de Behave.
 """
 
 import json
-import os
 from datetime import datetime
 from pathlib import Path
 
@@ -120,9 +119,9 @@ def after_all(context):
     passed_scenarios = len([r for r in context.test_results if r["status"] == "passed"])
     failed_scenarios = total_scenarios - passed_scenarios
 
-    print(f"\n{'='*60}")
+    print(f"\n{'=' * 60}")
     print(f"📊 REPORTE FINAL - MÓDULO 4 BDD TESTING")
-    print(f"{'='*60}")
+    print(f"{'=' * 60}")
     print(f"⏱️  Duración total: {total_duration:.1f}s")
     print(f"📈 Scenarios ejecutados: {total_scenarios}")
     print(f"✅ Scenarios exitosos: {passed_scenarios}")
@@ -199,6 +198,6 @@ def after_all(context):
     except Exception as e:
         print(f"\n⚠️  No se pudo guardar el reporte: {e}")
 
-    print(f"\n{'='*60}")
+    print(f"\n{'=' * 60}")
     print("🎉 Ejecución de tests completada!")
-    print(f"{'='*60}")
+    print(f"{'=' * 60}")

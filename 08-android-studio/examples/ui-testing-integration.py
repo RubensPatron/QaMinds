@@ -4,14 +4,12 @@ UI Testing Integration
 Integración de Android Studio con frameworks de testing automatizado
 """
 
-import json
 import os
 import subprocess
 import sys
 import time
 import xml.etree.ElementTree as ET
-from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Dict, List, Optional
 
 
 class UITestingIntegration:
@@ -467,34 +465,34 @@ import org.junit.runner.RunWith;
 
 @RunWith(AndroidJUnit4.class)
 public class MainActivityTest {{
-    
+
     @Rule
-    public ActivityTestRule<MainActivity> activityRule = 
+    public ActivityTestRule<MainActivity> activityRule =
         new ActivityTestRule<>(MainActivity.class);
-    
+
     @Test
     public void testUserInterface() {{
         // Verificar que elementos están visibles
         Espresso.onView(ViewMatchers.withId(R.id.button_main))
                 .check(ViewAssertions.matches(ViewMatchers.isDisplayed()));
-        
+
         // Realizar click
         Espresso.onView(ViewMatchers.withId(R.id.button_main))
                 .perform(ViewActions.click());
-        
+
         // Verificar resultado
         Espresso.onView(ViewMatchers.withId(R.id.text_result))
                 .check(ViewAssertions.matches(
                     ViewMatchers.withText("Expected Result")));
     }}
-    
+
     @Test
     public void testTextInput() {{
         // Ingresar texto
         Espresso.onView(ViewMatchers.withId(R.id.edit_input))
                 .perform(ViewActions.typeText("Test Input"),
                         ViewActions.closeSoftKeyboard());
-        
+
         // Verificar texto ingresado
         Espresso.onView(ViewMatchers.withId(R.id.edit_input))
                 .check(ViewAssertions.matches(

@@ -7,8 +7,6 @@ Ejecuta pruebas básicas de cada ejercicio para asegurar que el módulo está co
 """
 
 import importlib.util
-import os
-import sys
 from pathlib import Path
 
 
@@ -28,7 +26,7 @@ def importar_modulo(ruta_archivo, nombre_modulo):
         return str(e), False
 
 
-def verificar_modulo_1():
+def verificar_modulo_1():  # noqa: C901
     """Verificación completa del módulo 1"""
 
     print("🔍 VERIFICANDO MÓDULO 1: PYTHON BÁSICO")
@@ -66,7 +64,7 @@ def verificar_modulo_1():
             "ruta": ruta,
         }
 
-    print(f"\n🧪 Verificando funcionalidad de ejercicios...")
+    print("\n🧪 Verificando funcionalidad de ejercicios...")
     print("-" * 50)
 
     # Verificar ejercicio calculadora
@@ -138,9 +136,7 @@ def verificar_modulo_1():
                     except Exception as e:
                         print(f"⚠️ Analizador de texto - Error en prueba: {e}")
                 else:
-                    print(
-                        "❌ Analizador de texto - Clase AnalizadorTexto no encontrada"
-                    )
+                    print("❌ Analizador de texto - Clase AnalizadorTexto no encontrada")
             else:
                 print(f"❌ Analizador de texto - Error de importación: {texto_module}")
         except Exception as e:
@@ -157,7 +153,7 @@ def verificar_modulo_1():
                 if hasattr(biblioteca_module, "SistemaBiblioteca"):
                     try:
                         # Crear sistema sin archivo para evitar conflictos
-                        sistema = biblioteca_module.SistemaBiblioteca("test_temp.json")
+                        biblioteca_module.SistemaBiblioteca("test_temp.json")
 
                         # Probar creación de libro
                         if hasattr(biblioteca_module, "Libro"):
@@ -236,7 +232,7 @@ def verificar_modulo_1():
         except Exception as e:
             print(f"❌ Quiz interactivo - Error: {e}")
 
-    print(f"\n📊 RESUMEN DE VERIFICACIÓN")
+    print("\n📊 RESUMEN DE VERIFICACIÓN")
     print("=" * 30)
 
     archivos_correctos = sum(
@@ -254,10 +250,10 @@ def verificar_modulo_1():
         print("   • Sistema de evaluación con quiz")
         print("   • Verificador de funcionalidad")
 
-        print(f"\n🚀 Para comenzar:")
-        print(f"   1. Lee el README.md para el tutorial")
-        print(f"   2. Ejecuta los ejercicios en orden")
-        print(f"   3. Usa el quiz para evaluar tu progreso")
+        print("\n🚀 Para comenzar:")
+        print("   1. Lee el README.md para el tutorial")
+        print("   2. Ejecuta los ejercicios en orden")
+        print("   3. Usa el quiz para evaluar tu progreso")
 
         return True
     else:
@@ -267,7 +263,7 @@ def verificar_modulo_1():
             nombre for nombre, info in resultados.items() if not info["existe"]
         ]
         if archivos_faltantes:
-            print(f"\n📋 Archivos faltantes:")
+            print("\n📋 Archivos faltantes:")
             for archivo in archivos_faltantes:
                 print(f"   ❌ {archivo}")
 
@@ -279,7 +275,7 @@ def mostrar_estadisticas_modulo():
 
     directorio_base = Path(__file__).parent
 
-    print(f"\n📈 ESTADÍSTICAS DEL MÓDULO 1")
+    print("\n📈 ESTADÍSTICAS DEL MÓDULO 1")
     print("=" * 35)
 
     # Contar líneas de código
@@ -348,7 +344,7 @@ if __name__ == "__main__":
         if resultado:
             mostrar_estadisticas_modulo()
 
-        print(f"\n{'='*60}")
+        print(f"\n{'=' * 60}")
         print("✨ Verificación completada")
 
     except Exception as e:

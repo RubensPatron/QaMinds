@@ -4,16 +4,13 @@ Módulo 7: Appium Mobile Testing - Ejercicios Prácticos
 Sistema interactivo para aprender Appium desde básico hasta avanzado
 """
 
-import json
 import os
 import shutil
 import subprocess
-import sys
 import tempfile
-import time
 from datetime import datetime
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Dict
 
 import requests
 
@@ -83,7 +80,7 @@ class SimuladorAppium:
                 herramientas["android_devices"] = (
                     len([d for d in devices if d.strip()]) > 0
                 )
-            except:
+            except Exception:
                 herramientas["android_devices"] = False
         else:
             herramientas["android_devices"] = False
@@ -95,7 +92,7 @@ class SimuladorAppium:
         try:
             response = requests.get(f"http://{host}:{port}/status", timeout=5)
             return response.status_code == 200
-        except:
+        except Exception:
             return False
 
     def iniciar_appium_server_simulado(self):
@@ -177,7 +174,7 @@ class EjerciciosAppium:
             print("❌ Número de ejercicio inválido")
             return
 
-        print(f"\n📱 Ejecutando Ejercicio {numero}: {self.ejercicios[numero-1]}")
+        print(f"\n📱 Ejecutando Ejercicio {numero}: {self.ejercicios[numero - 1]}")
         print("-" * 70)
 
         # Crear workspace temporal si no existe
@@ -548,7 +545,7 @@ class EjerciciosAppium:
         print("\n📱 Ejecutando todos los ejercicios de Appium...")
 
         for i in range(1, len(self.ejercicios) + 1):
-            print(f"\n{'='*70}")
+            print(f"\n{'=' * 70}")
             self.ejecutar_ejercicio(i)
 
             if i not in self.simulador.ejercicios_completados:
@@ -640,21 +637,21 @@ from pathlib import Path
 
 class AppiumConfig:
     """Configuración centralizada para Appium"""
-    
+
     # Configuración del servidor
     APPIUM_HOST = "localhost"
     APPIUM_PORT = 4723
     APPIUM_URL = f"http://{APPIUM_HOST}:{APPIUM_PORT}"
-    
+
     # Timeouts
     IMPLICIT_WAIT = 10
     EXPLICIT_WAIT = 15
-    
+
     # Directorios del proyecto
     PROJECT_ROOT = Path(__file__).parent.parent
     APPS_DIR = PROJECT_ROOT / "apps"
     REPORTS_DIR = PROJECT_ROOT / "reports"
-    
+
     # Capabilities base para Android
     ANDROID_BASE_CAPS = {
         "platformName": "Android",
@@ -664,10 +661,10 @@ class AppiumConfig:
         "newCommandTimeout": 300,
         "androidInstallTimeout": 90000
     }
-    
+
     # Capabilities base para iOS
     IOS_BASE_CAPS = {
-        "platformName": "iOS", 
+        "platformName": "iOS",
         "automationName": "XCUITest",
         "noReset": False,
         "fullReset": False,
@@ -675,15 +672,15 @@ class AppiumConfig:
         "wdaStartupRetries": 2,
         "wdaStartupRetryInterval": 10000
     }
-    
+
     @classmethod
     def get_android_caps(cls, **overrides):
         """Obtener capabilities para Android con overrides"""
         caps = cls.ANDROID_BASE_CAPS.copy()
         caps.update(overrides)
         return caps
-    
-    @classmethod  
+
+    @classmethod
     def get_ios_caps(cls, **overrides):
         """Obtener capabilities para iOS con overrides"""
         caps = cls.IOS_BASE_CAPS.copy()
@@ -739,7 +736,7 @@ Configuraciones de Desired Capabilities por dispositivo y aplicación
 
 class DeviceCapabilities:
     """Capabilities predefinidas para dispositivos comunes"""
-    
+
     # Android Emulators
     ANDROID_EMULATOR = {
         "platformName": "Android",
@@ -748,14 +745,14 @@ class DeviceCapabilities:
         "automationName": "UiAutomator2",
         "avd": "Pixel_4_API_30"
     }
-    
+
     ANDROID_REAL_DEVICE = {
-        "platformName": "Android", 
+        "platformName": "Android",
         "automationName": "UiAutomator2",
         "deviceName": "samsung_galaxy_s21",
         "udid": "your_device_udid_here"
     }
-    
+
     # iOS Simulators
     IOS_SIMULATOR = {
         "platformName": "iOS",
@@ -764,17 +761,17 @@ class DeviceCapabilities:
         "automationName": "XCUITest",
         "udid": "iOS_Simulator_UDID"
     }
-    
+
     IOS_REAL_DEVICE = {
         "platformName": "iOS",
-        "automationName": "XCUITest", 
+        "automationName": "XCUITest",
         "deviceName": "iPhone",
         "udid": "your_ios_device_udid_here"
     }
 
 class AppCapabilities:
     """Capabilities para aplicaciones específicas"""
-    
+
     @staticmethod
     def android_native_app(app_path, package, activity):
         return {
@@ -783,7 +780,7 @@ class AppCapabilities:
             "appActivity": activity,
             "autoGrantPermissions": True
         }
-    
+
     @staticmethod
     def ios_native_app(app_path, bundle_id):
         return {
@@ -791,7 +788,7 @@ class AppCapabilities:
             "bundleId": bundle_id,
             "autoAcceptAlerts": True
         }
-    
+
     @staticmethod
     def mobile_web(browser_name="Chrome"):
         return {
@@ -807,11 +804,11 @@ SAMPLE_CONFIGS = {
         **DeviceCapabilities.ANDROID_EMULATOR,
         **AppCapabilities.android_native_app(
             "/path/to/calculator.apk",
-            "com.android.calculator2", 
+            "com.android.calculator2",
             "com.android.calculator2.Calculator"
         )
     },
-    
+
     "ios_settings": {
         **DeviceCapabilities.IOS_SIMULATOR,
         **AppCapabilities.ios_native_app(
@@ -819,7 +816,7 @@ SAMPLE_CONFIGS = {
             "com.apple.Preferences"
         )
     },
-    
+
     "mobile_chrome": {
         **DeviceCapabilities.ANDROID_EMULATOR,
         **AppCapabilities.mobile_web("Chrome")
@@ -847,16 +844,16 @@ from config.appium_config import AppiumConfig
 
 class AppiumConnection:
     """Manejo de conexiones con Appium Server"""
-    
+
     @staticmethod
     def is_server_running(host=AppiumConfig.APPIUM_HOST, port=AppiumConfig.APPIUM_PORT):
         """Verificar si Appium server está ejecutándose"""
         try:
             response = requests.get(f"http://{host}:{port}/status", timeout=5)
             return response.status_code == 200
-        except:
+        except Exception:
             return False
-    
+
     @staticmethod
     def wait_for_server(host=AppiumConfig.APPIUM_HOST, port=AppiumConfig.APPIUM_PORT, timeout=30):
         """Esperar hasta que el servidor esté disponible"""
@@ -866,7 +863,7 @@ class AppiumConnection:
                 return True
             time.sleep(1)
         return False
-    
+
     @staticmethod
     def create_driver(capabilities, retries=3):
         """Crear driver con reintentos"""
@@ -880,7 +877,7 @@ class AppiumConnection:
                 if attempt == retries - 1:
                     raise e
                 time.sleep(2)
-    
+
     @staticmethod
     def quit_driver_safely(driver):
         """Cerrar driver de forma segura"""
@@ -892,25 +889,25 @@ class AppiumConnection:
 
 class DriverManager:
     """Gestor centralizado de drivers"""
-    
+
     def __init__(self):
         self.active_drivers = []
-    
+
     def create_driver(self, capabilities):
         """Crear y registrar driver"""
         driver = AppiumConnection.create_driver(capabilities)
         self.active_drivers.append(driver)
         return driver
-    
+
     def quit_all_drivers(self):
         """Cerrar todos los drivers activos"""
         for driver in self.active_drivers:
             AppiumConnection.quit_driver_safely(driver)
         self.active_drivers.clear()
-    
+
     def __enter__(self):
         return self
-    
+
     def __exit__(self, exc_type, exc_val, exc_tb):
         self.quit_all_drivers()
 '''
@@ -1072,7 +1069,7 @@ Este proyecto demuestra testing automatizado móvil usando Appium.
 ```
 mobile-testing-project/
 ├── config/           # Configuraciones de Appium
-├── pages/           # Page Object Models  
+├── pages/           # Page Object Models
 ├── tests/           # Tests automatizados
 ├── utils/           # Utilidades y helpers
 ├── locators/        # Estrategias de localización
@@ -1154,7 +1151,7 @@ def test_app_launch(mobile_driver):
 def test_login_flow():
     login_page = LoginPage(driver)
     login_page.login("user", "password")
-    
+
     home_page = HomePage(driver)
     assert home_page.is_welcome_displayed()
 ```
@@ -1163,7 +1160,7 @@ def test_login_flow():
 
 - ✅ Usar Page Object Model para mantenibilidad
 - ✅ Implementar waits explícitos
-- ✅ Manejar contextos apropiadamente  
+- ✅ Manejar contextos apropiadamente
 - ✅ Implementar retry logic para estabilidad
 - ✅ Usar localizadores confiables (ID > Accessibility ID > XPath)
 
@@ -1214,7 +1211,7 @@ Desarrollado con ❤️ para Mobile Testing Automation
             )
             * 100,
             "ejercicios_pendientes": [
-                f"{i}. {self.ejercicios[i-1]}"
+                f"{i}. {self.ejercicios[i - 1]}"
                 for i in range(1, len(self.ejercicios) + 1)
                 if i not in self.simulador.ejercicios_completados
             ],

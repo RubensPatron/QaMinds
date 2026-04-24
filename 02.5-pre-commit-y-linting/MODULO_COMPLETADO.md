@@ -160,14 +160,14 @@ repos:
     rev: 23.7.0
     hooks:
       - id: black
-        language_version: python3.9
-  
+        language_version: python3.12
+
   - repo: https://github.com/pycqa/flake8
     rev: 6.0.0
     hooks:
       - id: flake8
         args: [--max-line-length=88]
-  
+
   - repo: https://github.com/pycqa/isort
     rev: 5.12.0
     hooks:
@@ -296,7 +296,7 @@ multi_line_output = 3
 line_length = 88
 
 [tool.mypy]
-python_version = "3.9"
+python_version = "3.12"
 warn_return_any = true
 warn_unused_configs = true
 disallow_untyped_defs = true
@@ -307,7 +307,7 @@ disallow_untyped_defs = true
 [flake8]
 max-line-length = 88
 extend-ignore = E203, W503
-exclude = 
+exclude =
     .git,
     __pycache__,
     .venv,

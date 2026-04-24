@@ -1,7 +1,7 @@
 # Multi-Environment Pipeline
 # Pipeline configurado para múltiples ambientes: dev, staging, production
 
-image: python:3.9-slim
+image: python:3.12-slim
 
 variables:
   PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"

@@ -241,7 +241,7 @@ def step_tengo_archivo_csv(context, archivo_csv):
 @when('proceso todos los usuarios')
 def step_proceso_usuarios(context):
     context.usuarios_procesados = []
-    
+
     with open(context.archivo_datos, 'r') as f:
         reader = csv.DictReader(f)
         for fila in reader:
@@ -284,14 +284,14 @@ def step_datos_productos_json(context, archivo_json):
 @when('creo productos vía API')
 def step_crear_productos_api(context):
     context.productos_creados = []
-    
+
     for producto_data in context.productos_data['productos']:
         response = requests.post(
             f"{context.config['api_url']}/productos",
             json=producto_data,
             headers={'Authorization': f'Bearer {context.token}'}
         )
-        
+
         assert response.status_code == 201
         context.productos_creados.append(response.json())
 
@@ -318,7 +318,7 @@ fake = Faker('es_ES')  # Datos en español
 @given('que genero "{cantidad}" usuarios aleatorios')
 def step_generar_usuarios_aleatorios(context, cantidad):
     context.usuarios_generados = []
-    
+
     for _ in range(int(cantidad)):
         usuario = {
             'nombre': fake.name(),
@@ -333,7 +333,7 @@ def step_generar_usuarios_aleatorios(context, cantidad):
 @when('registro todos los usuarios generados')
 def step_registrar_usuarios_generados(context):
     context.resultados_registro = []
-    
+
     for usuario in context.usuarios_generados:
         resultado = registrar_usuario(usuario)
         context.resultados_registro.append(resultado)
@@ -343,7 +343,7 @@ def step_verificar_porcentaje_exito(context, porcentaje):
     exitosos = sum(1 for r in context.resultados_registro if r['exito'])
     total = len(context.resultados_registro)
     porcentaje_exito = (exitosos / total) * 100
-    
+
     assert porcentaje_exito >= float(porcentaje)
 ```
 
@@ -416,7 +416,7 @@ def step_datos_usuarios_testing(context):
 @when('pruebo todos los tipos de usuario')
 def step_probar_tipos_usuario(context):
     context.resultados_prueba = []
-    
+
     for categoria_data in context.user_data:
         for usuario in categoria_data['usuarios']:
             resultado = probar_usuario(usuario)
@@ -440,7 +440,7 @@ def step_base_datos_prueba(context):
     # Crear base de datos temporal
     context.db_connection = sqlite3.connect(':memory:')
     context.cursor = context.db_connection.cursor()
-    
+
     # Crear tablas
     context.cursor.execute('''
         CREATE TABLE usuarios (
@@ -450,17 +450,17 @@ def step_base_datos_prueba(context):
             activo BOOLEAN DEFAULT 1
         )
     ''')
-    
+
     # Insertar datos de prueba desde JSON
     with open('features/data/usuarios_seed.json', 'r') as f:
         seed_data = json.load(f)
-    
+
     for usuario in seed_data['usuarios']:
         context.cursor.execute(
             'INSERT INTO usuarios (nombre, email, activo) VALUES (?, ?, ?)',
             (usuario['nombre'], usuario['email'], usuario['activo'])
         )
-    
+
     context.db_connection.commit()
 
 @when('busco usuarios con filtro "{filtro}"')
@@ -471,7 +471,7 @@ def step_buscar_usuarios_filtro(context, filtro):
         query = 'SELECT * FROM usuarios WHERE activo = 0'
     else:
         query = f'SELECT * FROM usuarios WHERE nombre LIKE "%{filtro}%"'
-    
+
     context.cursor.execute(query)
     context.usuarios_encontrados = context.cursor.fetchall()
 ```
@@ -488,13 +488,13 @@ class SecureDataHandler:
     def __init__(self):
         key = os.environ.get('TEST_ENCRYPTION_KEY', Fernet.generate_key())
         self.fernet = Fernet(key)
-    
+
     def encrypt_test_data(self, data):
         """Encripta datos sensibles para testing"""
         json_data = json.dumps(data)
         encrypted = self.fernet.encrypt(json_data.encode())
         return base64.b64encode(encrypted).decode()
-    
+
     def decrypt_test_data(self, encrypted_data):
         """Desencripta datos para uso en tests"""
         encrypted_bytes = base64.b64decode(encrypted_data.encode())
@@ -505,11 +505,11 @@ class SecureDataHandler:
 @given('que tengo credenciales encriptadas')
 def step_credenciales_encriptadas(context):
     handler = SecureDataHandler()
-    
+
     # Cargar credenciales encriptadas
     with open('features/data/credenciales.enc', 'r') as f:
         encrypted_creds = f.read()
-    
+
     context.credenciales = handler.decrypt_test_data(encrypted_creds)
 ```
 
@@ -553,19 +553,19 @@ class DataHelper:
         path = Path(f"features/data/{filename}")
         with open(path, 'r', encoding='utf-8') as f:
             return json.load(f)
-    
+
     @staticmethod
     def load_csv_data(filename: str) -> List[Dict[str, str]]:
         """Carga datos desde archivo CSV"""
         path = Path(f"features/data/{filename}")
         with open(path, 'r', encoding='utf-8') as f:
             return list(csv.DictReader(f))
-    
+
     @staticmethod
     def filter_data(data: List[Dict], filter_key: str, filter_value: str):
         """Filtra datos basado en criterios"""
         return [item for item in data if item.get(filter_key) == filter_value]
-    
+
     @staticmethod
     def validate_data_structure(data: Dict, required_fields: List[str]) -> bool:
         """Valida que los datos tengan la estructura requerida"""
@@ -580,8 +580,8 @@ class DataDrivenReporter:
     def __init__(self):
         self.test_results = []
         self.data_coverage = {}
-    
-    def record_test_result(self, scenario_name: str, data_set: Dict, 
+
+    def record_test_result(self, scenario_name: str, data_set: Dict,
                           result: str, execution_time: float):
         """Registra resultado de test con datos específicos"""
         self.test_results.append({
@@ -591,7 +591,7 @@ class DataDrivenReporter:
             'execution_time': execution_time,
             'timestamp': datetime.now()
         })
-    
+
     def calculate_data_coverage(self):
         """Calcula cobertura de datos de testing"""
         for result in self.test_results:
@@ -602,33 +602,33 @@ class DataDrivenReporter:
                     'passed_data_sets': 0,
                     'failed_data_sets': 0
                 }
-            
+
             self.data_coverage[scenario]['total_data_sets'] += 1
-            
+
             if result['result'] == 'passed':
                 self.data_coverage[scenario]['passed_data_sets'] += 1
             else:
                 self.data_coverage[scenario]['failed_data_sets'] += 1
-    
+
     def generate_report(self) -> str:
         """Genera reporte de cobertura de datos"""
         self.calculate_data_coverage()
-        
+
         report = "\n📊 DATA DRIVEN TESTING REPORT\n"
         report += "=" * 50 + "\n"
-        
+
         for scenario, coverage in self.data_coverage.items():
             total = coverage['total_data_sets']
             passed = coverage['passed_data_sets']
             failed = coverage['failed_data_sets']
             pass_rate = (passed / total) * 100 if total > 0 else 0
-            
+
             report += f"\n📋 {scenario}\n"
             report += f"   Total data sets: {total}\n"
             report += f"   ✅ Passed: {passed}\n"
             report += f"   ❌ Failed: {failed}\n"
             report += f"   📈 Pass rate: {pass_rate:.1f}%\n"
-        
+
         return report
 ```
 
@@ -715,7 +715,7 @@ behave --show-undefined-steps
 ## 🎯 Ejercicios Prácticos
 
 ### 1. **Web Testing**: Testing de aplicación web con Selenium
-### 2. **API Testing**: Testing de REST API 
+### 2. **API Testing**: Testing de REST API
 ### 3. **Database Testing**: Validación de datos
 ### 4. **Mobile Testing**: Preparación para Appium
 

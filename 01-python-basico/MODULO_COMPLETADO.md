@@ -26,7 +26,7 @@
 
 #### ✅ Tutorial Completo (README.md)
 - Variables y tipos de datos con ejemplos
-- Operadores y expresiones 
+- Operadores y expresiones
 - Estructuras de control (if, for, while)
 - Funciones y parámetros avanzados
 - Listas, diccionarios y sets

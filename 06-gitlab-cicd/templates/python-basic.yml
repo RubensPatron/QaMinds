@@ -1,7 +1,7 @@
 # Template: Pipeline Básico para Python
 # Este template proporciona una base sólida para proyectos Python
 
-image: python:3.9-slim
+image: python:3.12-slim
 
 variables:
   PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"

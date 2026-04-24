@@ -93,7 +93,7 @@ class GesturesDemo:
                     AppiumBy.XPATH, f"//*[@text='{element_text}']"
                 )
                 return element
-            except:
+            except Exception:
                 self.swipe_up()
                 time.sleep(1)
 
@@ -193,7 +193,7 @@ class GesturesDemo:
         action = ActionBuilder(self.driver)
 
         for i in range(fingers):
-            pointer = PointerInput(interaction.POINTER_TOUCH, f"finger{i+1}")
+            pointer = PointerInput(interaction.POINTER_TOUCH, f"finger{i + 1}")
             action.add_pointer_input(pointer)
 
             # Offset ligeramente cada dedo

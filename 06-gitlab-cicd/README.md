@@ -127,7 +127,7 @@ cache:
 # Stage: Quality (Linting y formateo)
 black_formatting:
   stage: quality
-  image: python:3.9
+  image: python:3.12
   before_script:
     - pip install black isort flake8
   script:
@@ -139,7 +139,7 @@ black_formatting:
 # Stage: Testing
 unit_tests:
   stage: test
-  image: python:3.9
+  image: python:3.12
   before_script:
     - pip install -r requirements.txt
     - pip install pytest pytest-cov
@@ -158,7 +158,7 @@ unit_tests:
 # BDD Testing con Behave
 bdd_tests:
   stage: test
-  image: python:3.9  
+  image: python:3.12  
   before_script:
     - pip install -r requirements.txt
     - pip install behave
@@ -185,7 +185,7 @@ build_docker:
 # Stage: Security Scanning
 security_scan:
   stage: security
-  image: python:3.9
+  image: python:3.12
   before_script:
     - pip install bandit safety
   script:
@@ -229,7 +229,7 @@ deploy_production:
   only:
     - main
   when: manual
-  
+
 # Stage: Monitoring
 health_check:
   stage: monitor
@@ -250,7 +250,7 @@ health_check:
 
 ```dockerfile
 # Dockerfile multi-stage para optimización
-FROM python:3.9-slim as builder
+FROM python:3.12-slim as builder
 
 WORKDIR /app
 
@@ -264,7 +264,7 @@ COPY requirements.txt .
 RUN pip install --user -r requirements.txt
 
 # Stage de producción
-FROM python:3.9-slim
+FROM python:3.12-slim
 
 WORKDIR /app
 
@@ -466,7 +466,7 @@ scrape_configs:
     static_configs:
       - targets: ['localhost:9090']
     metrics_path: /metrics
-    
+
   - job_name: 'application'
     static_configs:
       - targets: ['app:8000']
@@ -482,11 +482,11 @@ variables:
   # Variables globales
   DATABASE_URL: "postgresql://user:pass@db:5432/myapp"
   LOG_LEVEL: "INFO"
-  
+
   # Variables por ambiente  
   STAGING_URL: "https://staging.ejemplo.com"
   PRODUCTION_URL: "https://ejemplo.com"
-  
+
   # Variables protegidas (configurar en GitLab UI)
   # $DATABASE_PASSWORD
   # $API_SECRET_KEY
@@ -499,7 +499,7 @@ variables:
 deploy_staging:
   variables:
     ENVIRONMENT: "staging"
-    DATABASE_URL: "$STAGING_DATABASE_URL" 
+    DATABASE_URL: "$STAGING_DATABASE_URL"
   script:
     - echo "Deploying to $ENVIRONMENT"
     - export SECRET_KEY="$STAGING_SECRET_KEY"
@@ -526,7 +526,7 @@ debug_job:
   script:
     - echo "=== DEBUG INFORMATION ==="
     - echo "CI_COMMIT_SHA: $CI_COMMIT_SHA"
-    - echo "CI_COMMIT_REF_NAME: $CI_COMMIT_REF_NAME" 
+    - echo "CI_COMMIT_REF_NAME: $CI_COMMIT_REF_NAME"
     - echo "CI_PIPELINE_SOURCE: $CI_PIPELINE_SOURCE"
     - echo "CI_JOB_NAME: $CI_JOB_NAME"
     - ls -la
@@ -543,7 +543,7 @@ debug_job:
 - **Paraleliza jobs** independientes
 - **Implementa health checks** en todos los servicios
 - **Usa artifacts** para compartir datos entre jobs
-- **Configura rollbacks automáticos** 
+- **Configura rollbacks automáticos**
 - **Monitorea métricas** de pipeline y aplicación
 - **Usa variables de entorno** para configuración
 - **Implementa quality gates** obligatorios
@@ -551,7 +551,7 @@ debug_job:
 ### ❌ DON'T:
 - No hardcodees **credenciales** en .gitlab-ci.yml
 - No hagas **builds monolíticos** muy lentos
-- No ignores **tests fallidos** 
+- No ignores **tests fallidos**
 - No deploys directos a **producción sin validación**
 - No uses **shells scripts complejos** inline
 - No olvides **limpiar recursos** temporales

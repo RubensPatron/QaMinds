@@ -10,14 +10,12 @@ Autor: Sistema de Verificación Automático
 Módulo: 02.5-pre-commit-y-linting
 """
 
-import importlib.util
 import json
 import os
 import subprocess
 import sys
 from datetime import datetime
 from pathlib import Path
-from typing import Any, Dict, List, Tuple
 
 
 class VerificadorModuloPreCommit:
@@ -470,9 +468,9 @@ class VerificadorModuloPreCommit:
     def _generar_reporte_final(self):
         """Genera reporte final de la verificación"""
 
-        print(f"\n{'='*60}")
+        print(f"\n{'=' * 60}")
         print("📊 REPORTE FINAL DE VERIFICACIÓN")
-        print(f"{'='*60}")
+        print(f"{'=' * 60}")
 
         # Estadísticas básicas
         print(f"📁 Módulo: 02.5-pre-commit-y-linting")
@@ -505,9 +503,7 @@ class VerificadorModuloPreCommit:
         componentes = {
             "README.md": "✅" if (self.modulo_path / "README.md").exists() else "❌",
             "ejercicios_precommit.py": (
-                "✅"
-                if (self.modulo_path / "ejercicios_precommit.py").exists()
-                else "❌"
+                "✅" if (self.modulo_path / "ejercicios_precommit.py").exists() else "❌"
             ),
             "configuraciones/": (
                 "✅" if (self.modulo_path / "configuraciones").exists() else "⚠️"
@@ -555,7 +551,7 @@ class VerificadorModuloPreCommit:
                     herramientas_instaladas += 1
                 else:
                     print(f"  ⚠️  {herramienta} (no instalado)")
-            except:
+            except Exception:
                 print(f"  ⚠️  {herramienta} (no instalado)")
 
         print(
@@ -596,7 +592,7 @@ class VerificadorModuloPreCommit:
         except Exception as e:
             print(f"\n⚠️  No se pudo guardar el reporte: {e}")
 
-        print(f"\n{'='*60}")
+        print(f"\n{'=' * 60}")
 
 
 def main():

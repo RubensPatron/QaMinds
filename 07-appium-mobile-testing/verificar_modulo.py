@@ -6,12 +6,10 @@ Verifica que todos los componentes y ejercicios estén implementados correctamen
 
 import importlib.util
 import json
-import os
-import subprocess
 import sys
 from datetime import datetime
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Dict
 
 
 class VerificadorModulo7:
@@ -539,9 +537,7 @@ class VerificadorModulo7:
             print(f"  📏 Líneas en script: {lineas_script}")
 
             contenido_suficiente = palabras_readme >= 2000 and lineas_script >= 800
-            print(
-                f"  📊 Contenido suficiente: {'✅' if contenido_suficiente else '❌'}"
-            )
+            print(f"  📊 Contenido suficiente: {'✅' if contenido_suficiente else '❌'}")
 
             return (
                 conceptos_encontrados >= 10
@@ -654,7 +650,7 @@ class VerificadorModulo7:
         contenido_completado = f"""# ✅ Módulo 7: Appium Mobile Testing - COMPLETADO
 
 ## 📊 Estado del Módulo
-- ✅ **Estado**: COMPLETADO  
+- ✅ **Estado**: COMPLETADO
 - 📅 **Fecha de completado**: {fecha_completado}
 - 🎯 **Puntuación**: {self.resultados['verificaciones_pasadas']}/{self.resultados['verificaciones_totales']}
 
@@ -662,7 +658,7 @@ class VerificadorModulo7:
 
 ### ✅ Estructura de Archivos
 - README.md completo con documentación de Appium
-- ejercicios_appium.py con 8 ejercicios interactivos  
+- ejercicios_appium.py con 8 ejercicios interactivos
 - verificar_modulo.py con sistema de verificación
 
 ### ✅ Sistema de Ejercicios
@@ -671,7 +667,7 @@ class VerificadorModulo7:
 3. **Gestos Táctiles** - Interacciones avanzadas
 4. **Page Object Model** - Arquitectura escalable
 5. **Contextos y WebViews** - Apps híbridas
-6. **Testing Multiplataforma** - Android/iOS  
+6. **Testing Multiplataforma** - Android/iOS
 7. **Integración con Pytest** - Framework profesional
 8. **Paralelización** - Testing distribuido
 
@@ -687,7 +683,7 @@ class VerificadorModulo7:
 - 📱 Configuración completa de Appium Server
 - 🔧 Verificación de herramientas (ADB, Node.js, NPM)
 - 🎯 Desired Capabilities para Android e iOS
-- 🔍 Localizadores multiplataforma 
+- 🔍 Localizadores multiplataforma
 - ✋ Sistema completo de gestos táctiles
 - 🏗️ Page Object Model para móviles
 - 🔄 Manejo de contextos nativos y WebView
@@ -721,7 +717,7 @@ class VerificadorModulo7:
 ### Frameworks y Libraries
 - appium-python-client 2.11.1
 - selenium 4.15.0
-- pytest 7.4.0 
+- pytest 7.4.0
 - pytest-xdist 3.3.1
 - pytest-html 4.0.2
 
@@ -734,7 +730,7 @@ class VerificadorModulo7:
 
 ### Plataformas Soportadas
 - Android (emuladores y dispositivos reales)
-- iOS (simuladores y dispositivos reales)  
+- iOS (simuladores y dispositivos reales)
 - Web móvil (Chrome/Safari)
 - Aplicaciones híbridas
 
@@ -742,7 +738,7 @@ class VerificadorModulo7:
 
 Este módulo prepara para:
 - Mobile Testing Engineer roles
-- QA Automation en equipos móviles  
+- QA Automation en equipos móviles
 - Implementación de pipelines móviles
 - Testing de aplicaciones cross-platform
 - Optimización de suites de pruebas móviles
@@ -750,7 +746,7 @@ Este módulo prepara para:
 ## 📚 Próximos Pasos Sugeridos
 
 1. **Práctica con Apps Reales**: Aplicar conocimientos en proyectos reales
-2. **CI/CD Integration**: Integrar tests móviles en pipelines  
+2. **CI/CD Integration**: Integrar tests móviles en pipelines
 3. **Performance Testing**: Agregar métricas de performance
 4. **Visual Testing**: Implementar comparación visual
 5. **Cloud Testing**: Usar servicios como Sauce Labs/BrowserStack
@@ -789,9 +785,9 @@ Ahora tienes las habilidades para automatizar testing móvil de manera profesion
             else 0
         )
 
-        print(f"\n{'='*80}")
+        print(f"\n{'=' * 80}")
         print("📋 REPORTE FINAL DE VERIFICACIÓN - MÓDULO 7: APPIUM")
-        print(f"{'='*80}")
+        print(f"{'=' * 80}")
         print(f"✅ Verificaciones pasadas: {self.resultados['verificaciones_pasadas']}")
         print(f"📊 Verificaciones totales: {self.resultados['verificaciones_totales']}")
         print(f"📈 Porcentaje de éxito: {porcentaje_exito:.1f}%")

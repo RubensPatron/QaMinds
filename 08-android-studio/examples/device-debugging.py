@@ -4,14 +4,12 @@ Device Debugging Configuration
 Configuración avanzada para debugging de dispositivos Android reales y virtuales
 """
 
-import json
 import os
 import platform
 import subprocess
 import sys
 import time
-from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional
 
 
 class DeviceDebuggingConfig:
@@ -60,7 +58,7 @@ class DeviceDebuggingConfig:
                 result = subprocess.run(["adb", "version"], capture_output=True)
                 if result.returncode == 0:
                     return "adb"
-            except:
+            except Exception:
                 pass
             return None
 
@@ -332,7 +330,9 @@ class DeviceDebuggingConfig:
             print(f"❌ Error: {str(e)}")
             return None
 
-    def get_app_info(self, package_name: str, device_id: str = None) -> Dict[str, any]:
+    def get_app_info(  # noqa: C901
+        self, package_name: str, device_id: str = None
+    ) -> Dict[str, any]:
         """Obtener información detallada de una app"""
         if not self.adb_path:
             return {}

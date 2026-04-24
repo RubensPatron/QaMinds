@@ -78,18 +78,18 @@ import requests
 # Ejemplo de análisis de Pylint
 class MiClase:
     """Clase de ejemplo para análisis."""
-    
+
     def __init__(self, valor):
         self.valor = valor
         self._contador = 0  # Atributo privado
-    
+
     def procesar(self):
         """Procesa el valor almacenado."""
         if self.valor > 0:
             self._contador += 1
             return self.valor * 2
         return 0
-    
+
     def obtener_contador(self):
         """Getter para el contador."""
         return self._contador
@@ -186,7 +186,7 @@ disable = [
 ]
 
 [tool.mypy]
-python_version = "3.9"
+python_version = "3.12"
 warn_return_any = true
 warn_unused_configs = true
 disallow_untyped_defs = true
@@ -241,7 +241,7 @@ pre-commit uninstall
 ```ini
 [flake8]
 max-line-length = 88
-exclude = 
+exclude =
     .git,
     __pycache__,
     build,
@@ -249,7 +249,7 @@ exclude =
     *.egg-info,
     .venv,
     .pytest_cache
-ignore = 
+ignore =
     E203,  # whitespace before ':'
     W503,  # line break before binary operator
     E501   # line too long (handled by black)
@@ -263,7 +263,7 @@ load-plugins = pylint_django
 django-settings-module = config.settings
 
 [mypy]
-python_version = 3.9
+python_version = 3.12
 check_untyped_defs = true
 disallow_any_generics = true
 disallow_untyped_calls = true
@@ -530,51 +530,51 @@ from typing import Dict, Any
 
 def get_code_quality_metrics() -> Dict[str, Any]:
     """Obtiene métricas de calidad del código."""
-    
+
     metrics = {}
-    
+
     # Flake8 violations
     result = subprocess.run(
         ["flake8", "--format=json", "."],
         capture_output=True,
         text=True
     )
-    
+
     if result.stdout:
         flake8_data = json.loads(result.stdout)
         metrics["flake8_violations"] = len(flake8_data)
     else:
         metrics["flake8_violations"] = 0
-    
+
     # Pylint score
     result = subprocess.run(
         ["pylint", "--output-format=json", "src/"],
         capture_output=True,
         text=True
     )
-    
+
     if result.stdout:
         pylint_data = json.loads(result.stdout)
         # Calcular score basado en mensajes
         metrics["pylint_score"] = 10.0  # Placeholder
-    
+
     # Code coverage
     result = subprocess.run(
         ["coverage", "report", "--format=json"],
         capture_output=True,
         text=True
     )
-    
+
     if result.stdout:
         coverage_data = json.loads(result.stdout)
         metrics["test_coverage"] = coverage_data.get("totals", {}).get("percent_covered", 0)
-    
+
     return metrics
 
 def generate_quality_report():
     """Genera reporte de calidad."""
     metrics = get_code_quality_metrics()
-    
+
     report = f"""
 📊 REPORTE DE CALIDAD DE CÓDIGO
 ================================
@@ -588,9 +588,9 @@ def generate_quality_report():
 - Mantener Pylint score > 8.0  
 - Mantener cobertura de tests > 80%
 """
-    
+
     print(report)
-    
+
     # Guardar reporte
     with open("quality_report.txt", "w") as f:
         f.write(report)

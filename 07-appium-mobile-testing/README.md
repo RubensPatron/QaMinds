@@ -125,7 +125,7 @@ android_caps = {
 ```python
 ios_caps = {
     "platformName": "iOS",
-    "platformVersion": "15.0", 
+    "platformVersion": "15.0",
     "deviceName": "iPhone 13",
     "automationName": "XCUITest",
     "app": "/path/to/app.ipa",
@@ -152,18 +152,18 @@ driver.find_element(AppiumBy.XPATH, "//android.widget.Button[@text='Login']")
 driver.find_element(AppiumBy.CLASS_NAME, "android.widget.EditText")
 
 # Android UiSelector
-driver.find_element(AppiumBy.ANDROID_UIAUTOMATOR, 
+driver.find_element(AppiumBy.ANDROID_UIAUTOMATOR,
     'new UiSelector().text("Login")')
 ```
 
 ### Localizadores iOS
 ```python
 # iOS Predicate String
-driver.find_element(AppiumBy.IOS_PREDICATE, 
+driver.find_element(AppiumBy.IOS_PREDICATE,
     'name == "login-button" AND visible == 1')
 
 # iOS Class Chain
-driver.find_element(AppiumBy.IOS_CLASS_CHAIN, 
+driver.find_element(AppiumBy.IOS_CLASS_CHAIN,
     '**/XCUIElementTypeButton[`name == "Login"`]')
 ```
 
@@ -195,7 +195,7 @@ def pinch_zoom(driver, element, scale=2):
     action = ActionBuilder(driver)
     pointer1 = PointerInput(interaction.POINTER_TOUCH, "finger1")
     pointer2 = PointerInput(interaction.POINTER_TOUCH, "finger2")
-    
+
     # Implementar lógica de pinch/zoom
     action.add_pointer_input(pointer1).add_pointer_input(pointer2)
     action.perform()
@@ -214,14 +214,14 @@ class BasePage:
     def __init__(self, driver: WebDriver):
         self.driver = driver
         self.wait = WebDriverWait(driver, 10)
-    
+
     def find_element(self, locator):
         return self.wait.until(EC.presence_of_element_located(locator))
-    
+
     def tap(self, locator):
         element = self.find_element(locator)
         element.click()
-    
+
     def send_keys(self, locator, text):
         element = self.find_element(locator)
         element.clear()
@@ -235,7 +235,7 @@ class LoginPage(BasePage):
     USERNAME_FIELD = (AppiumBy.ID, "com.example:id/username")
     PASSWORD_FIELD = (AppiumBy.ID, "com.example:id/password")
     LOGIN_BUTTON = (AppiumBy.ID, "com.example:id/login")
-    
+
     def login(self, username, password):
         self.send_keys(self.USERNAME_FIELD, username)
         self.send_keys(self.PASSWORD_FIELD, password)
@@ -267,14 +267,14 @@ class HybridAppTest:
     def test_native_to_webview(self):
         # Iniciar en contexto nativo
         driver.switch_to.context("NATIVE_APP")
-        
+
         # Interactuar con elementos nativos
         native_button = driver.find_element(AppiumBy.ID, "webview-button")
         native_button.click()
-        
+
         # Cambiar a WebView
         driver.switch_to.context("WEBVIEW_com.example.app")
-        
+
         # Interactuar con elementos web
         web_element = driver.find_element(By.CSS_SELECTOR, "#submit-btn")
         web_element.click()
@@ -289,31 +289,31 @@ from appium import webdriver
 from appium.webdriver.common.appiumby import AppiumBy
 
 class TestNativeApp:
-    
+
     @pytest.fixture(scope="function")
     def driver(self):
         caps = {
             "platformName": "Android",
             "platformVersion": "11",
-            "deviceName": "Android Emulator", 
+            "deviceName": "Android Emulator",
             "automationName": "UiAutomator2",
             "app": "/path/to/native-app.apk"
         }
-        
+
         driver = webdriver.Remote("http://localhost:4723", caps)
         yield driver
         driver.quit()
-    
+
     def test_login_flow(self, driver):
         # Test de flujo de login
         username = driver.find_element(AppiumBy.ID, "username")
         password = driver.find_element(AppiumBy.ID, "password")
         login_btn = driver.find_element(AppiumBy.ID, "login")
-        
+
         username.send_keys("testuser")
         password.send_keys("password123")
         login_btn.click()
-        
+
         # Verificar navegación exitosa
         welcome = driver.find_element(AppiumBy.ID, "welcome-message")
         assert welcome.is_displayed()
@@ -322,25 +322,25 @@ class TestNativeApp:
 ### Aplicación Web Móvil
 ```python
 class TestMobileWeb:
-    
+
     @pytest.fixture(scope="function")  
     def driver(self):
         caps = {
             "platformName": "Android",
             "platformVersion": "11",
             "deviceName": "Android Emulator",
-            "automationName": "UiAutomator2", 
+            "automationName": "UiAutomator2",
             "browserName": "Chrome",
             "chromedriverExecutable": "/path/to/chromedriver"
         }
-        
+
         driver = webdriver.Remote("http://localhost:4723", caps)
         yield driver
         driver.quit()
-    
+
     def test_mobile_website(self, driver):
         driver.get("https://example.com")
-        
+
         # Testing responsive
         title = driver.find_element(By.TAG_NAME, "h1")
         assert title.is_displayed()
@@ -373,12 +373,12 @@ def mobile_driver(platform):
         }
     else:  # iOS
         caps = {
-            "platformName": "iOS", 
+            "platformName": "iOS",
             "platformVersion": "15.0",
             "deviceName": "iPhone 13",
             "automationName": "XCUITest"
         }
-    
+
     driver = webdriver.Remote("http://localhost:4723", caps)
     yield driver
     driver.quit()
@@ -407,14 +407,14 @@ pytest tests/ --html=report.html
 ANDROID_DEVICES = [
     {
         "platformName": "Android",
-        "platformVersion": "11", 
+        "platformVersion": "11",
         "deviceName": "emulator-5554",
         "systemPort": 8200
     },
     {
         "platformName": "Android",
         "platformVersion": "12",
-        "deviceName": "emulator-5556", 
+        "deviceName": "emulator-5556",
         "systemPort": 8201
     }
 ]
@@ -427,7 +427,7 @@ IOS_DEVICES = [
         "wdaLocalPort": 8100
     },
     {
-        "platformName": "iOS", 
+        "platformName": "iOS",
         "platformVersion": "16.0",
         "deviceName": "iPhone 14",
         "wdaLocalPort": 8101
@@ -442,7 +442,7 @@ from concurrent.futures import ThreadPoolExecutor
 from appium import webdriver
 
 class ParallelTesting:
-    
+
     def run_test_on_device(self, caps, test_func):
         driver = webdriver.Remote("http://localhost:4723", caps)
         try:
@@ -450,14 +450,14 @@ class ParallelTesting:
             return result
         finally:
             driver.quit()
-    
+
     def run_parallel_tests(self, devices, test_func):
         with ThreadPoolExecutor(max_workers=len(devices)) as executor:
             futures = [
                 executor.submit(self.run_test_on_device, caps, test_func)
                 for caps in devices
             ]
-            
+
             results = [future.result() for future in futures]
             return results
 ```
@@ -664,12 +664,12 @@ class TestMobileApp:
             'appPackage': 'com.android.calculator2',
             'appActivity': 'com.android.calculator2.Calculator'
         }
-        
+
         self.driver = webdriver.Remote(
-            'http://localhost:4723/wd/hub', 
+            'http://localhost:4723/wd/hub',
             desired_caps
         )
-    
+
     def test_calculator_sum(self):
         """Test básico de suma en calculadora"""
         # Encontrar elementos por ID
@@ -677,11 +677,11 @@ class TestMobileApp:
         self.driver.find_element(AppiumBy.ID, "com.android.calculator2:id/op_add").click()
         self.driver.find_element(AppiumBy.ID, "com.android.calculator2:id/digit_3").click()
         self.driver.find_element(AppiumBy.ID, "com.android.calculator2:id/eq").click()
-        
+
         # Verificar resultado
         result = self.driver.find_element(AppiumBy.ID, "com.android.calculator2:id/result")
         assert result.text == "8"
-    
+
     def teardown_method(self):
         """Limpieza después de cada test"""
         self.driver.quit()
@@ -706,7 +706,7 @@ element = driver.find_element(AppiumBy.ACCESSIBILITY_ID, "login-button")
 
 ### Por Texto
 ```python
-element = driver.find_element(AppiumBy.ANDROID_UIAUTOMATOR, 
+element = driver.find_element(AppiumBy.ANDROID_UIAUTOMATOR,
                              'new UiSelector().text("Login")')
 ```
 
@@ -791,9 +791,9 @@ def step_app_iniciada(context):
         'appPackage': 'com.example.myapp',
         'appActivity': 'com.example.myapp.MainActivity'
     }
-    
+
     context.driver = webdriver.Remote(
-        'http://localhost:4723/wd/hub', 
+        'http://localhost:4723/wd/hub',
         desired_caps
     )
 
@@ -806,7 +806,7 @@ def step_ingreso_email(context, email):
 @when('toco el botón "{button_text}"')
 def step_toco_boton(context, button_text):
     button = context.driver.find_element(
-        AppiumBy.ANDROID_UIAUTOMATOR, 
+        AppiumBy.ANDROID_UIAUTOMATOR,
         f'new UiSelector().text("{button_text}")'
     )
     button.click()
@@ -818,26 +818,26 @@ def step_toco_boton(context, button_text):
 class LoginPage:
     def __init__(self, driver):
         self.driver = driver
-    
+
     # Localizadores
     EMAIL_INPUT = (AppiumBy.ID, "com.example:id/email")
     PASSWORD_INPUT = (AppiumBy.ID, "com.example:id/password")
     LOGIN_BUTTON = (AppiumBy.ID, "com.example:id/login_btn")
     ERROR_MESSAGE = (AppiumBy.ID, "com.example:id/error_text")
-    
+
     # Acciones
     def enter_email(self, email):
         self.driver.find_element(*self.EMAIL_INPUT).send_keys(email)
-    
+
     def enter_password(self, password):
         self.driver.find_element(*self.PASSWORD_INPUT).send_keys(password)
-    
+
     def tap_login(self):
         self.driver.find_element(*self.LOGIN_BUTTON).click()
-    
+
     def get_error_message(self):
         return self.driver.find_element(*self.ERROR_MESSAGE).text
-    
+
     def login(self, email, password):
         self.enter_email(email)
         self.enter_password(password)
@@ -856,7 +856,7 @@ DEVICE_CONFIGS = {
         'udid': 'emulator-5554'
     },
     'android_tablet': {
-        'platformName': 'Android', 
+        'platformName': 'Android',
         'deviceName': 'Nexus_10_API_30',
         'udid': 'emulator-5556'
     }

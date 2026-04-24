@@ -258,8 +258,8 @@ numpy==1.20.0
 pandas>=1.5.0        # pandas puede necesitar numpy más nuevo
 
 # Python version conflicts (simulado)
-# Algunos paquetes solo funcionan con Python 3.9+
-typing-extensions>=4.0.0; python_version<"3.8"
+# Algunos paquetes solo funcionan con Python 3.12+
+typing-extensions>=4.0.0; python_version<"3.12"
 """
 
         with open(conflicto_path, "w") as f:
@@ -284,7 +284,7 @@ numpy>=1.20.0         # Permite versiones más nuevas
 pandas>=1.5.0         # Compatible con numpy flexible
 
 # ✅ Conditional dependencies (para diferentes Python versions)
-typing-extensions>=4.0.0; python_version<"3.8"
+typing-extensions>=4.0.0; python_version<"3.12"
 
 # ✅ Comentarios explicativos
 sqlalchemy>=1.4.0     # Base de datos ORM
@@ -357,28 +357,28 @@ Módulo principal de calculadora
 
 class Calculator:
     """Calculadora con operaciones básicas"""
-    
+
     def __init__(self):
         self.history = []
-    
+
     def add(self, a, b):
         """Suma dos números"""
         result = a + b
         self.history.append(f"{a} + {b} = {result}")
         return result
-    
+
     def subtract(self, a, b):
         """Resta dos números"""
         result = a - b
         self.history.append(f"{a} - {b} = {result}")
         return result
-    
+
     def multiply(self, a, b):
         """Multiplica dos números"""
         result = a * b
         self.history.append(f"{a} × {b} = {result}")
         return result
-    
+
     def divide(self, a, b):
         """Divide dos números"""
         if b == 0:
@@ -386,11 +386,11 @@ class Calculator:
         result = a / b
         self.history.append(f"{a} ÷ {b} = {result}")
         return result
-    
+
     def get_history(self):
         """Obtiene el historial de operaciones"""
         return self.history.copy()
-    
+
     def clear_history(self):
         """Limpia el historial"""
         self.history.clear()
@@ -432,12 +432,12 @@ def test_calculator_history():
     calc = Calculator()
     calc.add(2, 3)
     calc.multiply(4, 5)
-    
+
     history = calc.get_history()
     assert len(history) == 2
     assert "2 + 3 = 5" in history
     assert "4 × 5 = 20" in history
-    
+
     calc.clear_history()
     assert len(calc.get_history()) == 0
 '''
@@ -456,7 +456,7 @@ authors = [
 ]
 readme = "README.md"
 license = {text = "MIT"}
-requires-python = ">=3.8"
+requires-python = ">=3.12"
 dependencies = []
 
 [project.optional-dependencies]

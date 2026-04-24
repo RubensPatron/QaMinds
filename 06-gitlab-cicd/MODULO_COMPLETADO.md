@@ -276,7 +276,7 @@
 
 ## 🎉 Módulo Completado Exitosamente
 
-Este módulo proporciona una base sólida para implementar GitLab CI/CD en proyectos reales, desde configuraciones básicas hasta estrategias avanzadas de deployment y security. 
+Este módulo proporciona una base sólida para implementar GitLab CI/CD en proyectos reales, desde configuraciones básicas hasta estrategias avanzadas de deployment y security.
 
 **¡Felicitaciones por completar el Módulo 6: GitLab CI/CD!** 🚀
 

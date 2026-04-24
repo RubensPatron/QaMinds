@@ -8,13 +8,10 @@ import json
 import os
 import shutil
 import subprocess
-import sys
 import tempfile
 from datetime import datetime
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
-
-import yaml
+from typing import Dict
 
 
 class SimuladorGitLabCI:
@@ -115,7 +112,7 @@ class EjerciciosGitLabCI:
             print("❌ Número de ejercicio inválido")
             return
 
-        print(f"\n🚀 Ejecutando Ejercicio {numero}: {self.ejercicios[numero-1]}")
+        print(f"\n🚀 Ejecutando Ejercicio {numero}: {self.ejercicios[numero - 1]}")
         print("-" * 70)
 
         # Crear workspace temporal si no existe
@@ -476,7 +473,7 @@ class EjerciciosGitLabCI:
         print("\n🚀 Ejecutando todos los ejercicios...")
 
         for i in range(1, len(self.ejercicios) + 1):
-            print(f"\n{'='*70}")
+            print(f"\n{'=' * 70}")
             self.ejecutar_ejercicio(i)
 
             if i not in self.simulador.ejercicios_completados:
@@ -618,7 +615,7 @@ def test_home_endpoint(client):
     """Test del endpoint home"""
     response = client.get('/')
     assert response.status_code == 200
-    
+
     data = json.loads(response.data)
     assert "message" in data
     assert data["message"] == "Hello GitLab CI/CD!"
@@ -629,7 +626,7 @@ def test_health_endpoint(client):
     """Test del endpoint health"""
     response = client.get('/health')
     assert response.status_code == 200
-    
+
     data = json.loads(response.data)
     assert data["status"] == "healthy"
     assert "timestamp" in data
@@ -638,7 +635,7 @@ def test_metrics_endpoint(client):
     """Test del endpoint metrics"""
     response = client.get('/metrics')
     assert response.status_code == 200
-    
+
     data = json.loads(response.data)
     assert "requests_total" in data
     assert "uptime_seconds" in data
@@ -671,7 +668,7 @@ sys.path.insert(0, str(src_path))
     def _crear_gitlab_ci_basico(self):
         """Crear .gitlab-ci.yml básico"""
         ci_content = """# GitLab CI/CD Pipeline Configuration
-image: python:3.9-slim
+image: python:3.12-slim
 
 variables:
   PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
@@ -870,7 +867,7 @@ setup(
         "Flask==2.3.2",
         "gunicorn==20.1.0"
     ],
-    python_requires=">=3.8",
+    python_requires=">=3.12",
 )
 """
 
@@ -883,7 +880,7 @@ setup(
     def _crear_dockerfile(self):
         """Crear Dockerfile multi-stage optimizado"""
         dockerfile = """# Multi-stage Dockerfile for Flask app
-FROM python:3.9-slim as builder
+FROM python:3.12-slim as builder
 
 WORKDIR /app
 
@@ -897,7 +894,7 @@ COPY requirements.txt .
 RUN pip install --user -r requirements.txt
 
 # Production stage
-FROM python:3.9-slim
+FROM python:3.12-slim
 
 WORKDIR /app
 
@@ -1004,7 +1001,7 @@ http {
 
     server {
         listen 80;
-        
+
         location / {
             proxy_pass http://app;
             proxy_set_header Host $host;
@@ -1046,7 +1043,7 @@ stages:
 # Test stage
 test-app:
   stage: test
-  image: python:3.9-slim
+  image: python:3.12-slim
   before_script:
     - pip install -r requirements.txt
   script:
@@ -1415,7 +1412,7 @@ Ver `.gitlab-ci.yml` para detalles completos.
             )
             * 100,
             "ejercicios_pendientes": [
-                f"{i}. {self.ejercicios[i-1]}"
+                f"{i}. {self.ejercicios[i - 1]}"
                 for i in range(1, len(self.ejercicios) + 1)
                 if i not in self.simulador.ejercicios_completados
             ],

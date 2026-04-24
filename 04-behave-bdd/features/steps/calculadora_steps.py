@@ -5,8 +5,6 @@ Step definitions para la Feature Calculadora - Módulo 4
 Implementa los steps para testing de calculadora básica con BDD.
 """
 
-import operator
-
 from behave import given, then, when
 
 
