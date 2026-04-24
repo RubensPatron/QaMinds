@@ -40,13 +40,16 @@ Al completar este curso sabrás:
 
 ## 🚀 Cómo Empezar
 
+👉 **¿Primera vez?** Sigue la guía rápida: [**QUICKSTART.md**](QUICKSTART.md)
+(clonar → venv → primer check verde en ≈15 minutos).
+
 ✅ **CONFIGURACIÓN AUTOMÁTICA DE AMBIENTE VIRTUAL**
 El curso crea y configura automáticamente el ambiente virtual.
 ¡No necesitas hacer nada manualmente!
 
 ### 📋 Pasos de Configuración
 
-1. **Instala Python**: Asegúrate de tener Python 3.9+ instalado
+1. **Instala Python**: Asegúrate de tener Python 3.12+ instalado
 2. **🛠️ Setup Automatizado (Recomendado)**:
    ```bash
    # El script crea el ambiente virtual Y lo configura automáticamente
