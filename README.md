@@ -43,6 +43,9 @@ Al completar este curso sabrás:
 👉 **¿Primera vez?** Sigue la guía rápida: [**QUICKSTART.md**](QUICKSTART.md)
 (clonar → venv → primer check verde en ≈15 minutos).
 
+📏 **¿Cómo se califica?** Consulta [**RUBRICA.md**](RUBRICA.md) para
+ver pesos por módulo, categorías de checks y competencias.
+
 ✅ **CONFIGURACIÓN AUTOMÁTICA DE AMBIENTE VIRTUAL**
 El curso crea y configura automáticamente el ambiente virtual.
 ¡No necesitas hacer nada manualmente!
