@@ -1,5 +1,9 @@
 # Soluciones del Módulo 06: GitLab CI/CD
 
+📄 **Pipeline de referencia completo**:
+[`solucion-ci.yml`](solucion-ci.yml) — lint + test + build con matriz
+Python 3.12/3.13, cache de pip, `reports.junit` y artifacts de cobertura.
+
 ## 🎯 Pipeline mínimo funcional
 
 ```yaml

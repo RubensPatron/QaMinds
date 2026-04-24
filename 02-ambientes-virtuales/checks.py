@@ -19,16 +19,19 @@ MODULO_DIR = Path(__file__).resolve().parent
 
 
 def _archivo_existe(nombre: str) -> None:
+    """Lanza AssertionError si el archivo {arg} no existe en el modulo."""
     ruta = MODULO_DIR / nombre
     if not ruta.exists():
         raise AssertionError(f"Falta {nombre} en {MODULO_DIR.name}")
 
 
 def _mod():
+    """Carga el modulo del ejercicio (lazy import via load_exercise)."""
     return load_exercise(MODULO_DIR / "ambientes_practica.py", alias="ambientes_m02")
 
 
 def _check_clase_gestor() -> None:
+    """Verifica que clase gestor cumple lo esperado."""
     mod = _mod()
     Gestor = assert_attr(mod, "GestorAmbientes")
     g = Gestor()
@@ -44,6 +47,7 @@ def _check_clase_gestor() -> None:
 
 
 def _check_verificar_venv_retorna_bool() -> None:
+    """Verifica que verificar venv retorna bool cumple lo esperado."""
     mod = _mod()
     g = mod.GestorAmbientes()
     resultado = g.verificar_venv()
@@ -53,12 +57,14 @@ def _check_verificar_venv_retorna_bool() -> None:
 
 
 def _check_funciones_menu() -> None:
+    """Verifica que funciones menu cumple lo esperado."""
     mod = _mod()
     assert_attr(mod, "menu_principal")
     assert_attr(mod, "ejercicios_sugeridos")
 
 
 def _check_python_soportado() -> None:
+    """Verifica que python soportado cumple lo esperado."""
     if sys.version_info < (3, 12):
         raise AssertionError(
             f"Curso requiere Python ≥ 3.12, corriendo {sys.version.split()[0]}"

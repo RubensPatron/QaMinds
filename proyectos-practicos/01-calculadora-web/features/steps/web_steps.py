@@ -279,20 +279,9 @@ def step_limpiar_calculadora(context):
     step_hacer_clic_boton(context, "limpiar")
 
 
-@then("el historial debería contener {count:d} operaciones")
-def step_historial_contiene_operaciones(context, count):
-    """Verificar número de operaciones en el historial"""
-    try:
-        history_container = context.driver.find_element(By.ID, "history-container")
-        history_items = history_container.find_elements(By.CLASS_NAME, "history-item")
-        assert (
-            len(history_items) == count
-        ), f"Esperado {count} operaciones, encontrado {len(history_items)}"
-    except Exception:
-        # Si no hay historial visible, verificar que count sea 0
-        assert (
-            count == 0
-        ), f"No se encontró historial pero se esperaba {count} operaciones"
+# NOTA: el step `@then("el historial debería contener {count:d} operaciones")`
+# está registrado en api_steps.py (es el que usa calculator_api.feature).
+# Aquí se eliminó el duplicado que causaba AmbiguousStep en behave.
 
 
 @when("navego a la página de historial")
@@ -334,49 +323,19 @@ def step_cerrar_navegador(context):
         del context.driver
 
 
-@then('el display debería mostrar "{expected_value}"')
-def step_display_mostrar_valor(context, expected_value):
-    """Verificar valor esperado en display"""
-    step_ver_display_valor(context, expected_value)
+# NOTA: el step @then('el display debería mostrar "{expected_value}"')
+# ya está definido en la línea ~114 (step_display_deberia_mostrar).
+# No se redefine aquí para evitar AmbiguousStep.
 
 
 # Interaction steps
 
 
-@when('hago clic en el botón "{button_text}"')
-def step_click_boton(context, button_text):
-    """Hacer clic en un botón específico de la calculadora"""
-    if button_text.isdigit():
-        # Para números, usar data-value
-        selector = f'[data-value="{button_text}"]'
-    else:
-        # Para operadores y funciones, usar mapeo específico
-        selector = get_button_selector(button_text)
-
-    try:
-        if selector.startswith("button:contains"):
-            # Para selectores que usan :contains (necesita JavaScript)
-            text = selector.split('"')[1]
-            button = context.driver.find_element(
-                By.XPATH, f'//button[contains(text(), "{text}")]'
-            )
-        else:
-            button = context.driver.find_element(By.CSS_SELECTOR, selector)
-
-        # Hacer scroll al elemento si es necesario
-        context.driver.execute_script("arguments[0].scrollIntoView(true);", button)
-
-        # Esperar que el elemento sea clickeable
-        context.wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR, selector)))
-
-        # Hacer clic
-        button.click()
-
-        # Pequeña pausa para permitir que se actualice la UI
-        time.sleep(0.1)
-
-    except Exception as e:
-        raise AssertionError(f"No se pudo hacer clic en el botón '{button_text}': {e}")
+# Alias interno para los helpers `step_click_*` que llaman al click
+# genérico. El decorador @when('hago clic en el botón "{X}"') ya está
+# registrado en step_hacer_clic_boton (línea ~142) — aquí solo se
+# reexporta como función Python, sin re-registrar el step.
+step_click_boton = step_hacer_clic_boton
 
 
 @when("hago clic en el botón de limpiar")
@@ -449,20 +408,6 @@ def step_presionar_tecla(context, key):
 # Error handling steps
 
 
-@then("debería ver un mensaje de error")
-def step_ver_mensaje_error(context):  # noqa: F811  # pylint: disable=function-redefined
-    """Verificar que aparece un mensaje de error"""
-    # Esperar a que aparezca el modal de error o mensaje de error
-    try:
-        context.wait.until(EC.presence_of_element_located((By.ID, "errorModal")))
-        modal = context.driver.find_element(By.ID, "errorModal")
-        assert "show" in modal.get_attribute("class"), "Modal de error no está visible"
-    except Exception:
-        # Alternativamente, buscar mensajes de error en alerts
-        alerts = context.driver.find_elements(By.CSS_SELECTOR, ".alert-danger")
-        assert len(alerts) > 0, "No se encontró mensaje de error"
-
-
 @then('el error debería contener "{error_text}"')
 def step_error_contener_texto(context, error_text):
     """Verificar que el error contiene el texto específico"""
@@ -488,40 +433,6 @@ def step_no_expresion_mostrada(context):
     assert (
         expression_display.text.strip() == ""
     ), "Hay una expresión mostrada cuando no debería"
-
-
-@then("debería ver la operación en el historial")
-def step_ver_operacion_historial(  # noqa: F811  # pylint: disable=function-redefined
-    context,
-):
-    """Verificar que la operación aparece en el historial"""
-    time.sleep(1)  # Esperar a que se actualice el historial
-    history_items = context.driver.find_elements(By.CSS_SELECTOR, ".history-item")
-    assert len(history_items) > 0, "No hay operaciones en el historial"
-
-
-@when('realizo la operación "{operation}"')
-def step_realizar_operacion(  # noqa: F811  # pylint: disable=function-redefined
-    context, operation
-):
-    """Realizar una operación completa (ej: "5 + 3 = 8")"""
-    # Parsear la operación
-    parts = operation.split()
-    if len(parts) >= 5:  # formato: número operador número = resultado
-        num1, op, num2 = parts[0], parts[1], parts[2]
-
-        # Ingresar la operación
-        for char in num1:
-            step_click_boton(context, char)
-
-        step_click_boton(context, op)
-
-        for char in num2:
-            step_click_boton(context, char)
-
-        step_click_boton(context, "=")
-
-        time.sleep(0.5)  # Esperar a que se procese
 
 
 @then("debería ver {count:d} operaciones en el historial rápido")

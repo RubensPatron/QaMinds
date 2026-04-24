@@ -299,7 +299,7 @@ class EjerciciosGitLabCI:
             print("\n🔧 PASO 4: Pipeline de seguridad completo")
             self._crear_pipeline_security()
 
-            print("\n💡 Security gates configurados: Bandit, Safety, SonarQube")
+            print("\n💡 Security gates configurados: Bandit, pip-audit, SonarQube")
             return True
 
         except Exception as e:
@@ -752,14 +752,14 @@ build-app:
 security-scan:
   stage: security
   before_script:
-    - pip install bandit safety
+    - pip install bandit pip-audit
   script:
     - bandit -r src/ -f json -o bandit-report.json || true
-    - safety check --json --output safety-report.json || true
+    - pip-audit --format=json --output=pip-audit-report.json || true
   artifacts:
     paths:
       - bandit-report.json
-      - safety-report.json
+      - pip-audit-report.json
     expire_in: 1 week
   allow_failure: true
 

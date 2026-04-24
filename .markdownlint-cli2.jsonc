@@ -1,0 +1,20 @@
+// Configuracion de markdownlint-cli2 (version 0.18+).
+// Los reglas concretas estan en .markdownlint.json (compatibilidad retroactiva).
+// Aqui solo listamos los globs a ignorar.
+{
+  "config": {
+    "extends": ".markdownlint.json"
+  },
+  "ignores": [
+    "node_modules",
+    "venv",
+    ".venv",
+    "**/venv",
+    "**/.venv",
+    "**/htmlcov",
+    "**/.pytest_cache",
+    "**/.mypy_cache",
+    "build",
+    "dist"
+  ]
+}

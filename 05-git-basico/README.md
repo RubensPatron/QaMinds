@@ -4,15 +4,17 @@
 > **Progreso del Curso**: 5/8 módulos principales | 🎯 Herramientas de colaboración profesional
 
 ## 📖 Objetivos
+
 - ✅ Entender los conceptos fundamentales de control de versiones
 - ✅ Dominar comandos básicos y avanzados de Git
 - ✅ Gestionar branches y merges eficientemente
 - ✅ Colaborar en proyectos usando Git
 - ✅ Resolver conflictos y gestionar el historial
 
-## ❓ ¿Qué es Git?
+## ❓ ¿Qué es Git
 
 **Git** es un sistema de control de versiones distribuido que permite:
+
 - 📚 **Historial completo** de cambios en código
 - 🌿 **Branches** para desarrollo paralelo
 - 👥 **Colaboración** entre múltiples desarrolladores
@@ -22,6 +24,7 @@
 ## 🚀 Configuración Inicial
 
 ### Instalación
+
 ```bash
 # Windows: Descargar desde https://git-scm.com
 # Linux: sudo apt install git
@@ -32,6 +35,7 @@ git --version
 ```
 
 ### Configuración Global
+
 ```bash
 # Identidad (OBLIGATORIO antes del primer commit)
 git config --global user.name "Tu Nombre"
@@ -51,9 +55,10 @@ git config --list
 
 ## 🚀 Inicio Rápido
 
-✅ **Si ejecutaste `python setup_inicial.py`, Git ya está configurado!**
+✅ **Si ejecutaste `python scripts/setup_inicial.py`, Git ya está configurado!**
 
 **Para verificar tu entorno:**
+
 ```bash
 # 🆕 Verificar ambiente virtual automáticamente
 python init_module.py
@@ -66,6 +71,7 @@ git config --list
 ### Comandos Básicos
 
 ### Crear y Clonar Repositorios
+
 ```bash
 # Inicializar nuevo repositorio
 git init
@@ -81,6 +87,7 @@ git status -s  # Formato corto
 ```
 
 ### Agregar y Confirmar Cambios
+
 ```bash
 # Agregar archivos al staging area
 git add archivo.txt
@@ -101,6 +108,7 @@ git commit --amend -m "Nuevo mensaje"
 ```
 
 ### Ver Historial
+
 ```bash
 # Historial básico
 git log
@@ -120,6 +128,7 @@ git log -p archivo.txt
 ## 🌿 Trabajar con Branches
 
 ### Gestión de Branches
+
 ```bash
 # Listar branches
 git branch            # Locales
@@ -141,6 +150,7 @@ git branch -D feature-experimental  # Forzar eliminación
 ```
 
 ### Merging
+
 ```bash
 # Merge básico
 git checkout main
@@ -157,6 +167,7 @@ git branch --no-merged
 ## 🔄 Trabajo con Repositorios Remotos
 
 ### Configurar Remotos
+
 ```bash
 # Agregar remote
 git remote add origin https://github.com/usuario/repo.git
@@ -170,6 +181,7 @@ git remote set-url origin https://github.com/nuevo/repo.git
 ```
 
 ### Sincronizar con Remote
+
 ```bash
 # Descargar cambios (sin hacer merge)
 git fetch origin
@@ -191,6 +203,7 @@ git push --tags
 ## 🏷️ Tags y Releases
 
 ### Crear y Gestionar Tags
+
 ```bash
 # Tag ligero
 git tag v1.0
@@ -216,6 +229,7 @@ git push origin --delete tag v1.0  # Remote
 ## 🔧 Comandos Intermedios
 
 ### Stashing (Guardar Trabajo Temporal)
+
 ```bash
 # Guardar cambios temporalmente
 git stash
@@ -236,6 +250,7 @@ git stash clear  # Todos los stashes
 ```
 
 ### Reset y Revert
+
 ```bash
 # Deshacer cambios (CUIDADO CON ESTOS COMANDOS)
 git reset --soft HEAD~1   # Deshace commit, mantiene cambios en staging
@@ -248,6 +263,7 @@ git revert abc123         # Revert commit específico
 ```
 
 ### Rebase (Avanzado)
+
 ```bash
 # Rebase básico
 git rebase main           # Re-aplicar commits de branch actual sobre main
@@ -267,6 +283,7 @@ git rebase --abort
 ## 🚨 Resolución de Conflictos
 
 ### Cuando Ocurren Conflictos
+
 ```bash
 # Durante merge o pull
 git status  # Ver archivos en conflicto
@@ -280,6 +297,7 @@ git status  # Ver archivos en conflicto
 ```
 
 ### Resolver Conflictos
+
 ```bash
 # 1. Editar archivos manualmente
 # 2. Eliminar marcas de conflicto
@@ -298,6 +316,7 @@ git config --global merge.tool vimdiff
 ## 📁 .gitignore
 
 ### Archivo .gitignore
+
 ```gitignore
 # Dependencias
 node_modules/
@@ -326,6 +345,7 @@ uploads/
 ```
 
 ### Comandos Relacionados
+
 ```bash
 # Ver qué archivos serían ignorados
 git status --ignored
@@ -340,6 +360,7 @@ git rm --cached archivo-sensible.txt
 ## 🎯 Flujos de Trabajo
 
 ### Git Flow Básico
+
 ```bash
 # 1. Crear feature branch
 git checkout -b feature/nueva-funcionalidad
@@ -364,6 +385,7 @@ git push origin main
 ```
 
 ### Colaboración con Forks
+
 ```bash
 # 1. Fork en GitHub/GitLab
 # 2. Clonar tu fork
@@ -388,14 +410,16 @@ git push origin mi-contribucion
 
 ## ⚠️ Buenas Prácticas
 
-### ✅ DO:
+### ✅ DO
+
 - **Commits pequeños** y frecuentes
 - **Mensajes descriptivos** de commit
 - **Pull antes de push** para evitar conflictos
 - **Branches** para cada feature/bugfix
 - **Tags** para versiones importantes
 
-### ❌ DON'T:
+### ❌ DON'T
+
 - No hagas **commits gigantes**
 - No uses mensajes **vagos** ("fix", "update")
 - No hagas **push --force** en branches compartidos

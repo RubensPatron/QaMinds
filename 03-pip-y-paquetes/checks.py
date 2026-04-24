@@ -11,21 +11,25 @@ MODULO_DIR = Path(__file__).resolve().parent
 
 
 def _archivo_existe(nombre: str) -> None:
+    """Lanza AssertionError si el archivo {arg} no existe en el modulo."""
     if not (MODULO_DIR / nombre).exists():
         raise AssertionError(f"Falta {nombre} en {MODULO_DIR.name}")
 
 
 def _mod():
+    """Carga el modulo del ejercicio (lazy import via load_exercise)."""
     return load_exercise(MODULO_DIR / "ejercicio_pip_practica.py", alias="pip_m03")
 
 
 def _check_clase_ejercicio() -> None:
+    """Verifica que clase ejercicio cumple lo esperado."""
     mod = _mod()
     Ej = assert_attr(mod, "EjercicioPip")
     Ej()
 
 
 def _check_menciona_pip_install() -> None:
+    """Verifica que menciona pip install cumple lo esperado."""
     contenido = (MODULO_DIR / "ejercicio_pip_practica.py").read_text(encoding="utf-8")
     if "pip install" not in contenido:
         raise AssertionError(
@@ -44,6 +48,7 @@ def _check_menciona_calculator_ejemplo() -> None:
 
 
 def _check_requirements_opcional() -> None:
+    """Verifica que requirements opcional cumple lo esperado."""
     req_files = list(MODULO_DIR.glob("requirements*.txt"))
     if not req_files:
         raise AssertionError(

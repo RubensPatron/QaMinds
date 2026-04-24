@@ -4,15 +4,17 @@
 > **Progreso del Curso**: 3/8 módulos principales | 🎯 Dominando el ecosistema Python
 
 ## 📖 Objetivos
+
 - ✅ Dominar pip para instalación y gestión de paquetes Python
 - ✅ Entender el ecosistema PyPI (Python Package Index)
 - ✅ Gestionar versiones y dependencias eficientemente
 - ✅ Crear y distribuir paquetes Python propios
 - ✅ Manejar conflictos de dependencias
 
-## 🎯 ¿Qué es pip?
+## 🎯 ¿Qué es pip
 
 **pip** (Pip Installs Packages) es el gestor de paquetes estándar para Python que permite:
+
 - 📦 **Instalar** paquetes desde PyPI
 - 🔄 **Actualizar** paquetes existentes
 - 🗑️ **Desinstalar** paquetes
@@ -21,7 +23,7 @@
 
 ## 📋 Comandos Básicos de pip
 
-✅ **Si ejecutaste `python setup_inicial.py`, tu ambiente virtual está listo!**
+✅ **Si ejecutaste `python scripts/setup_inicial.py`, tu ambiente virtual está listo!**
 
 **Para verificar tu configuración:**
 
@@ -34,6 +36,7 @@ source venv/bin/activate  # Windows: venv\Scripts\activate
 ```
 
 ### Instalación de Paquetes
+
 ```bash
 # Instalar paquete más reciente (en ambiente virtual activo)
 pip install requests
@@ -61,6 +64,7 @@ pip install ./mi-paquete/
 ```
 
 ### Gestión de Paquetes
+
 ```bash
 # Listar paquetes instalados
 pip list
@@ -80,6 +84,7 @@ pip search nombre  # Ya no funciona
 ```
 
 ### Actualización y Desinstalación
+
 ```bash
 # Actualizar paquete
 pip install --upgrade requests
@@ -102,6 +107,7 @@ pip uninstall requests flask django -y
 ## 📄 requirements.txt
 
 ### Crear requirements.txt
+
 ```bash
 # Generar desde ambiente actual
 pip freeze > requirements.txt
@@ -114,6 +120,7 @@ cat requirements.txt
 ```
 
 ### Formatos de requirements.txt
+
 ```txt
 # requirements.txt - Diferentes formatos de especificación
 
@@ -163,6 +170,7 @@ pytest-cov==4.1.0  # Coverage reports
 ```
 
 ### Múltiples Archivos de Requirements
+
 ```bash
 # Estructura recomendada
 requirements/
@@ -201,11 +209,13 @@ pytest-mock>=3.8.0
 ## 🔍 PyPI - Python Package Index
 
 ### Buscar Paquetes
+
 - **Web**: https://pypi.org/
 - **Buscar por categoría**: https://pypi.org/search/
 - **Trending**: GitHub trending, awesome-python lists
 
 ### Información de Paquetes
+
 ```bash
 # Ver información detallada
 pip show requests
@@ -218,6 +228,7 @@ pip show --files requests
 ```
 
 ### Evaluar Calidad de Paquetes
+
 ```python
 # Criterios para evaluar un paquete PyPI:
 # ✅ Mantenimiento activo (últimos commits)
@@ -232,6 +243,7 @@ pip show --files requests
 ## 🛠️ Herramientas Avanzadas
 
 ### pip-tools
+
 ```bash
 # Instalar pip-tools
 pip install pip-tools
@@ -251,6 +263,7 @@ pip-compile --upgrade requirements.in
 ```
 
 ### pipx (Para herramientas CLI)
+
 ```bash
 # Instalar pipx
 pip install pipx
@@ -268,6 +281,7 @@ pipx run black --version
 ```
 
 ### Poetry (Gestión Moderna)
+
 ```bash
 # Instalar Poetry
 curl -sSL https://install.python-poetry.org | python3 -
@@ -292,7 +306,8 @@ poetry show --tree
 ## 📦 Crear tu Propio Paquete
 
 ### Estructura Básica
-```
+
+```text
 mi-paquete/
 ├── src/
 │   └── mi_paquete/
@@ -307,6 +322,7 @@ mi-paquete/
 ```
 
 ### pyproject.toml (Moderno)
+
 ```toml
 [build-system]
 requires = ["hatchling"]
@@ -354,6 +370,7 @@ testpaths = ["tests"]
 ```
 
 ### Construir y Distribuir
+
 ```bash
 # Construir el paquete
 python -m build
@@ -371,6 +388,7 @@ pip install mi-paquete
 ## 🔧 Configuración Avanzada
 
 ### pip.conf / pip.ini
+
 ```ini
 # Linux/Mac: ~/.pip/pip.conf
 # Windows: %APPDATA%\pip\pip.ini
@@ -386,6 +404,7 @@ upgrade-strategy = only-if-needed
 ```
 
 ### Variables de Entorno
+
 ```bash
 # Configurar índice personalizado
 export PIP_INDEX_URL=https://my-pypi.company.com/simple/
@@ -401,6 +420,7 @@ export PIP_NO_CACHE_DIR=1
 ## 🚨 Resolución de Problemas
 
 ### Conflictos de Dependencias
+
 ```bash
 # Ver árbol de dependencias
 pip show --verbose package-name
@@ -417,6 +437,7 @@ pip-compile --resolver=backtracking requirements.in
 ```
 
 ### Problemas Comunes
+
 ```bash
 # Error de permisos (evitar sudo)
 pip install --user package-name
@@ -437,17 +458,20 @@ pip cache purge
 ## 🎯 Ejercicios Prácticos
 
 ### Ejercicio 1: Gestión Básica de Paquetes
+
 1. Crear ambiente virtual
 2. Instalar requests, flask, pytest
 3. Generar requirements.txt
 4. Recrear ambiente desde requirements.txt
 
 ### Ejercicio 2: Múltiples Environments
+
 1. Crear requirements para dev/prod/test
 2. Comparar diferencias entre ambientes
 3. Automatizar setup de cada ambiente
 
 ### Ejercicio 3: Crear Paquete Propio
+
 1. Crear estructura de paquete
 2. Implementar funcionalidad básica
 3. Agregar tests y documentación
@@ -456,6 +480,7 @@ pip cache purge
 ## 🔗 Integración con Módulos Anteriores
 
 ### Conexión con Ambientes Virtuales (Módulo 2)
+
 ```bash
 # Flujo completo: ambiente + paquetes
 # 1. Crear ambiente virtual
@@ -477,6 +502,7 @@ pip install -e .
 ```
 
 ### Integración con Pre-commit (Módulo 2.5)
+
 ```yaml
 # .pre-commit-config.yaml - Validar requirements
 repos:
@@ -495,6 +521,7 @@ repos:
 ```
 
 ### Workflow Integrado
+
 ```bash
 # Setup completo de proyecto nuevo
 # 1. Crear directorio y ambiente
@@ -527,14 +554,16 @@ pre-commit install
 
 ## ⚠️ Buenas Prácticas
 
-### ✅ DO:
+### ✅ DO
+
 - **Especifica versiones** en requirements.txt
 - **Usa ambientes virtuales** siempre
 - **Pin dependencies** para producción
 - **Separa** requirements dev/prod
 - **Actualiza** dependencias regularmente
 
-### ❌ DON'T:
+### ❌ DON'T
+
 - No instales **sistemáticamente** paquetes globales
 - No uses **sudo pip install**
 - No ignores **warnings** de seguridad
@@ -544,6 +573,7 @@ pre-commit install
 ## � Casos de Uso Avanzados
 
 ### Desarrollo de Aplicaciones Empresariales
+
 ```bash
 # Estructura para proyecto empresarial
 proyecto/
@@ -564,56 +594,58 @@ proyecto/
 ```
 
 ### Makefile para Automatización
+
 ```makefile
 # Makefile para gestión automatizada
 .PHONY: install dev-install update-deps clean test lint
 
 # Instalación básica
 install:
-	pip install -r requirements/production.txt
+ pip install -r requirements/production.txt
 
 # Instalación para desarrollo
 dev-install:
-	pip install -r requirements/local.txt
-	pre-commit install
+ pip install -r requirements/local.txt
+ pre-commit install
 
 # Actualizar dependencias
 update-deps:
-	pip-compile --upgrade requirements/base.in
-	pip-compile --upgrade requirements/local.in
-	pip-compile --upgrade requirements/production.in
+ pip-compile --upgrade requirements/base.in
+ pip-compile --upgrade requirements/local.in
+ pip-compile --upgrade requirements/production.in
 
 # Sincronizar ambiente actual
 sync:
-	pip-sync requirements/local.txt
+ pip-sync requirements/local.txt
 
 # Verificar dependencias
 check-deps:
-	pip check
-	pipdeptree --warn conflict
+ pip check
+ pipdeptree --warn conflict
 
 # Limpiar archivos temporales
 clean:
-	find . -type f -name "*.pyc" -delete
-	find . -type d -name "__pycache__" -delete
-	find . -type d -name "*.egg-info" -exec rm -rf {} +
+ find . -type f -name "*.pyc" -delete
+ find . -type d -name "__pycache__" -delete
+ find . -type d -name "*.egg-info" -exec rm -rf {} +
 
 # Testing con diferentes entornos
 test:
-	pytest tests/ -v --cov=src/
+ pytest tests/ -v --cov=src/
 
 # Linting y formato
 lint:
-	black --check src/ tests/
-	flake8 src/ tests/
-	mypy src/
+ black --check src/ tests/
+ flake8 src/ tests/
+ mypy src/
 
 format:
-	black src/ tests/
-	isort src/ tests/
+ black src/ tests/
+ isort src/ tests/
 ```
 
 ### Docker + Requirements
+
 ```dockerfile
 # Dockerfile optimizado con pip
 FROM python:3.12-slim
@@ -648,6 +680,7 @@ CMD ["python", "-m", "mi_app"]
 ```
 
 ### GitHub Actions + pip
+
 ```yaml
 # .github/workflows/ci.yml
 name: CI
@@ -700,6 +733,7 @@ jobs:
 ## 🧪 Ejercicios Prácticos del Módulo
 
 ### 🚀 Ejecutar Ejercicios Interactivos
+
 ```bash
 # Ejecutar el sistema completo de ejercicios
 python ejercicio_pip_practica.py
@@ -709,6 +743,7 @@ python verificar_modulo.py
 ```
 
 ### 📋 Ejercicios Disponibles
+
 1. **Análisis de ambiente actual** - Inspeccionar paquetes y configuración
 2. **Requirements múltiples** - Crear estructura de archivos por entorno  
 3. **Conflictos de dependencias** - Simular y resolver problemas comunes
@@ -717,7 +752,9 @@ python verificar_modulo.py
 6. **Herramientas avanzadas** - Usar pip-tools y flujos modernos
 
 ### 🎯 Objetivos de Aprendizaje
+
 Al completar los ejercicios tendrás experiencia práctica en:
+
 - ✅ Gestión profesional de dependencias
 - ✅ Creación y distribución de paquetes
 - ✅ Resolución de conflictos complejos

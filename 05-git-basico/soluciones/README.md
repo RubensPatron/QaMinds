@@ -1,5 +1,9 @@
 # Soluciones del Módulo 05: Git básico
 
+📄 **Demo ejecutable** del flujo mínimo (init → add → commit → branch
+→ merge → log): [`git_workflow_solucion.sh`](git_workflow_solucion.sh).
+Correr con ``bash git_workflow_solucion.sh``.
+
 ## 🎯 Flujo mínimo a dominar
 
 ```bash
@@ -55,7 +59,7 @@ git push --force-with-lease          # push "seguro" tras rebase
 
 Conventional Commits:
 
-```
+```text
 feat(auth): agregar login con OAuth
 ^^^^ ^^^^   ^^^^^^^^^^^^^^^^^^^^^^^^^^
 type scope  descripción en imperativo

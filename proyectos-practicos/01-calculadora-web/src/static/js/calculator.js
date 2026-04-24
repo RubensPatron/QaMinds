@@ -398,7 +398,7 @@ class CalculatorApp {
         this.updateHistoryDisplay();
       }
     } catch (error) {
-      console.log('No se pudo cargar el historial:', error);
+      console.warn('No se pudo cargar el historial:', error);
     }
   }
 

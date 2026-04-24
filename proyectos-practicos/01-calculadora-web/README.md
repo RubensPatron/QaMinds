@@ -25,6 +25,7 @@ Este proyecto es una calculadora web completa que demuestra las mejores práctic
 ## 🎯 Características Principales
 
 ### 🧮 Funcionalidades de Calculadora
+
 - ➕ Operaciones básicas: suma, resta, multiplicación, división
 - 🔢 Operaciones avanzadas: potencias, raíz cuadrada, porcentajes
 - 📱 Interfaz responsiva y amigable
@@ -32,6 +33,7 @@ Este proyecto es una calculadora web completa que demuestra las mejores práctic
 - 📝 Historial de operaciones con exportación
 
 ### 🔧 Características Técnicas
+
 - 🌐 API REST documentada con OpenAPI
 - 🔒 Validación y manejo de errores robusto
 - 💾 Persistencia de sesiones
@@ -40,6 +42,7 @@ Este proyecto es una calculadora web completa que demuestra las mejores práctic
 - 🏗️ Arquitectura modular y escalable
 
 ### 🧪 Testing y Calidad
+
 - ✅ Tests unitarios con pytest
 - 🎭 Tests de integración con Selenium
 - 📝 BDD con Behave y Gherkin
@@ -52,7 +55,7 @@ Este proyecto es una calculadora web completa que demuestra las mejores práctic
 ### 📋 Prerrequisitos
 
 ```bash
-# Python 3.9 o superior
+# Python 3.12 o superior
 python --version
 
 # Git
@@ -65,36 +68,42 @@ docker --version
 ### 🛠️ Instalación Local
 
 1. **Clonar el repositorio**
+
    ```bash
    git clone <repository-url>
    cd calculadora-web
    ```
 
 2. **Crear entorno virtual**
+
    ```bash
    python -m venv venv
    source venv/bin/activate  # En Windows: venv\Scripts\activate
    ```
 
 3. **Instalar dependencias**
+
    ```bash
    pip install -r requirements.txt
    ```
 
 4. **Configurar variables de entorno**
+
    ```bash
    cp .env.example .env
    # Editar .env con tus configuraciones
    ```
 
 5. **Ejecutar la aplicación**
+
    ```bash
    cd src
    python app.py
    ```
 
 6. **Abrir en navegador**
-   ```
+
+   ```text
    http://localhost:5000
    ```
 
@@ -113,7 +122,7 @@ docker-compose --profile testing up tests
 
 ## 📁 Estructura del Proyecto
 
-```
+```text
 calculadora-web/
 ├── src/                          # Código fuente principal
 │   ├── app.py                    # Aplicación Flask principal
@@ -144,7 +153,8 @@ calculadora-web/
 ├── Dockerfile                   # Multi-stage Docker build
 ├── docker-compose.yml           # Orquestación de servicios
 ├── pytest.ini                  # Configuración pytest
-├── requirements.txt             # Dependencias Python
+├── requirements.in              # Deps directas (humano, edita aqui)
+├── requirements.txt             # Lockfile generado por pip-compile
 ├── .env.example                 # Variables de entorno ejemplo
 └── README.md                    # Este archivo
 ```
@@ -439,6 +449,7 @@ NEW_RELIC_LICENSE_KEY=your-key
 ### ❓ Problemas Comunes
 
 **Error: Puerto 5000 ocupado**
+
 ```bash
 # Encontrar proceso usando el puerto
 lsof -ti:5000
@@ -447,6 +458,7 @@ kill -9 $(lsof -ti:5000)
 ```
 
 **Error: Selenium no encuentra ChromeDriver**
+
 ```bash
 # Instalar webdriver-manager
 pip install webdriver-manager
@@ -454,6 +466,7 @@ pip install webdriver-manager
 ```
 
 **Error: Tests BDD fallan**
+
 ```bash
 # Asegúrate de que la aplicación esté corriendo
 python src/app.py &

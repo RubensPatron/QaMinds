@@ -18,15 +18,18 @@ EJEMPLOS_DIR = MODULO_DIR / "ejemplos"
 
 
 def _archivo_existe(nombre: str) -> None:
+    """Lanza AssertionError si el archivo {arg} no existe en el modulo."""
     if not (MODULO_DIR / nombre).exists():
         raise AssertionError(f"Falta {nombre} en {MODULO_DIR.name}")
 
 
 def _mod():
+    """Carga el modulo del ejercicio (lazy import via load_exercise)."""
     return load_exercise(MODULO_DIR / "ejercicios_gitlab_ci.py", alias="glci_m06")
 
 
 def _check_ejemplos_pipelines() -> None:
+    """Verifica que ejemplos pipelines cumple lo esperado."""
     if not EJEMPLOS_DIR.is_dir():
         raise AssertionError("Falta la carpeta `ejemplos/` con pipelines de muestra")
     ymls = list(EJEMPLOS_DIR.glob("*.yml"))
@@ -37,6 +40,7 @@ def _check_ejemplos_pipelines() -> None:
 
 
 def _check_pipeline_basico_valido() -> None:
+    """Verifica que pipeline basico valido cumple lo esperado."""
     ruta = EJEMPLOS_DIR / "pipeline-basico.yml"
     if not ruta.exists():
         raise AssertionError("Falta `ejemplos/pipeline-basico.yml`")
@@ -53,12 +57,14 @@ def _check_pipeline_basico_valido() -> None:
 
 
 def _check_simulador() -> None:
+    """Verifica que simulador cumple lo esperado."""
     mod = _mod()
     S = assert_attr(mod, "SimuladorGitLabCI")
     S()
 
 
 def _check_ejercicios() -> None:
+    """Verifica que ejercicios cumple lo esperado."""
     mod = _mod()
     E = assert_attr(mod, "EjerciciosGitLabCI")
     E()

@@ -32,7 +32,9 @@ def find_project_root():
     """Busca el directorio raíz del proyecto (donde está venv)"""
     current = Path.cwd()
     while current != current.parent:
-        if (current / "venv").exists() and (current / "setup_inicial.py").exists():
+        if (current / "venv").exists() and (
+            current / "scripts/setup_inicial.py"
+        ).exists():
             return current
         current = current.parent
     return None
@@ -75,7 +77,7 @@ def main():
         print_colored("❌ No se encontró ambiente virtual", "red")
         print_colored("🛠️  Ejecuta el setup inicial:", "yellow")
         print_colored(f"   cd {project_root}", "blue")
-        print_colored("   python setup_inicial.py", "blue")
+        print_colored("   python scripts/setup_inicial.py", "blue")
 
 
 if __name__ == "__main__":

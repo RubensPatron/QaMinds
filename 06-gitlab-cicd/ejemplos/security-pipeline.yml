@@ -39,7 +39,7 @@ validate-code:
 lint-security:
   stage: validate
   before_script:
-    - pip install bandit safety pylint
+    - pip install bandit pip-audit pylint
   script:
     - echo "Running security-focused linting..."
     - bandit -r src/ -f txt || true
@@ -101,17 +101,22 @@ bandit-security-scan:
       junit: bandit-report.json
   allow_failure: true
 
-safety-check:
+pip-audit-check:
   stage: security-scan
+  # Nota didáctica: `safety` original de PyUp requiere cuenta paga desde
+  # 2024. Usamos `pip-audit` (PyPA, Python Vulnerability DB + OSV) como
+  # reemplazo gratuito y open source.
   before_script:
-    - pip install safety
+    - pip install pip-audit
   script:
     - echo "Checking for known security vulnerabilities..."
-    - safety check --json --output safety-report.json
-    - safety check
+    - pip-audit --format=json --output=pip-audit-report.json
+    - pip-audit
   artifacts:
     paths:
-      - safety-report.json
+      - pip-audit-report.json
+    reports:
+      dependency_scanning: pip-audit-report.json
   allow_failure: true
 
 # Stage: Quality Checks
@@ -304,7 +309,7 @@ quality-gate:
   dependencies:
     - unit-tests-coverage
     - bandit-security-scan
-    - safety-check
+    - pip-audit-check
 
 # Security report aggregation
 security-report:

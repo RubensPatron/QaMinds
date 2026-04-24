@@ -13,6 +13,15 @@ variables:
   DOCKER_DRIVER: overlay2
   DOCKER_TLS_CERTDIR: "/certs"
   SECURE_LOG_LEVEL: info
+  # ---- UTF-8 everywhere ----
+  # PYTHONUTF8=1 activa el Python UTF-8 Mode (PEP 540): fuerza que
+  # open(), stdin/stdout/stderr y el filesystem usen UTF-8 sin importar
+  # el locale del runner. PYTHONIOENCODING es respaldo para versiones
+  # previas y para subprocesos que no hereden PYTHONUTF8.
+  PYTHONUTF8: "1"
+  PYTHONIOENCODING: "utf-8"
+  LANG: "C.UTF-8"
+  LC_ALL: "C.UTF-8"
 
 # Cache para optimizar builds
 cache:
@@ -66,7 +75,7 @@ validate:structure:
     - pip install --upgrade pip
   script:
     - echo "Validando estructura del curso..."
-    - python validate_course.py --validate-only
+    - python scripts/validate_course.py --validate-only
     # Verificar que todos los módulos tienen archivos requeridos
     - |
       for module in 01-python-basico 02-ambientes-virtuales 02.5-pre-commit-y-linting 03-pip-y-paquetes 04-behave-bdd 05-git-basico 06-gitlab-cicd 07-appium-mobile-testing 08-android-studio; do
@@ -88,6 +97,43 @@ validate:structure:
     expire_in: 1 week
 
 # ===============================================
+# #7: Verificacion de lockfiles (pip-tools)
+# ===============================================
+# Los proyectos 01 y 02 mantienen requirements.in (humano) ->
+# requirements.txt (lockfile generado por pip-compile). Este job
+# falla si alguien edito el .in pero no regenero el .txt.
+# Asi protegemos la reproducibilidad del entorno.
+validate:lockfiles:
+  stage: validate
+  image: python:3.14-slim
+  before_script:
+    - pip install --quiet pip-tools
+  script:
+    - python scripts/lock_requirements.py --check
+  rules:
+    # Solo corre si alguien toco un .in o el script de lock.
+    - changes:
+        - "**/requirements*.in"
+        - "scripts/lock_requirements.py"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+# ===============================================
+# #21: Validacion de configuracion de Renovate
+# ===============================================
+# Renovate (bot de actualizacion automatica de deps) lee renovate.json.
+# Si la config tiene un typo o un schema invalido, los MRs de upgrade
+# se rompen silenciosamente. Este job lo atrapa antes del merge.
+validate:renovate:
+  stage: validate
+  image: node:20-alpine
+  script:
+    - npx --yes --package=renovate -- renovate-config-validator
+  rules:
+    - changes:
+        - "renovate.json"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+# ===============================================
 # STAGE: LINT - Calidad de código
 # ===============================================
 
@@ -97,7 +143,8 @@ lint:python:
     - python -m venv venv
     - source venv/bin/activate
     - pip install --upgrade pip
-    - pip install "black==23.9.1" "flake8==7.1.1" "isort==5.13.2" "pylint==3.3.1" "bandit==1.7.10" safety
+    # bandit>=1.8 es necesario para Python 3.12+ (removio ast.Num)
+    - pip install "black==23.9.1" "flake8==7.1.1" "isort==5.13.2" "pylint==3.3.1" "bandit>=1.8.0,<2" "interrogate>=1.7.0"
   script:
     - echo "[PYTHON] Linting Python..."
 
@@ -130,6 +177,10 @@ lint:python:
     - echo "Análisis con Pylint..."
     - pylint --rcfile=.pylintrc --score=no --output-format=text --recursive=y . > pylint-report.txt || echo "Pylint analysis completed"
 
+    # #15: cobertura de docstrings. Threshold definido en pyproject.toml.
+    - echo "Verificando docstrings con interrogate..."
+    - interrogate --config pyproject.toml 0?-*/ scripts/ evaluador/
+
   artifacts:
     paths:
       - flake8-report.txt
@@ -141,16 +192,17 @@ lint:javascript:
   stage: lint
   image: node:$NODE_VERSION-slim
   before_script:
-    # ESLint v9+ requiere flat config (eslint.config.js); el repo usa el
-    # formato legacy .eslintrc.js, asi que fijamos la ultima 8.x LTS.
-    - npm install -g eslint@8.57.1
+    # #8: migracion completa a ESLint flat config (eslint.config.mjs).
+    # Instalamos las devDependencies del repo (eslint 9.x + @eslint/js
+    # + globals) en lugar de fijar global a v8. ``npm ci`` es mas
+    # rapido y reproducible que ``npm install`` cuando hay lockfile.
+    - npm ci --no-audit --no-fund || npm install --no-audit --no-fund
   script:
     - echo "[JS] Linting JavaScript..."
-    - eslint --version
-    # .eslintrc.js del repo ya tiene las ignorePatterns (node_modules,
-    # venv, dist, build, htmlcov, *.min.js). Pasamos los archivos con
-    # globbing y dejamos que ESLint aplique la config.
-    - eslint "**/*.js" --ignore-pattern "node_modules/**" --ignore-pattern "**/venv/**" --ignore-pattern "**/htmlcov/**"
+    - npx eslint --version
+    # Con flat config los ignores viven en eslint.config.mjs; basta
+    # con pasar el directorio raiz.
+    - npx eslint . --max-warnings=0
   rules:
     - exists:
         - "**/*.js"
@@ -162,16 +214,8 @@ lint:markdown:
     - npm install -g markdownlint-cli2
   script:
     - echo "[MD] Linting Markdown..."
-    - |
-      # Crear configuración markdownlint
-      cat > .markdownlint.json << 'EOF'
-      {
-        "MD013": {"line_length": 120},
-        "MD033": false,
-        "MD041": false
-      }
-      EOF
-    - markdownlint-cli2 "**/*.md" "!node_modules/**" || echo "Markdown linting completed"
+    # Usa .markdownlint.json commiteado en el repo (no se regenera en CI)
+    - markdownlint-cli2 "**/*.md" "#node_modules" "#venv" "#**/venv" "#**/htmlcov" "#.mypy_cache" "#.pytest_cache"
   rules:
     - exists:
         - "**/*.md"
@@ -187,6 +231,13 @@ test:unit:
       - PROJECT:
           - "proyectos-practicos/01-calculadora-web"
           - "proyectos-practicos/02-task-manager"
+  # #10: cache separado por proyecto para que el lockfile de uno no
+  # invalide/contamine el venv del otro cuando corren en paralelo.
+  cache:
+    key: "$PROJECT"
+    paths:
+      - .cache/pip
+      - venv/
   before_script:
     - python -m venv venv
     - source venv/bin/activate
@@ -259,6 +310,65 @@ test:evaluador:
     reports:
       junit: tests/junit-evaluador.xml
 
+# ===============================================
+# #18: Coverage agregado global
+# ===============================================
+# Combina los coverage.xml de cada proyecto y aplica un threshold
+# global. Requiere que test:unit haya corrido antes (necesita los
+# artifacts con los reportes XML por proyecto).
+test:coverage-combined:
+  stage: test
+  needs:
+    - job: "test:unit"
+      artifacts: true
+  before_script:
+    - python -m venv venv
+    - source venv/bin/activate
+    - pip install --upgrade pip
+    - pip install coverage
+  script:
+    - echo "[COV] Combinando coverage de los proyectos..."
+    # Cada proyecto genera su propio coverage.xml (cobertura); no hay
+    # .coverage binario disponible en CI para `coverage combine`. En
+    # lugar de eso, parseamos los XMLs y calculamos un promedio
+    # ponderado por numero de lines-valid, que es equivalente a combinar.
+    - |
+      python - <<'PY'
+      import sys, xml.etree.ElementTree as ET
+      from pathlib import Path
+
+      THRESHOLD = 75.0  # fail-under global
+      xmls = sorted(Path('.').glob('proyectos-practicos/*/coverage.xml'))
+      if not xmls:
+          print("No se encontro ningun coverage.xml")
+          sys.exit(1)
+
+      total_hits = 0
+      total_lines = 0
+      print(f"{'proyecto':<45}{'linea cov.':>12}{'total':>10}{'%':>8}")
+      print("-" * 75)
+      for x in xmls:
+          root = ET.parse(x).getroot()
+          hits = int(root.get('lines-covered', 0))
+          valid = int(root.get('lines-valid', 0))
+          pct = (hits / valid * 100) if valid else 0.0
+          total_hits += hits
+          total_lines += valid
+          print(f"{str(x.parent):<45}{hits:>12}{valid:>10}{pct:>7.2f}%")
+      print("-" * 75)
+      global_pct = (total_hits / total_lines * 100) if total_lines else 0.0
+      print(f"{'GLOBAL':<45}{total_hits:>12}{total_lines:>10}{global_pct:>7.2f}%")
+      print()
+      if global_pct < THRESHOLD:
+          print(f"[FAIL] {global_pct:.2f}% < threshold {THRESHOLD}%")
+          sys.exit(1)
+      print(f"[OK] {global_pct:.2f}% >= threshold {THRESHOLD}%")
+      PY
+  coverage: '/^GLOBAL.*\s+([0-9.]+)%/'
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
 test:modules:
   stage: test
   needs: ["test:evaluador"]
@@ -266,9 +376,14 @@ test:modules:
     - python -m venv venv
     - source venv/bin/activate
     - pip install --upgrade pip
+    # Dependencias minimas para que los checks.py de cada modulo puedan
+    # importar los ejercicios del estudiante (Faker para data-driven en 04).
+    - pip install "faker>=20.0.0" "behave>=1.2.6" "flask>=3.1.3" "requests>=2.33.0"
   script:
     - echo "[MODULE] Evaluando modulos con python -m evaluador..."
-    # El paquete `evaluador/` solo usa stdlib: no requiere instalar nada.
+    # El paquete `evaluador/` solo usa stdlib, pero los checks.py de
+    # algunos modulos importan archivos del estudiante que requieren
+    # dependencias concretas (faker, behave, flask, requests).
     - python -m evaluador --json --strict
   after_script:
     - source venv/bin/activate 2>/dev/null || true
@@ -291,17 +406,15 @@ security:dependency-scan:
   stage: security
   image: python:3.12-slim
   before_script:
-    - pip install safety pip-audit
+    - pip install pip-audit
   script:
     - echo "[SEARCH] Escaneando dependencias por vulnerabilidades..."
-    - safety check --json --output safety-report.json || echo "Safety scan completed"
     - pip-audit --format=json --output=pip-audit-report.json || echo "Pip-audit scan completed"
     - pip-audit --format=cyclonedx --output=sbom.json || echo "SBOM generated"
   artifacts:
     reports:
       dependency_scanning: pip-audit-report.json
     paths:
-      - safety-report.json
       - sbom.json
     expire_in: 1 week
   allow_failure: true
@@ -339,22 +452,9 @@ security:bandit:
     expire_in: 1 week
   allow_failure: true
 
-security:safety:
-  stage: security
-  before_script:
-    - python -m venv venv
-    - source venv/bin/activate
-    - pip install safety
-  script:
-    - echo "[PROTECT] Verificando vulnerabilidades en dependencias..."
-    - safety check --json --output safety-report.json || echo "Safety check completed"
-    - safety check || echo "Safety check text report generated"
-  artifacts:
-    paths:
-      - safety-report.json
-    when: always
-    expire_in: 1 week
-  allow_failure: true
+# Nota: `safety` fue removido (requiere cuenta paga desde 2024); `pip-audit`
+# cubre el mismo caso de uso usando la Python Vulnerability Database (PyPI
+# Advisory DB + OSV) y es el scanner recomendado por PyPA.
 
 # ===============================================
 # STAGE: BUILD - Construcción de artefactos
@@ -470,7 +570,10 @@ integration:modules:
   stage: integration
   parallel:
     matrix:
-      - PYTHON_VERSION: ["3.12", "3.13"]
+      # #17: Python 3.14 agregado (GA 2025-10). Se marca allow_failure: true
+      # implicitamente mediante el job-level ya que algunas deps como faker
+      # pueden no tener wheels aun.
+      - PYTHON_VERSION: ["3.12", "3.13", "3.14"]
   image: python:$PYTHON_VERSION-slim
   before_script:
     - python -m venv venv
@@ -534,11 +637,11 @@ integration:end-to-end:
     - |
       # Simular flujo completo de estudiante
       echo "Simulando setup inicial de estudiante..."
-      python setup_inicial.py --test-mode || echo "Setup inicial completado"
+      python scripts/setup_inicial.py --test-mode || echo "Setup inicial completado"
 
       # Test de cada módulo secuencialmente
       echo "Probando secuencia de módulos..."
-      python validate_course.py --validate-only
+      python scripts/validate_course.py --validate-only
 
       # Test de scripts principales
       echo "Verificando scripts principales..."
@@ -546,7 +649,7 @@ integration:end-to-end:
       import subprocess
       import sys
 
-      scripts = ['setup_inicial.py', 'validate_course.py', 'init_module.py']
+      scripts = ['scripts/setup_inicial.py', 'scripts/validate_course.py', 'scripts/init_module.py']
       for script in scripts:
           try:
               result = subprocess.run([sys.executable, script, '--help'],
@@ -560,6 +663,51 @@ integration:end-to-end:
     expire_in: 1 week
     paths:
       - "*.log"
+  allow_failure: true
+
+# ===============================================
+# #16: Tests de integracion con Testcontainers
+# ===============================================
+# Levanta la imagen Docker real del proyecto 02-task-manager y corre
+# los tests pytest marcados con @pytest.mark.integration. Esto valida
+# el contrato API <-> SDK movil contra un contenedor de produccion,
+# no contra Flask test_client.
+#
+# Requiere docker-in-docker como service. Si por algun motivo el DinD
+# no levanta (runner sin privileged mode, etc.) los tests se skipean
+# limpiamente porque ``shutil.which("docker")`` devuelve None.
+integration:testcontainers:
+  stage: integration
+  image: docker:24.0.5
+  services:
+    - docker:24.0.5-dind
+  variables:
+    # Testcontainers necesita saber donde esta el daemon DinD.
+    DOCKER_HOST: "tcp://docker:2375"
+    DOCKER_TLS_CERTDIR: ""
+    # Evita ryuk (cleanup container) porque a veces falla en DinD.
+    TESTCONTAINERS_RYUK_DISABLED: "true"
+  before_script:
+    - apk add --no-cache python3 py3-pip py3-virtualenv
+    - cd proyectos-practicos/02-task-manager
+    - python3 -m venv venv
+    - . venv/bin/activate
+    - pip install --upgrade pip
+    - pip install -r requirements.txt
+  script:
+    - echo "[INTEGRATION] Levantando contenedor real del Task Manager..."
+    - . venv/bin/activate
+    - python -m pytest tests/integration -v --no-cov --junitxml=integration-results.xml
+  artifacts:
+    when: always
+    expire_in: 1 week
+    reports:
+      junit: proyectos-practicos/02-task-manager/integration-results.xml
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes:
+        - proyectos-practicos/02-task-manager/**/*
   allow_failure: true
 
 # ===============================================
@@ -764,6 +912,14 @@ deploy:release-notes:
 # ===============================================
 # ENVIRONMENTS Y DEPLOYMENTS
 # ===============================================
+# #25: Los jobs de deploy abajo son PLANTILLAS. Las URLs example.com
+# no corresponden a infra real. Se dejan `when: never` para que no
+# aparezcan como pasos manuales en el pipeline (evita confusion sobre
+# un deploy que no existe). Cuando haya un entorno real:
+#   1) Actualizar `environment.url` con la URL verdadera.
+#   2) Reemplazar `rules:` para habilitar: por ejemplo, `when: manual`
+#      con `if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH`.
+#   3) Documentar las variables de CI necesarias (tokens, etc.).
 
 deploy:staging:
   stage: deploy
@@ -781,8 +937,8 @@ deploy:staging:
       echo "Environment: staging"
       echo "Version: $(cat package.json | grep version | cut -d: -f2 | tr -d '", ')"
   rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
-  when: manual
+    # #25: deshabilitado hasta que exista staging real.
+    - when: never
   allow_failure: false
 
 deploy:production:
@@ -795,15 +951,51 @@ deploy:production:
     - |
       # Deployment a producción con checks adicionales
       echo "Pre-deployment checks..."
-      python validate_course.py --validate-only
+      python scripts/validate_course.py --validate-only
 
       echo "Deployment a producción completado"
       echo "Version: $(date +%Y.%m.%d)-$(echo $CI_COMMIT_SHA | cut -c1-8)"
   rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
-    - if: $CI_COMMIT_TAG
-  when: manual
+    # #25: deshabilitado hasta que exista produccion real.
+    - when: never
   allow_failure: false
+
+# ===============================================
+# #20: Release con SBOM adjunto
+# ===============================================
+# Cuando se empuja un tag (p.ej. v2.1.0), toma el sbom.json generado
+# por security:dependency-scan y crea un Release en GitLab con el
+# SBOM como asset. Requiere la image release-cli.
+release:sbom:
+  stage: deploy
+  image: registry.gitlab.com/gitlab-org/release-cli:latest
+  needs:
+    - job: "security:dependency-scan"
+      artifacts: true
+  rules:
+    - if: $CI_COMMIT_TAG
+  script:
+    - echo "[RELEASE] Creando release $CI_COMMIT_TAG con SBOM..."
+    - |
+      if [ ! -f sbom.json ]; then
+        echo "[ERROR] sbom.json no encontrado - security:dependency-scan debio correr antes"
+        exit 1
+      fi
+  release:
+    tag_name: "$CI_COMMIT_TAG"
+    name: "Release $CI_COMMIT_TAG"
+    description: |
+      Release automatico del curso de Python.
+
+      Incluye el SBOM (Software Bill of Materials) en formato
+      CycloneDX generado por pip-audit.
+
+      Ver artefactos para el archivo sbom.json.
+    assets:
+      links:
+        - name: "SBOM (CycloneDX)"
+          url: "$CI_PROJECT_URL/-/jobs/$CI_JOB_ID/artifacts/file/sbom.json"
+          link_type: other
 
 # ===============================================
 # NOTIFICACIONES Y MONITOREO

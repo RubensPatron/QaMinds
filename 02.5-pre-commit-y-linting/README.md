@@ -4,13 +4,14 @@
 > **Progreso del Curso**: 2.5/8 módulos principales | 🎯 Herramientas de calidad profesional
 
 ## 📖 Objetivos del Módulo
+
 - ✅ Configurar pre-commit hooks para mantener calidad de código
 - ✅ Implementar linters automáticos (flake8, pylint, black)
 - ✅ Configurar formatters y validadores de código
 - ✅ Automatizar verificaciones antes de commits
 - ✅ Integrar herramientas de análisis estático
 
-## 🎯 ¿Qué son los Pre-commit Hooks?
+## 🎯 ¿Qué son los Pre-commit Hooks
 
 Los **pre-commit hooks** son scripts que se ejecutan automáticamente antes de cada commit, permitiendo:
 
@@ -23,6 +24,7 @@ Los **pre-commit hooks** son scripts que se ejecutan automáticamente antes de c
 ## 🛠️ Herramientas de Linting y Formateo
 
 ### 📏 Black - Formateo Automático
+
 ```python
 # Antes del formateo
 def mi_funcion( x,y ):
@@ -41,6 +43,7 @@ def mi_funcion(x, y):
 ```
 
 ### 🔍 Flake8 - Análisis de Estilo
+
 ```python
 # ❌ Errores que detecta Flake8
 import os, sys  # E401: multiple imports on one line
@@ -56,6 +59,7 @@ def foo():
 ```
 
 ### 🧹 isort - Ordenamiento de Imports
+
 ```python
 # ❌ Imports desordenados
 import requests
@@ -74,6 +78,7 @@ import requests
 ```
 
 ### 🔬 Pylint - Análisis Profundo
+
 ```python
 # Ejemplo de análisis de Pylint
 class MiClase:
@@ -113,6 +118,7 @@ pip install black flake8 isort pylint mypy
 ```
 
 ### 2. Archivo .pre-commit-config.yaml
+
 ```yaml
 repos:
   # Hooks básicos
@@ -156,6 +162,7 @@ repos:
 ```
 
 ### 3. Configuración de pyproject.toml
+
 ```toml
 [tool.black]
 line-length = 88
@@ -199,6 +206,7 @@ ignore_missing_imports = true
 ## 🚀 Flujo de Trabajo con Pre-commit
 
 ### Configuración Inicial
+
 ```bash
 # 1. Navegar al directorio del proyecto
 cd mi-proyecto
@@ -211,6 +219,7 @@ pre-commit run --all-files
 ```
 
 ### Uso Diario
+
 ```bash
 # Los hooks se ejecutan automáticamente al hacer commit
 git add .
@@ -221,6 +230,7 @@ git commit -m "Nuevo feature"
 ```
 
 ### Comandos Útiles
+
 ```bash
 # Ejecutar hooks manualmente
 pre-commit run
@@ -238,6 +248,7 @@ pre-commit uninstall
 ## 📊 Configuraciones Avanzadas
 
 ### Setup.cfg Completo
+
 ```ini
 [flake8]
 max-line-length = 88
@@ -277,40 +288,42 @@ warn_return_any = true
 ```
 
 ### Makefile para Automatización
+
 ```makefile
 .PHONY: lint format check install test
 
 install:
-	pip install -r requirements-dev.txt
-	pre-commit install
+ pip install -r requirements-dev.txt
+ pre-commit install
 
 lint:
-	flake8 src/ tests/
-	pylint src/ tests/
-	mypy src/
+ flake8 src/ tests/
+ pylint src/ tests/
+ mypy src/
 
 format:
-	black src/ tests/
-	isort src/ tests/
+ black src/ tests/
+ isort src/ tests/
 
 check:
-	pre-commit run --all-files
+ pre-commit run --all-files
 
 test:
-	pytest tests/ -v
+ pytest tests/ -v
 
 ci: install lint test
-	echo "✅ All checks passed!"
+ echo "✅ All checks passed!"
 
 clean:
-	find . -type f -name "*.pyc" -delete
-	find . -type d -name "__pycache__" -delete
-	find . -type d -name "*.egg-info" -exec rm -rf {} +
+ find . -type f -name "*.pyc" -delete
+ find . -type d -name "__pycache__" -delete
+ find . -type d -name "*.egg-info" -exec rm -rf {} +
 ```
 
 ## 🔧 Configuración por Tipo de Proyecto
 
 ### Proyecto Django
+
 ```yaml
 # .pre-commit-config.yaml para Django
 repos:
@@ -353,6 +366,7 @@ repos:
 ```
 
 ### Proyecto FastAPI/Flask
+
 ```yaml
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
@@ -384,11 +398,9 @@ repos:
       - id: bandit
         args: ["-r", "src/", "-f", "json", "-o", "bandit-report.json"]
 
-  # Security checks
-  - repo: https://github.com/PyCQA/safety
-    rev: 2.3.4
-    hooks:
-      - id: safety
+  # Nota: `safety` (PyUp) requiere cuenta paga desde 2024. El curso
+  # usa `pip-audit` (PyPA) que no tiene hook oficial de pre-commit;
+  # se corre en CI en lugar del pre-commit.
 ```
 
 ## 🧪 Testing de Configuración
@@ -448,6 +460,7 @@ def test_pre_commit_hooks_installed():
 ## ⚡ Integración con IDEs
 
 ### VS Code Settings
+
 ```json
 {
     "python.formatting.provider": "black",
@@ -465,6 +478,7 @@ def test_pre_commit_hooks_installed():
 ```
 
 ### PyCharm Configuration
+
 ```python
 # En PyCharm > Settings > Tools > External Tools
 # Configurar herramientas externas:
@@ -485,12 +499,14 @@ def test_pre_commit_hooks_installed():
 ### Problemas Comunes
 
 1. **Pre-commit muy lento**
+
 ```bash
 # Usar cache para acelerar
 export PRE_COMMIT_HOME=~/.cache/pre-commit
 ```
 
 2. **Conflictos entre herramientas**
+
 ```toml
 # En pyproject.toml, asegurar compatibilidad
 [tool.isort]
@@ -501,12 +517,14 @@ extend-ignore = ["E203"]  # Conflicto con black
 ```
 
 3. **Saltar hooks temporalmente**
+
 ```bash
 # Solo en emergencias
 git commit --no-verify -m "Emergency fix"
 ```
 
 4. **Hook específico falla**
+
 ```bash
 # Ver detalles del error
 pre-commit run flake8 --verbose
@@ -602,18 +620,21 @@ if __name__ == "__main__":
 ## 🎯 Ejercicios Prácticos
 
 ### Ejercicio 1: Configuración Básica
+
 1. Crear nuevo proyecto Python
 2. Instalar pre-commit y herramientas de linting
 3. Configurar .pre-commit-config.yaml básico
 4. Hacer commit y verificar que funciona
 
 ### Ejercicio 2: Configuración Avanzada
+
 1. Añadir mypy para type checking
 2. Configurar bandit para security checks
 3. Añadir pytest para ejecutar tests
 4. Personalizar configuraciones en pyproject.toml
 
 ### Ejercicio 3: Integración con CI/CD
+
 1. Configurar pre-commit en GitHub Actions
 2. Crear workflow que ejecute las mismas validaciones
 3. Configurar para que bloquee merges si falla
@@ -621,18 +642,21 @@ if __name__ == "__main__":
 ## 📚 Recursos Adicionales
 
 ### Documentación Oficial
+
 - [Pre-commit Documentation](https://pre-commit.com/)
 - [Black Documentation](https://black.readthedocs.io/)
 - [Flake8 Documentation](https://flake8.pycqa.org/)
 - [isort Documentation](https://pycqa.github.io/isort/)
 
 ### Herramientas Complementarias
+
 - **bandit**: Análisis de seguridad
-- **safety**: Verificación de vulnerabilidades en dependencias
+- **pip-audit**: Verificación de vulnerabilidades en dependencias (reemplaza a `safety`)
 - **mypy**: Type checking estático
 - **pytest-cov**: Cobertura de tests
 
 ### Configuraciones de Ejemplo
+
 - [Python Template with Pre-commit](https://github.com/template/python-precommit)
 - [Django Project Setup](https://github.com/template/django-precommit)
 
@@ -642,14 +666,16 @@ if __name__ == "__main__":
 
 La implementación de pre-commit hooks y herramientas de linting es **esencial** para mantener la calidad del código en cualquier proyecto Python profesional.
 
-### Beneficios Clave:
+### Beneficios Clave
+
 - ✅ **Código consistente** y bien formateado
 - 🚫 **Prevención de errores** antes del commit
 - 📈 **Mejora continua** de la calidad
 - 👥 **Estándares uniformes** en el equipo
 - ⚡ **Feedback inmediato** durante el desarrollo
 
-### Próximos Pasos:
+### Próximos Pasos
+
 1. Implementar la configuración en tus proyectos actuales
 2. Personalizar las reglas según las necesidades del proyecto
 3. Integrar con sistemas de CI/CD

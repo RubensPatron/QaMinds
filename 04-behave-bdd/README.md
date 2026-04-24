@@ -4,15 +4,17 @@
 > **Progreso del Curso**: 4/8 módulos principales | 🎯 Testing automatizado profesional
 
 ## 📖 Objetivos
+
 - ✅ Entender los principios de BDD (Behavior Driven Development)
 - ✅ Escribir pruebas en lenguaje natural con Gherkin
 - ✅ Implementar step definitions en Python con Behave
 - ✅ Crear suites completas de testing automatizado
 - ✅ Implementar data-driven testing con múltiples fuentes
 
-## 🎯 ¿Qué es BDD?
+## 🎯 ¿Qué es BDD
 
 **Behavior Driven Development** es una metodología que:
+
 - 🗣️ Describe comportamientos en **lenguaje natural**
 - 👥 Facilita **colaboración** entre técnicos y no-técnicos
 - 📋 Usa **ejemplos concretos** para definir funcionalidades
@@ -56,7 +58,8 @@ Feature: Login de usuario
 ## 🐍 Behave con Python
 
 ### Estructura de Proyecto
-```
+
+```text
 proyecto/
 ├── features/
 │   ├── login.feature
@@ -94,7 +97,7 @@ def step_veo_dashboard(context):
 
 ### Instalación
 
-✅ **Si ejecutaste `python setup_inicial.py`, Behave ya está instalado!**
+✅ **Si ejecutaste `python scripts/setup_inicial.py`, Behave ya está instalado!**
 
 **Para verificar tu configuración:**
 
@@ -108,6 +111,7 @@ selenium --version  # Para web testing
 ```
 
 ### Archivo environment.py
+
 ```python
 from selenium import webdriver
 import json
@@ -218,6 +222,7 @@ Feature: Validación de formularios
 ### 🗂️ Datos Externos - CSV y JSON
 
 #### Usando archivos CSV
+
 ```gherkin
 Feature: Procesamiento de usuarios
 
@@ -260,6 +265,7 @@ def step_crear_cuentas(context, cantidad):
 ```
 
 #### Usando archivos JSON
+
 ```gherkin
 Feature: API Testing con datos JSON
 
@@ -517,7 +523,7 @@ def step_credenciales_encriptadas(context):
 
 ### ✅ Organización de Datos
 
-```
+```text
 features/
 ├── data/
 │   ├── usuarios/
@@ -635,6 +641,7 @@ class DataDrivenReporter:
 ## 🚀 Ejemplo Completo: E-commerce Testing
 
 ### Feature con Data Driven Testing
+
 ```gherkin
 Feature: Sistema de E-commerce
   Como desarrollador
@@ -688,7 +695,8 @@ def after_scenario(context, scenario):
     """Cleanup después de cada escenario"""
     if hasattr(context, 'driver'):
         context.driver.quit()
-```
+
+```text
 
 ## 📋 Comandos Útiles
 
@@ -715,8 +723,11 @@ behave --show-undefined-steps
 ## 🎯 Ejercicios Prácticos
 
 ### 1. **Web Testing**: Testing de aplicación web con Selenium
+
 ### 2. **API Testing**: Testing de REST API
+
 ### 3. **Database Testing**: Validación de datos
+
 ### 4. **Mobile Testing**: Preparación para Appium
 
 ## 🏷️ Tags y Organización
@@ -733,6 +744,7 @@ Scenario: Nueva funcionalidad en desarrollo
 ```
 
 Ejecutar por tags:
+
 ```bash
 behave --tags=smoke           # Solo pruebas smoke
 behave --tags=regression      # Solo regression
@@ -743,11 +755,13 @@ behave --tags="smoke and not wip"  # Smoke pero NO wip
 ## 🎨 Reportes y Integración
 
 ### Formatos de Reporte
+
 - **HTML**: Reportes visuales
 - **JSON**: Para integración con CI/CD
 - **JUnit XML**: Para Jenkins/GitLab CI
 
 ### Integración CI/CD
+
 ```yaml
 # .gitlab-ci.yml
 test:
@@ -761,14 +775,16 @@ test:
 
 ## ⚠️ Buenas Prácticas
 
-### ✅ DO:
+### ✅ DO
+
 - Escribe escenarios **legibles** para no-técnicos
 - Usa **Background** para setup común
 - Organiza steps en **archivos separados** por funcionalidad
 - Usa **tags** para organizar ejecución
 - Implementa **Page Object Model** para UI testing
 
-### ❌ DON'T:
+### ❌ DON'T
+
 - No escribas escenarios **demasiado técnicos**
 - No uses **muchos pasos** en un escenario
 - No **dupliques** step definitions

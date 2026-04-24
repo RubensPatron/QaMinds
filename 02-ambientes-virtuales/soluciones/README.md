@@ -1,5 +1,10 @@
 # Soluciones del Módulo 02: Ambientes Virtuales
 
+📄 **Implementación de referencia**:
+[`gestor_ambientes_solucion.py`](gestor_ambientes_solucion.py) — versión pulida
+de ``ambientes_practica.py`` con type hints, separación I/O ↔ lógica y
+``subprocess.run(check=True)``.
+
 Este módulo es **principalmente procedimental** (comandos shell), así
 que no hay tanto código que "resolver" como flujo que dominar.
 
@@ -8,9 +13,9 @@ que no hay tanto código que "resolver" como flujo que dominar.
 - [ ] Identificar dónde está `python` y `pip` en tu sistema
 - [ ] Crear un venv: `python -m venv venv`
 - [ ] Activarlo:
-  - Bash/WSL: `source venv/bin/activate`
-  - PowerShell: `.\venv\Scripts\Activate.ps1`
-  - cmd: `venv\Scripts\activate.bat`
+    - Bash/WSL: `source venv/bin/activate`
+    - PowerShell: `.\venv\Scripts\Activate.ps1`
+    - cmd: `venv\Scripts\activate.bat`
 - [ ] Verificar que `which python` (o `where python`) apunta al venv
 - [ ] Instalar un paquete y congelar: `pip install requests && pip freeze > requirements.txt`
 - [ ] Desactivar: `deactivate`

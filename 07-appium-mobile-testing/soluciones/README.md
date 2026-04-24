@@ -1,5 +1,10 @@
 # Soluciones del Módulo 07: Appium + Mobile Testing
 
+📄 **Test de referencia ejecutable con pytest**:
+[`test_appium_solucion.py`](test_appium_solucion.py) — 3 tests básicos
+(app abierta, elemento raíz, screenshot) con fixture que hace
+``pytest.skip`` si Appium no está disponible.
+
 ## 🎯 Checklist de preparación
 
 - [ ] Node.js ≥ 18 instalado (`node -v`)

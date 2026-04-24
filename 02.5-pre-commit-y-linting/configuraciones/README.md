@@ -5,7 +5,9 @@ Este directorio contiene archivos de configuración profesionales para las princ
 ## 📁 Archivos de Configuración
 
 ### `.pre-commit-config.yaml`
+
 Configuración de **pre-commit hooks** que se ejecutan automáticamente antes de cada commit:
+
 - **Black**: Formateador de código automático
 - **isort**: Organizador de imports
 - **Flake8**: Linter de estilo y errores
@@ -14,6 +16,7 @@ Configuración de **pre-commit hooks** que se ejecutan automáticamente antes de
 - **Pylint**: Análisis estático avanzado
 
 **Uso:**
+
 ```bash
 # Instalar pre-commit
 pip install pre-commit
@@ -30,7 +33,9 @@ pre-commit run --all-files
 ```
 
 ### `pyproject.toml`
+
 Configuración moderna en formato TOML que incluye:
+
 - **Metadatos del proyecto** (build-system, dependencies)
 - **Configuración de Black** (formato de código)
 - **Configuración de isort** (organización de imports)
@@ -38,6 +43,7 @@ Configuración moderna en formato TOML que incluye:
 - **Configuración de Coverage** (cobertura de tests)
 
 **Uso:**
+
 ```bash
 # Copiar a la raíz del proyecto
 cp pyproject.toml /ruta/proyecto/
@@ -49,13 +55,16 @@ bandit -r .
 ```
 
 ### `.flake8`
+
 Configuración detallada de **Flake8** con:
+
 - Compatibilidad con Black (longitud de línea 88)
 - Reglas de complejidad ciclomática
 - Excepciones por tipo de archivo
 - Configuración de plugins adicionales
 
 **Uso:**
+
 ```bash
 # Copiar al directorio del proyecto
 cp .flake8 /ruta/proyecto/
@@ -65,13 +74,16 @@ flake8 .
 ```
 
 ### `mypy.ini`
+
 Configuración estricta de **MyPy** que incluye:
+
 - Análisis de tipos estático estricto
 - Configuraciones específicas por módulo
 - Soporte para librerías externas comunes
 - Configuración para tests y archivos especiales
 
 **Uso:**
+
 ```bash
 # Copiar al directorio del proyecto
 cp mypy.ini /ruta/proyecto/
@@ -81,13 +93,16 @@ mypy .
 ```
 
 ### `pylintrc`
+
 Configuración completa de **Pylint** con:
+
 - Convenciones de nombres snake_case/PascalCase
 - Límites de complejidad moderados
 - Plugins adicionales habilitados
 - Configuración para diferentes tipos de archivos
 
 **Uso:**
+
 ```bash
 # Copiar al directorio del proyecto
 cp pylintrc /ruta/proyecto/
@@ -140,6 +155,7 @@ Estos archivos están diseñados para ser un punto de partida sólido. Puedes pe
 ## ✅ Compatibilidad
 
 Todas las configuraciones están diseñadas para ser compatibles entre sí:
+
 - **Black + Flake8**: Sin conflictos de formato
 - **Black + isort**: Importes organizados correctamente
 - **MyPy + Pylint**: Sin duplicación de verificaciones
@@ -147,7 +163,8 @@ Todas las configuraciones están diseñadas para ser compatibles entre sí:
 
 ¡Estas configuraciones te ayudarán a mantener un código Python profesional y de alta calidad! 🐍✨
 extend-ignore = ["E203", "W503"]
-```
+
+```text
 
 ### `setup.cfg` - Configuración Alternativa
 ```ini

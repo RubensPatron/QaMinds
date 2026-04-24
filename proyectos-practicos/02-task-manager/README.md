@@ -6,17 +6,21 @@
 ## 🎯 Objetivo
 
 Desarrollar una aplicación móvil completa de gestión de tareas que integre:
+
 - **Backend API REST** con Python (Flask) — ✅ Implementado
 - **Testing unitario** con pytest (58 tests, 76% cobertura) — ✅ Implementado
 - **Testing BDD** con Behave — ✅ Features implementadas
 - **Pipeline CI/CD** GitLab — ✅ Configurado
 - **Contenedorización** con Docker — ✅ Implementado
-- **Aplicación Android nativa** — 📋 Planificado
-- **Testing automatizado móvil** con Appium — 📋 Planificado
+- **SDK Python para la app móvil** (`mobile/client/`) — ✅ Implementado
+- **Page Objects estilo Appium** (`mobile/app/`) — ✅ Implementado
+- **Driver simulado para CI sin Android** (`FakeAppiumDriver`) — ✅ Implementado
+- **Testing automatizado móvil** con Behave + page objects — ✅ Implementado
+- **Aplicación Android nativa** (APK build) — 📋 Planificado (requiere Android Studio, ver módulo 08)
 
 ## 🏗️ Arquitectura
 
-```
+```text
 Task Manager Mobile
 ├── Backend API (Python Flask)
 │   ├── CRUD de tareas
@@ -37,6 +41,7 @@ Task Manager Mobile
 ## 📋 Funcionalidades
 
 ### Backend API
+
 - ✅ **CRUD Completo**: Crear, leer, actualizar y eliminar tareas
 - ✅ **Categorías**: Organizar tareas por categorías personalizables
 - ✅ **Prioridades**: Niveles de prioridad (Alta, Media, Baja)
@@ -45,6 +50,7 @@ Task Manager Mobile
 - ✅ **API REST**: Endpoints JSON para integración móvil
 
 ### Mobile App
+
 - 📱 **Lista de Tareas**: Vista principal con todas las tareas
 - 📱 **Crear Tarea**: Formulario con categoría, prioridad, descripción
 - 📱 **Editar Tarea**: Modificar tareas existentes
@@ -53,6 +59,7 @@ Task Manager Mobile
 - 📱 **Sincronización**: Conecta con backend API
 
 ### Testing
+
 - 🧪 **API Testing**: Validación completa de endpoints
 - 🧪 **Mobile Testing**: Automatización UI con Appium
 - 🧪 **BDD Testing**: Scenarios en Gherkin
@@ -61,6 +68,7 @@ Task Manager Mobile
 ## 🚀 Quick Start
 
 ### 1. Setup del Proyecto
+
 ```bash
 # Clonar y navegar
 cd proyectos-practicos/02-task-manager
@@ -74,6 +82,7 @@ pip install -r requirements.txt
 ```
 
 ### 2. Ejecutar Backend
+
 ```bash
 # Inicializar base de datos (opcional, con datos de ejemplo)
 python backend/init_db.py
@@ -86,6 +95,7 @@ python app.py
 ```
 
 ### 3. Ejecutar Tests
+
 ```bash
 # Unit tests (pytest) con cobertura
 python -m pytest tests/api/ -v
@@ -95,11 +105,13 @@ behave features/api/
 ```
 
 ### 4. Docker (opcional)
+
 ```bash
 docker-compose up --build api
 ```
 
 ### 5. Verificación del Proyecto
+
 ```bash
 python verify_project.py
 ```
@@ -127,9 +139,9 @@ python verify_project.py
 
 - **Tests unitarios**: 58/58 ✅ (pytest + pytest-flask)
 - **Cobertura**: 76.65% (umbral mínimo: 75%)
-  - `backend/models.py` — 95%
-  - `backend/routes.py` — 93%
-  - `backend/utils.py` — 50% (rutas no críticas omitidas)
+    - `backend/models.py` — 95%
+    - `backend/routes.py` — 93%
+    - `backend/utils.py` — 50% (rutas no críticas omitidas)
 - **Linting**: black (line-length=88) + isort + flake8 (sin errores)
 - **BDD**: 2 feature files (tasks + categories) con stubs de steps
 - **Python**: Compatible con 3.9 – 3.14 (SQLAlchemy 2.0.35+)
@@ -139,41 +151,48 @@ python verify_project.py
 Este proyecto integra conocimientos de múltiples módulos del curso:
 
 ### Módulo 1: Python Básico
+
 - ✅ **POO**: Clases Task, Category, Priority
 - ✅ **Manejo de archivos**: Configuración y logs
 - ✅ **Funciones**: Validadores y utilidades
 - ✅ **Excepciones**: Manejo de errores API
 
 ### Módulo 2-3: Ambientes y Paquetes
+
 - ✅ **Virtual Environment**: Ambiente aislado
 - ✅ **Requirements.txt**: Gestión de dependencias
 - ✅ **Flask**: Framework web para API
 - ✅ **SQLAlchemy**: ORM para base de datos
 
 ### Módulo 4: Behave BDD
+
 - ✅ **Feature files**: Scenarios de API y móvil
 - ✅ **Step definitions**: Implementación de pasos
 - ✅ **Data-driven testing**: Múltiples datasets
 - ✅ **Reporting**: Reportes HTML automáticos
 
 ### Módulo 5: Git Básico
+
 - ✅ **Version control**: Historial completo del proyecto
 - ✅ **Branching**: Features y bugfixes
 - ✅ **Colaboración**: Merge requests y code review
 
 ### Módulo 6: GitLab CI/CD
+
 - ✅ **Pipeline automatizado**: Build, test, deploy
 - ✅ **Multi-environment**: Dev, staging, prod
 - ✅ **Quality gates**: Coverage y linting
 - ✅ **Docker**: Containerización completa
 
 ### Módulo 7: Appium Mobile Testing
+
 - ✅ **Mobile automation**: Testing de app Android
 - ✅ **Page Object Model**: Estructura de testing
 - ✅ **Gestos móviles**: Tap, swipe, scroll
 - ✅ **Sincronización**: Wait strategies
 
 ### Módulo 8: Android Studio
+
 - ✅ **Emulador**: Testing environment setup
 - ✅ **APK deployment**: Instalación automatizada
 - ✅ **Debug**: Troubleshooting móvil
@@ -208,7 +227,7 @@ Al completar este proyecto, habrás demostrado competencia en:
 
 ## 📂 Estructura del Proyecto
 
-```
+```text
 02-task-manager/
 ├── backend/                    # API Python Flask
 │   ├── app.py                 # Flask application
@@ -258,6 +277,7 @@ Al completar este proyecto, habrás demostrado competencia en:
 ## 🔄 Workflow de Desarrollo
 
 1. **Desarrollo Backend**
+
    ```bash
    # Implementar endpoints API
    cd backend/
@@ -268,6 +288,7 @@ Al completar este proyecto, habrás demostrado competencia en:
    ```
 
 2. **Testing API**
+
    ```bash
    # Unit tests
    pytest tests/api/ -v
@@ -277,6 +298,7 @@ Al completar este proyecto, habrás demostrado competencia en:
    ```
 
 3. **Integration Mobile**
+
    ```bash
    # Install APK en emulador
    adb install mobile/TaskManagerApp.apk
@@ -286,6 +308,7 @@ Al completar este proyecto, habrás demostrado competencia en:
    ```
 
 4. **Mobile Testing**
+
    ```bash
    # Ejecutar Appium tests
    behave features/mobile/
@@ -295,6 +318,7 @@ Al completar este proyecto, habrás demostrado competencia en:
    ```
 
 5. **CI/CD Pipeline**
+
    ```bash
    # Commit cambios
    git add . && git commit -m "feat: implement task CRUD API"
@@ -313,6 +337,7 @@ Al completar este proyecto, habrás demostrado competencia en:
 ## 🤝 Contribución
 
 Este proyecto sigue las mejores prácticas del curso:
+
 - ✅ Conventional Commits
 - ✅ Pre-commit hooks
 - ✅ Code review process
@@ -322,6 +347,7 @@ Este proyecto sigue las mejores prácticas del curso:
 ## 📈 Próximos Pasos
 
 Tras completar este proyecto:
+
 1. Expandir con notificaciones push
 2. Implementar sincronización offline
 3. Agregar métricas y analytics

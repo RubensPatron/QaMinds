@@ -1,21 +1,21 @@
 repos:
   # Black - Formateo automático de código Python
   - repo: https://github.com/psf/black
-    rev: 23.7.0
+    rev: 26.3.1
     hooks:
       - id: black
         args: [--line-length=88]
 
   # isort - Ordenamiento de imports
   - repo: https://github.com/pycqa/isort
-    rev: 5.12.0
+    rev: 8.0.1
     hooks:
       - id: isort
         args: ["--profile", "black", "--line-length=88"]
 
   # Flake8 - Linting y análisis de estilo (usa configuracion en .flake8)
   - repo: https://github.com/pycqa/flake8
-    rev: 7.1.1
+    rev: 7.3.0
     hooks:
       - id: flake8
 
@@ -35,16 +35,22 @@ repos:
   #       args: [--ignore-missing-imports]
 
   # Bandit - Análisis de seguridad
+  # Nota: se usa formato JSON + output a archivo para evitar que el
+  # formatter de texto falle en Windows cuando el codigo escaneado
+  # contiene emojis (UnicodeEncodeError con cp1252).
   - repo: https://github.com/pycqa/bandit
-    rev: 1.7.10
+    rev: 1.9.4
     hooks:
       - id: bandit
-        args: [-c, .bandit, -q]
-        exclude: ^tests/
+        args: [-c, .bandit, -q, -f, json, -o, .bandit-report.json]
+        exclude: ^tests-infra/
 
   # Pylint - Análisis profundo de código
+  # NOTA: se fija en 3.3.9 (ultimo estable de la rama 3.x) porque
+  # pylint v4.0 pre-commit hook arrastra transitivamente `types-all`,
+  # que tiene paquetes yanked y hace fallar la instalacion del env.
   - repo: https://github.com/pycqa/pylint
-    rev: v3.3.1
+    rev: v3.3.9
     hooks:
       - id: pylint
         args: [
@@ -54,6 +60,13 @@ repos:
         ]
 
   # Commitlint - Validación de conventional commits
+  # Nota: se mantiene en v9.6.0 porque revisiones mas nuevas
+  # (v9.24.0+) empaquetan @commitlint/cli 20.x que presenta
+  # "TypeError: format is not a function" en Node >=24.
+  # Revisar periodicamente: una vez que el hook publique una release
+  # con @commitlint/cli >= 20.1 (o 21.x) con el fix, subir al latest.
+  # Upstream: https://github.com/alessandrojcm/commitlint-pre-commit-hook
+  # Revisado por ultima vez: 2026-04-24.
   - repo: https://github.com/alessandrojcm/commitlint-pre-commit-hook
     rev: v9.6.0
     hooks:
@@ -63,7 +76,7 @@ repos:
 
   # Pre-commit hooks adicionales
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v4.4.0
+    rev: v6.0.0
     hooks:
       # Verificaciones básicas de archivos
       - id: trailing-whitespace
@@ -90,6 +103,25 @@ repos:
       - id: detect-private-key
       - id: detect-aws-credentials
         args: [--allow-missing-credentials]
+
+  # #19: detect-secrets - escaneo generalizado de secretos (Yelp).
+  # Detecta API keys, tokens, passwords high-entropy, etc., mas alla
+  # de los patrones puntuales de detect-aws-credentials. Requiere un
+  # baseline inicial commiteado (.secrets.baseline).
+  - repo: https://github.com/Yelp/detect-secrets
+    rev: v1.5.0
+    hooks:
+      - id: detect-secrets
+        args: ["--baseline", ".secrets.baseline"]
+        exclude: |
+          (?x)^(
+            .*\.lock$|
+            .*/htmlcov/.*|
+            .*/\.mypy_cache/.*|
+            .*/\.pytest_cache/.*|
+            .*\.min\.(js|css)$|
+            package-lock\.json$
+          )$
 
 # Configuración global de pre-commit
 ci:

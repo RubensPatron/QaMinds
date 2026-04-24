@@ -1,5 +1,9 @@
 # Soluciones del Módulo 02.5: Pre-commit y Linting
 
+📄 **Código de referencia** (pasa black+isort+flake8+pylint+bandit+mypy
+sin warnings):
+[`ejemplo_codigo_limpio.py`](ejemplo_codigo_limpio.py).
+
 ## 🎯 Instalación mínima funcional
 
 ```bash

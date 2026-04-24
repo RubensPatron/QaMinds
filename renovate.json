@@ -1,0 +1,137 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":semanticCommits",
+    ":semanticCommitTypeAll(chore)",
+    ":dependencyDashboard",
+    ":separateMajorReleases"
+  ],
+  "description": [
+    "Configuracion de Renovate para el curso de Python.",
+    "Renovate funciona en GitLab via la app self-hosted (recomendado)",
+    "o como pipeline programado. Esta config define el comportamiento.",
+    "Los grupos minimizan el ruido de PRs/MRs y agrupan upgrades",
+    "logicamente relacionados."
+  ],
+  "timezone": "America/Mexico_City",
+  "schedule": [
+    "before 7am on monday"
+  ],
+  "labels": [
+    "dependencies",
+    "renovate"
+  ],
+  "prHourlyLimit": 4,
+  "prConcurrentLimit": 8,
+  "rangeStrategy": "replace",
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": [
+      "before 7am on the first day of the month"
+    ]
+  },
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "labels": [
+      "security",
+      "renovate"
+    ],
+    "schedule": [
+      "at any time"
+    ]
+  },
+  "packageRules": [
+    {
+      "description": "Auto-merge updates de patch en deps de dev (linters, formatters).",
+      "matchPackageNames": [
+        "black",
+        "isort",
+        "flake8",
+        "pylint",
+        "bandit",
+        "mypy",
+        "pytest",
+        "pytest-cov",
+        "pre-commit"
+      ],
+      "matchUpdateTypes": ["patch"],
+      "automerge": true,
+      "automergeType": "branch"
+    },
+    {
+      "description": "Pre-commit hooks: agrupar todos en un solo PR semanal.",
+      "matchManagers": ["pre-commit"],
+      "groupName": "pre-commit hooks",
+      "schedule": [
+        "before 7am on monday"
+      ]
+    },
+    {
+      "description": "ESLint y companeros JS: agrupar para reducir ruido.",
+      "matchPackageNames": [
+        "eslint",
+        "@eslint/js",
+        "globals",
+        "markdownlint-cli2",
+        "@commitlint/cli",
+        "@commitlint/config-conventional"
+      ],
+      "groupName": "javascript tooling"
+    },
+    {
+      "description": "Flask y extensiones: agrupar para evitar incompatibilidades parciales.",
+      "matchPackageNames": [
+        "Flask",
+        "Flask-SQLAlchemy",
+        "Flask-CORS",
+        "flask-testing"
+      ],
+      "groupName": "flask stack"
+    },
+    {
+      "description": "Pytest stack: agrupar para mantener compatibilidad de plugins.",
+      "matchPackageNames": [
+        "pytest",
+        "pytest-cov",
+        "pytest-flask",
+        "pytest-html",
+        "pytest-mock",
+        "pytest-xdist",
+        "pytest-timeout"
+      ],
+      "groupName": "pytest stack"
+    },
+    {
+      "description": "Selenium / Appium: agrupar mobile testing.",
+      "matchPackageNames": [
+        "selenium",
+        "Appium-Python-Client"
+      ],
+      "groupName": "mobile testing"
+    },
+    {
+      "description": "Bloqueamos majors de deps criticas que requieren migracion manual.",
+      "matchPackageNames": [
+        "Flask",
+        "SQLAlchemy",
+        "selenium"
+      ],
+      "matchUpdateTypes": ["major"],
+      "automerge": false,
+      "labels": [
+        "dependencies",
+        "needs-manual-review"
+      ]
+    }
+  ],
+  "pip-compile": {
+    "enabled": true,
+    "fileMatch": [
+      "(^|/)requirements.*\\.in$"
+    ]
+  },
+  "pre-commit": {
+    "enabled": true
+  }
+}

@@ -6,6 +6,7 @@
 ## 📖 Objetivos
 
 Al completar este módulo, podrás:
+
 - ✅ Configurar entornos de testing móvil con Appium
 - ✅ Automatizar pruebas en aplicaciones Android e iOS
 - ✅ Implementar localizadores móviles efectivos
@@ -20,6 +21,7 @@ Al completar este módulo, podrás:
 ## Contenido
 
 Este módulo cubre los siguientes temas:
+
 - Fundamentos de Appium y arquitectura cliente-servidor
 - Configuración de Android SDK y Appium Server
 - Tipos de aplicaciones móviles (nativas, híbridas, web)
@@ -34,6 +36,7 @@ Este módulo cubre los siguientes temas:
 ## Ejercicios
 
 El módulo incluye 8 ejercicios prácticos progresivos:
+
 1. **Configuración y Setup** - Entorno de desarrollo
 2. **Localizadores Móviles** - Estrategias de localización
 3. **Gestos Táctiles** - Tap, swipe, scroll, pinch
@@ -46,6 +49,7 @@ El módulo incluye 8 ejercicios prácticos progresivos:
 ## Ejemplos
 
 Se incluyen ejemplos completos de testing:
+
 - `basic-mobile-test.py` - Test básico de aplicación nativa
 - `gestures-demo.py` - Demostración de gestos táctiles
 - `page-object-example.py` - Implementación de POM
@@ -55,7 +59,7 @@ Se incluyen ejemplos completos de testing:
 
 ### Componentes Principales
 
-```
+```text
 📱 Mobile App ←→ 🤖 Appium Server ←→ 🐍 Test Script
       ↓                 ↓                   ↓
   Target App      WebDriver Hub      Python Client
@@ -71,6 +75,7 @@ Se incluyen ejemplos completos de testing:
 ## 📋 Configuración Requerida
 
 ### Android Development
+
 ```bash
 # Android SDK
 export ANDROID_HOME=/path/to/android-sdk
@@ -81,6 +86,7 @@ adb devices
 ```
 
 ### Appium Server
+
 ```bash
 # Instalación global
 npm install -g appium
@@ -94,6 +100,7 @@ appium server --port 4723
 ```
 
 ### Python Dependencies
+
 ```python
 # requirements.txt
 appium-python-client==2.11.1
@@ -107,6 +114,7 @@ pillow==10.0.0
 ## 🎯 Desired Capabilities
 
 ### Android Configuration
+
 ```python
 android_caps = {
     "platformName": "Android",
@@ -122,6 +130,7 @@ android_caps = {
 ```
 
 ### iOS Configuration
+
 ```python
 ios_caps = {
     "platformName": "iOS",
@@ -138,6 +147,7 @@ ios_caps = {
 ## 🔍 Estrategias de Localización
 
 ### Localizadores Nativos
+
 ```python
 # ID (más confiable)
 driver.find_element(AppiumBy.ID, "com.example:id/button")
@@ -157,6 +167,7 @@ driver.find_element(AppiumBy.ANDROID_UIAUTOMATOR,
 ```
 
 ### Localizadores iOS
+
 ```python
 # iOS Predicate String
 driver.find_element(AppiumBy.IOS_PREDICATE,
@@ -170,6 +181,7 @@ driver.find_element(AppiumBy.IOS_CLASS_CHAIN,
 ## ✋ Gestos Táctiles
 
 ### Gestos Básicos
+
 ```python
 from appium.webdriver.common.appiumby import AppiumBy
 from appium.webdriver.common.touch_action import TouchAction
@@ -185,6 +197,7 @@ driver.swipe(start_x, start_y, end_x, end_y, duration=1000)
 ```
 
 ### Gestos Avanzados
+
 ```python
 from selenium.webdriver.common.actions import interaction
 from selenium.webdriver.common.actions.action_builder import ActionBuilder
@@ -204,6 +217,7 @@ def pinch_zoom(driver, element, scale=2):
 ## 🏗️ Page Object Model
 
 ### Base Page Class
+
 ```python
 from appium.webdriver.webdriver import WebDriver
 from appium.webdriver.common.appiumby import AppiumBy
@@ -229,6 +243,7 @@ class BasePage:
 ```
 
 ### Specific Page Implementation
+
 ```python
 class LoginPage(BasePage):
     # Locators
@@ -245,6 +260,7 @@ class LoginPage(BasePage):
 ## 🔄 Contextos y WebViews
 
 ### Manejo de Contextos
+
 ```python
 # Listar contextos disponibles
 contexts = driver.contexts
@@ -262,6 +278,7 @@ print(f"Current context: {current_context}")
 ```
 
 ### Testing Híbrido
+
 ```python
 class HybridAppTest:
     def test_native_to_webview(self):
@@ -283,6 +300,7 @@ class HybridAppTest:
 ## 🎮 Testing de Aplicaciones
 
 ### Aplicación Nativa
+
 ```python
 import pytest
 from appium import webdriver
@@ -320,6 +338,7 @@ class TestNativeApp:
 ```
 
 ### Aplicación Web Móvil
+
 ```python
 class TestMobileWeb:
 
@@ -349,6 +368,7 @@ class TestMobileWeb:
 ## 🔧 Integración con Pytest
 
 ### Configuración de Testing
+
 ```python
 # conftest.py
 import pytest
@@ -385,6 +405,7 @@ def mobile_driver(platform):
 ```
 
 ### Ejecución de Tests
+
 ```bash
 # Test en Android
 pytest tests/ --platform=android
@@ -402,6 +423,7 @@ pytest tests/ --html=report.html
 ## 📊 Testing Paralelo
 
 ### Configuración Multi-Dispositivo
+
 ```python
 # parallel_config.py
 ANDROID_DEVICES = [
@@ -436,6 +458,7 @@ IOS_DEVICES = [
 ```
 
 ### Implementación Paralela
+
 ```python
 import threading
 from concurrent.futures import ThreadPoolExecutor
@@ -465,6 +488,7 @@ class ParallelTesting:
 ## 🐛 Troubleshooting Común
 
 ### Problemas de Conexión
+
 ```python
 # Verificar estado de Appium Server
 def check_appium_server():
@@ -481,6 +505,7 @@ def restart_adb():
 ```
 
 ### Manejo de Errores
+
 ```python
 from selenium.common.exceptions import *
 from appium.common.exceptions import *
@@ -500,6 +525,7 @@ def robust_find_element(driver, locator, timeout=10):
 ## 📈 Mejores Prácticas
 
 ### Performance Optimization
+
 ```python
 # Usar implicit waits conservadoramente
 driver.implicitly_wait(5)
@@ -516,6 +542,7 @@ wait.until(EC.invisibility_of_element(loading_locator))  # ✅ Mejor
 ```
 
 ### Configuración Robusta
+
 ```python
 # Retry mechanism
 def retry_action(action, max_attempts=3):
@@ -538,6 +565,7 @@ def driver():
 ## 🚀 Próximos Pasos
 
 Una vez completado este módulo, estarás preparado para:
+
 - 📱 Automatizar testing móvil en entornos profesionales
 - 🔧 Configurar pipelines de CI/CD para mobile testing
 - 📊 Implementar estrategias de testing multiplataforma
@@ -556,15 +584,17 @@ Una vez completado este módulo, estarás preparado para:
 **¡Comienza tu viaje en Mobile Testing Automation con Appium!** 📱🚀
 
 ## 📖 Objetivos
+
 - Configurar Appium para automatización móvil
 - Escribir tests automatizados para aplicaciones Android
 - Integrar Appium con Behave para BDD móvil
 - Configurar dispositivos virtuales y reales
 - Implementar patrones avanzados de testing móvil
 
-## 🎯 ¿Qué es Appium?
+## 🎯 ¿Qué es Appium
 
 **Appium** es una herramienta de automatización móvil que permite:
+
 - 📱 Testing **multiplataforma** (Android, iOS)
 - 🔍 **Localizar elementos** en aplicaciones móviles
 - 🤖 **Automatizar interacciones** de usuario
@@ -572,7 +602,7 @@ Una vez completado este módulo, estarás preparado para:
 
 ### Arquitectura de Appium
 
-```
+```text
 Test Script (Python) ↔ Appium Server ↔ Mobile Device/Emulator
                                      ↔ Android Driver (UIAutomator2)
                                      ↔ iOS Driver (XCUITest)
@@ -582,13 +612,15 @@ Test Script (Python) ↔ Appium Server ↔ Mobile Device/Emulator
 
 ### Prerrequisitos
 
-#### Para Android:
+#### Para Android
+
 - ✅ **Android Studio** instalado
 - ✅ **Android SDK** configurado
 - ✅ **Java JDK** 8 o superior
 - ✅ **Variables de entorno** configuradas
 
-#### Variables de Entorno (Windows):
+#### Variables de Entorno (Windows)
+
 ```bash
 ANDROID_HOME=C:\\Users\\YourUser\\AppData\\Local\\Android\\Sdk
 JAVA_HOME=C:\\Program Files\\Java\\jdk-11.0.x
@@ -614,7 +646,7 @@ appium doctor --android
 
 ### Instalación de Cliente Python
 
-✅ **Si ejecutaste `python setup_inicial.py`, Appium Python ya está instalado!**
+✅ **Si ejecutaste `python scripts/setup_inicial.py`, Appium Python ya está instalado!**
 
 **Para verificar tu configuración:**
 
@@ -690,21 +722,25 @@ class TestMobileApp:
 ## 🔍 Estrategias de Localización
 
 ### Por ID (Recomendado)
+
 ```python
 element = driver.find_element(AppiumBy.ID, "com.example:id/button")
 ```
 
 ### Por XPath
+
 ```python
 element = driver.find_element(AppiumBy.XPATH, "//android.widget.Button[@text='Login']")
 ```
 
 ### Por Accessibility ID
+
 ```python
 element = driver.find_element(AppiumBy.ACCESSIBILITY_ID, "login-button")
 ```
 
 ### Por Texto
+
 ```python
 element = driver.find_element(AppiumBy.ANDROID_UIAUTOMATOR,
                              'new UiSelector().text("Login")')
@@ -713,6 +749,7 @@ element = driver.find_element(AppiumBy.ANDROID_UIAUTOMATOR,
 ## 🎭 Interacciones Comunes
 
 ### Gestos Básicos
+
 ```python
 # Click
 element.click()
@@ -734,6 +771,7 @@ driver.tap([(x, y)], duration)
 ```
 
 ### Gestos Avanzados
+
 ```python
 from selenium.webdriver.common.actions import interaction
 from selenium.webdriver.common.actions.action_builder import ActionBuilder
@@ -752,6 +790,7 @@ actions.perform()
 ## 🥒 Integración con Behave
 
 ### Feature para Testing Móvil
+
 ```gherkin
 Feature: Login móvil
   Como usuario móvil
@@ -778,6 +817,7 @@ Feature: Login móvil
 ```
 
 ### Step Definitions Móviles
+
 ```python
 from behave import given, when, then
 from appium import webdriver
@@ -847,6 +887,7 @@ class LoginPage:
 ## 🔧 Configuración Avanzada
 
 ### Manejo de Múltiples Dispositivos
+
 ```python
 # Configuración para diferentes dispositivos
 DEVICE_CONFIGS = {
@@ -877,6 +918,7 @@ with ThreadPoolExecutor(max_workers=2) as executor:
 ## 📊 Reportes y CI/CD
 
 ### Captura de Screenshots
+
 ```python
 def capture_screenshot_on_failure(context, scenario):
     """Capturar screenshot si el test falla"""
@@ -886,6 +928,7 @@ def capture_screenshot_on_failure(context, scenario):
 ```
 
 ### Integración GitLab CI
+
 ```yaml
 mobile_tests:
   image: appium/appium:latest
@@ -905,14 +948,16 @@ mobile_tests:
 
 ## ⚠️ Buenas Prácticas
 
-### ✅ DO:
+### ✅ DO
+
 - **Usa IDs únicos** para elementos cuando sea posible
 - **Implementa waits explícitos** para elementos
 - **Organiza con Page Objects** para mantenibilidad
 - **Captura screenshots** en fallos
 - **Usa diferentes dispositivos** para testing
 
-### ❌ DON'T:
+### ❌ DON'T
+
 - No uses **sleeps fijos** - usa waits inteligentes
 - No hagas **tests demasiado largos**
 - No ignores la **gestión de sesión** de Appium

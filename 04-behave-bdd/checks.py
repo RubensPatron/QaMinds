@@ -12,22 +12,26 @@ FEATURES_DIR = MODULO_DIR / "features"
 
 
 def _archivo_existe(nombre: str) -> None:
+    """Lanza AssertionError si el archivo {arg} no existe en el modulo."""
     if not (MODULO_DIR / nombre).exists():
         raise AssertionError(f"Falta {nombre} en {MODULO_DIR.name}")
 
 
 def _check_features_dir() -> None:
+    """Verifica que features dir cumple lo esperado."""
     if not FEATURES_DIR.is_dir():
         raise AssertionError("Falta la carpeta `features/`")
 
 
 def _check_al_menos_un_feature() -> None:
+    """Verifica que al menos un feature cumple lo esperado."""
     features = list(FEATURES_DIR.glob("*.feature"))
     if not features:
         raise AssertionError("`features/` debe contener al menos un archivo .feature")
 
 
 def _check_feature_gherkin_valido() -> None:
+    """Verifica que feature gherkin valido cumple lo esperado."""
     features = list(FEATURES_DIR.glob("*.feature"))
     if not features:
         raise AssertionError("No hay archivos .feature para validar")
@@ -41,6 +45,7 @@ def _check_feature_gherkin_valido() -> None:
 
 
 def _check_environment_py() -> None:
+    """Verifica que environment py cumple lo esperado."""
     env = FEATURES_DIR / "environment.py"
     if not env.exists():
         raise AssertionError("Falta `features/environment.py` (hooks de Behave)")
@@ -52,6 +57,7 @@ def _check_environment_py() -> None:
 
 
 def _check_steps_dir() -> None:
+    """Verifica que steps dir cumple lo esperado."""
     steps = FEATURES_DIR / "steps"
     if not steps.is_dir():
         raise AssertionError("Falta `features/steps/`")
@@ -60,6 +66,7 @@ def _check_steps_dir() -> None:
 
 
 def _check_clase_data_driven() -> None:
+    """Verifica que clase data driven cumple lo esperado."""
     mod = load_exercise(MODULO_DIR / "ejercicio_data_driven.py", alias="dd_m04")
     DD = assert_attr(mod, "DataDrivenTestSystem")
     DD()

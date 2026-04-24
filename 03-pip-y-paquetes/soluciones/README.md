@@ -1,5 +1,9 @@
 # Soluciones del Módulo 03: pip y paquetes
 
+📄 **Paquete de referencia completo e instalable**:
+[`mi_paquete_solucion/`](mi_paquete_solucion/) — incluye `pyproject.toml`,
+`src/mi_paquete/`, tests y entry point CLI.
+
 ## 🎯 Checklist
 
 - [ ] `pip install -r requirements.txt` funciona en un venv limpio
@@ -10,7 +14,7 @@
 
 ## 📄 Estructura mínima de un paquete
 
-```
+```text
 mi_paquete/
 ├── pyproject.toml
 ├── src/
