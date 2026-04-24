@@ -97,7 +97,8 @@ lint:python:
     - python -m venv venv
     - source venv/bin/activate
     - pip install --upgrade pip
-    - pip install "black==23.9.1" "flake8==7.1.1" "isort==5.13.2" "pylint==3.3.1" "bandit==1.7.10" safety
+    # bandit>=1.8 es necesario para Python 3.12+ (removio ast.Num)
+    - pip install "black==23.9.1" "flake8==7.1.1" "isort==5.13.2" "pylint==3.3.1" "bandit>=1.8.0,<2" safety
   script:
     - echo "[PYTHON] Linting Python..."
 
