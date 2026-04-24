@@ -400,30 +400,9 @@ def step_verificar_cantidad_historial(context, count):
         raise AssertionError("Respuesta no contiene 'history' ni 'operations'")
 
 
-@then('la primera operación debería ser "{expected_operation}"')
-def step_verificar_primera_operacion(context, expected_operation):
-    """Verificar la primera operación en el historial"""
-    response_data = context.response.json()
-
-    # Buscar lista de operaciones
-    operations = response_data.get("history", response_data.get("operations", []))
-
-    assert len(operations) > 0, "No hay operaciones en el historial"
-
-    first_operation = operations[0]
-
-    # La operación puede estar en diferentes campos
-    if isinstance(first_operation, dict):
-        operation_str = first_operation.get(
-            "expression", first_operation.get("operation", str(first_operation))
-        )
-    else:
-        operation_str = str(first_operation)
-
-    assert expected_operation in operation_str, (
-        f"Primera operación esperada: '{expected_operation}',"
-        f" encontrada: '{operation_str}'"
-    )
+# NOTA: el step `@then('la primera operación debería ser "{X}"')` está
+# registrado en web_steps.py (lo usa calculator_web.feature). Aquí se
+# eliminó el duplicado que causaba AmbiguousStep en behave.
 
 
 @then("el historial debería estar vacío")

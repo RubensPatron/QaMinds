@@ -6,12 +6,28 @@ Configura el entorno de ejecución para los tests de Behave.
 """
 
 import json
+import sys
 from datetime import datetime
 from pathlib import Path
 
 
+def _reconfigurar_stdio_utf8() -> None:
+    """En Windows, stdout suele ser cp1252 y revienta con emojis.
+
+    Reconfigura stdout/stderr a UTF-8 si el stream lo permite.
+    """
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is not None:
+            try:
+                reconfigure(encoding="utf-8", errors="replace")
+            except (ValueError, OSError):
+                pass
+
+
 def before_all(context):
     """Se ejecuta antes de todas las features"""
+    _reconfigurar_stdio_utf8()
     print("\n🚀 Iniciando suite de testing BDD - Módulo 4")
 
     # Configurar contexto global

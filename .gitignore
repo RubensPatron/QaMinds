@@ -332,3 +332,4 @@ Thumbs.db
 
 # Artefacto local del evaluador
 progreso.json
+04-behave-bdd/behave_report.json
