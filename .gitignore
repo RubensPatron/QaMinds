@@ -143,8 +143,11 @@ log/
 *.sqlite3
 *.db
 
-# Database migrations
-migrations/
+# Database migrations (NOTA: solo ignora migrations autogeneradas por
+# alembic/django en runtime; los archivos de versión sí deben commitearse.
+# Si un proyecto usa migraciones trackeadas, sobreescribir con
+# `!proyectos-practicos/XX/migrations/` en su .gitignore local).
+# (patrón global removido intencionalmente: era demasiado amplio)
 
 # ===== ENVIRONMENT & CONFIG =====
 # Environment variables
@@ -213,7 +216,8 @@ $RECYCLE.BIN/
 
 # ===== CONTAINERIZATION =====
 # Docker
-.dockerignore
+# NOTA: `.dockerignore` SÍ es un archivo fuente que debe commitearse
+# junto al Dockerfile; no ignorarlo aquí.
 docker-compose.override.yml
 .docker/
 
@@ -221,8 +225,8 @@ docker-compose.override.yml
 # GitLab CI
 .gitlab-ci-local/
 
-# GitHub Actions
-.github/
+# GitHub Actions: NO ignorar `.github/` — si se agrega un mirror a
+# GitHub Actions (rec #14), los workflows van en `.github/workflows/`.
 
 # ===== JUPYTER NOTEBOOKS =====
 .ipynb_checkpoints
