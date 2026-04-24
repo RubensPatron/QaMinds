@@ -84,9 +84,6 @@ count = True
 docstring-convention = google
 ignore-decorators = @override,@overload
 
-# flake8-import-order
-import-order-style = google
-
 # flake8-quotes
 quotes = double
 avoid-escape = True

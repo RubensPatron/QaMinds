@@ -329,3 +329,6 @@ captures/
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+# Artefacto local del evaluador
+progreso.json

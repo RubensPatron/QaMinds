@@ -248,20 +248,22 @@ test:modules:
     - python -m venv venv
     - source venv/bin/activate
     - pip install --upgrade pip
-    - pip install -r requirements-master.txt
   script:
-    - echo "[MODULE] Verificando completitud de módulos..."
+    - echo "[MODULE] Evaluando modulos con python -m evaluador..."
+    # El paquete `evaluador/` solo usa stdlib: no requiere instalar nada.
+    - python -m evaluador --json --strict
+  after_script:
+    - source venv/bin/activate 2>/dev/null || true
     - |
-      # Ejecutar scripts de verificación de cada módulo
-      for module in 01-python-basico 02-ambientes-virtuales 02.5-pre-commit-y-linting 03-pip-y-paquetes 04-behave-bdd 05-git-basico 06-gitlab-cicd 07-appium-mobile-testing 08-android-studio; do
-        if [ -f "$module/verificar_modulo.py" ]; then
-          echo "Verificando módulo: $module"
-          cd "$module"
-          python verificar_modulo.py || echo "Verificación de $module completada"
-          cd "$CI_PROJECT_DIR"
-        fi
-      done
-  allow_failure: true
+      # Score global en los logs, util para triage rapido.
+      python -c "import json; d=json.load(open('progreso.json')); s=d['summary']; print(f\"Global: {s['total_score']}/{s['total_max']} ({s['percentage']}%) - {s['modules_passing']}/{s['modules_evaluated']} modulos al >=80%\")" || true
+  artifacts:
+    name: "progreso-$CI_COMMIT_SHORT_SHA"
+    when: always
+    expire_in: 30 days
+    paths:
+      - progreso.json
+
 
 # ===============================================
 # STAGE: SECURITY - Análisis de seguridad
