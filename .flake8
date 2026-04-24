@@ -14,7 +14,7 @@ max-complexity = 15
 # E501: line too long (manejado por Black)
 # F541: f-string sin placeholders (permitido en contexto educativo)
 # E741: nombres de variables ambiguos (permitido en ejemplos)
-extend-ignore = 
+extend-ignore =
     E203,
     W503,
     E501,
@@ -22,16 +22,16 @@ extend-ignore =
     E741
 
 # Seleccionar errores específicos a verificar
-select = 
+select =
     E,   # pycodestyle errors
-    W,   # pycodestyle warnings  
+    W,   # pycodestyle warnings
     F,   # pyflakes
     C,   # mccabe complexity
     B,   # flake8-bugbear
     I,   # isort
 
 # Directorios y archivos a excluir
-exclude = 
+exclude =
     .git,
     __pycache__,
     .pytest_cache,
@@ -57,7 +57,7 @@ exclude =
 per-file-ignores =
     # __init__.py puede tener imports no usados
     __init__.py:F401,F403
-    # archivos de configuración pueden tener imports * 
+    # archivos de configuración pueden tener imports *
     settings/*.py:F401,F403
     # tests pueden tener imports no usados y líneas largas
     test_*.py:F401,E501
@@ -66,10 +66,20 @@ per-file-ignores =
     */migrations/*.py:E501,F401
     # setup.py puede tener import *
     setup.py:F401,F403
+    # Módulo pre-commit: contiene código intencionalmente "mal formateado"
+    # dentro de strings multilínea como ejemplos pedagógicos
+    02.5-pre-commit-y-linting/ejercicios_precommit.py:W291,W293
+    # Módulos 06-08: contienen templates de código/markdown en strings
+    # multilínea con espacios en blanco esperados
+    06-gitlab-cicd/ejercicios_gitlab_ci.py:W291,W293
+    07-appium-mobile-testing/ejercicios_appium.py:W291,W293
+    07-appium-mobile-testing/verificar_modulo.py:W291,W293
+    08-android-studio/examples/android-studio-setup.py:W291,W293
+    08-android-studio/examples/ui-testing-integration.py:W291,W293
 
 # Configuración específica para imports
 import-order-style = google
-application-import-names = 
+application-import-names =
     mi_proyecto,
     app,
     src
@@ -77,7 +87,7 @@ application-import-names =
 # Mostrar estadísticas al final
 statistics = True
 
-# Mostrar el código fuente de las líneas con errores  
+# Mostrar el código fuente de las líneas con errores
 show-source = True
 
 # Formato de salida
@@ -92,22 +102,22 @@ count = True
 docstring-convention = google
 ignore-decorators = @override,@overload
 
-# flake8-quotes  
+# flake8-quotes
 quotes = double
 avoid-escape = True
 
 # flake8-naming conventions
-classmethod-decorators = 
+classmethod-decorators =
     classmethod,
     validator,
     root_validator
 
-staticmethod-decorators = 
+staticmethod-decorators =
     staticmethod,
     staticproperty
 
 # flake8-bugbear específico
-extend-immutable-calls = 
+extend-immutable-calls =
     fastapi.Depends,
     fastapi.Query,
     fastapi.Path

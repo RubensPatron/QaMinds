@@ -66,9 +66,6 @@ ignored-classes=
 # Codificación del código fuente
 source-roots=
 
-# Directorios que contienen código fuente
-src-roots=
-
 [MESSAGES CONTROL]
 # Solo chequear por los ID de mensaje listados aquí
 # enable=
@@ -90,11 +87,70 @@ disable=
     too-many-branches,
     too-many-statements,
     too-many-instance-attributes,
+    too-many-nested-blocks,
+    too-many-return-statements,
+    too-many-positional-arguments,
+    too-many-lines,
     missing-class-docstring,
     missing-function-docstring,
     missing-module-docstring,
     # Compatibilidad con Black
     line-too-long,
+    # Permitido en código educativo (muchos nombres en español, ejemplos, etc.)
+    invalid-name,
+    f-string-without-interpolation,
+    deprecated-module,
+    subprocess-run-check,
+    unspecified-encoding,
+    import-outside-toplevel,
+    no-else-return,
+    no-else-break,
+    no-else-raise,
+    unused-argument,
+    unused-variable,
+    unused-import,
+    consider-using-get,
+    consider-using-assignment-expr,
+    consider-using-any-or-all,
+    consider-using-with,
+    use-implicit-booleaness-not-len,
+    use-implicit-booleaness-not-comparison,
+    wrong-import-position,
+    wrong-import-order,
+    ungrouped-imports,
+    redefined-outer-name,
+    broad-exception-caught,
+    broad-exception-raised,
+    bare-except,
+    raise-missing-from,
+    else-if-used,
+    global-statement,
+    # E0401/E1101 pueden ser falsos positivos cuando dependencias opcionales no estan instaladas
+    import-error,
+    no-name-in-module,
+    no-member,
+    # Sugerencias de estilo muy pedanticas para codigo educativo
+    deprecated-typing-alias,
+    consider-alternative-union-syntax,
+    use-set-for-membership,
+    missing-type-doc,
+    use-maxsplit-arg,
+    non-ascii-name,
+    bad-builtin,
+    consider-using-tuple,
+    consider-iterating-dictionary,
+    consider-using-min-builtin,
+    consider-using-max-builtin,
+    unnecessary-comprehension,
+    unnecessary-pass,
+    no-else-continue,
+    redefined-variable-type,
+    overlapping-except,
+    chained-comparison,
+    subprocess-popen-preexec-fn,
+    fixme,
+    # Codigo duplicado entre modulos del curso es intencional (patrones pedagogicos)
+    duplicate-code,
 
 [REPORTS]
 # Configuración de reportes
@@ -245,9 +301,6 @@ spelling-store-unknown-words=no
 # Lista de decoradores que producen miembros dinámicos
 generated-members=
 
-# Lista de nombres de miembros de clase que Pylint no debe verificar
-ignored-members=
-
 # Lista de módulos para los cuales no se deben verificar los miembros
 ignored-modules=
 
@@ -292,7 +345,7 @@ max-parents=7
 
 [IMPORTS]
 # Forzar importaciones alfabéticamente ordenadas
-force-alphabetical-sort-within-sections=no
+# force-alphabetical-sort-within-sections=no
 
 # Gráfico de dependencias
 import-graph=

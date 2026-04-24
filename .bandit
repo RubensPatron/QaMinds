@@ -1,6 +1,6 @@
 exclude_dirs:
   - ./venv
-  - ./.venv 
+  - ./.venv
   - ./node_modules
   - ./.git
   - ./.mypy_cache
