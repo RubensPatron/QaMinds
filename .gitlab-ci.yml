@@ -189,6 +189,13 @@ test:unit:
       - PROJECT:
           - "proyectos-practicos/01-calculadora-web"
           - "proyectos-practicos/02-task-manager"
+  # #10: cache separado por proyecto para que el lockfile de uno no
+  # invalide/contamine el venv del otro cuando corren en paralelo.
+  cache:
+    key: "$PROJECT"
+    paths:
+      - .cache/pip
+      - venv/
   before_script:
     - python -m venv venv
     - source venv/bin/activate
@@ -260,6 +267,65 @@ test:evaluador:
     expire_in: 1 week
     reports:
       junit: tests/junit-evaluador.xml
+
+# ===============================================
+# #18: Coverage agregado global
+# ===============================================
+# Combina los coverage.xml de cada proyecto y aplica un threshold
+# global. Requiere que test:unit haya corrido antes (necesita los
+# artifacts con los reportes XML por proyecto).
+test:coverage-combined:
+  stage: test
+  needs:
+    - job: "test:unit"
+      artifacts: true
+  before_script:
+    - python -m venv venv
+    - source venv/bin/activate
+    - pip install --upgrade pip
+    - pip install coverage
+  script:
+    - echo "[COV] Combinando coverage de los proyectos..."
+    # Cada proyecto genera su propio coverage.xml (cobertura); no hay
+    # .coverage binario disponible en CI para `coverage combine`. En
+    # lugar de eso, parseamos los XMLs y calculamos un promedio
+    # ponderado por numero de lines-valid, que es equivalente a combinar.
+    - |
+      python - <<'PY'
+      import sys, xml.etree.ElementTree as ET
+      from pathlib import Path
+
+      THRESHOLD = 75.0  # fail-under global
+      xmls = sorted(Path('.').glob('proyectos-practicos/*/coverage.xml'))
+      if not xmls:
+          print("No se encontro ningun coverage.xml")
+          sys.exit(1)
+
+      total_hits = 0
+      total_lines = 0
+      print(f"{'proyecto':<45}{'linea cov.':>12}{'total':>10}{'%':>8}")
+      print("-" * 75)
+      for x in xmls:
+          root = ET.parse(x).getroot()
+          hits = int(root.get('lines-covered', 0))
+          valid = int(root.get('lines-valid', 0))
+          pct = (hits / valid * 100) if valid else 0.0
+          total_hits += hits
+          total_lines += valid
+          print(f"{str(x.parent):<45}{hits:>12}{valid:>10}{pct:>7.2f}%")
+      print("-" * 75)
+      global_pct = (total_hits / total_lines * 100) if total_lines else 0.0
+      print(f"{'GLOBAL':<45}{total_hits:>12}{total_lines:>10}{global_pct:>7.2f}%")
+      print()
+      if global_pct < THRESHOLD:
+          print(f"[FAIL] {global_pct:.2f}% < threshold {THRESHOLD}%")
+          sys.exit(1)
+      print(f"[OK] {global_pct:.2f}% >= threshold {THRESHOLD}%")
+      PY
+  coverage: '/^GLOBAL.*\s+([0-9.]+)%/'
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
 
 test:modules:
   stage: test
@@ -462,7 +528,10 @@ integration:modules:
   stage: integration
   parallel:
     matrix:
-      - PYTHON_VERSION: ["3.12", "3.13"]
+      # #17: Python 3.14 agregado (GA 2025-10). Se marca allow_failure: true
+      # implicitamente mediante el job-level ya que algunas deps como faker
+      # pueden no tener wheels aun.
+      - PYTHON_VERSION: ["3.12", "3.13", "3.14"]
   image: python:$PYTHON_VERSION-slim
   before_script:
     - python -m venv venv
@@ -756,6 +825,14 @@ deploy:release-notes:
 # ===============================================
 # ENVIRONMENTS Y DEPLOYMENTS
 # ===============================================
+# #25: Los jobs de deploy abajo son PLANTILLAS. Las URLs example.com
+# no corresponden a infra real. Se dejan `when: never` para que no
+# aparezcan como pasos manuales en el pipeline (evita confusion sobre
+# un deploy que no existe). Cuando haya un entorno real:
+#   1) Actualizar `environment.url` con la URL verdadera.
+#   2) Reemplazar `rules:` para habilitar: por ejemplo, `when: manual`
+#      con `if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH`.
+#   3) Documentar las variables de CI necesarias (tokens, etc.).
 
 deploy:staging:
   stage: deploy
@@ -773,8 +850,8 @@ deploy:staging:
       echo "Environment: staging"
       echo "Version: $(cat package.json | grep version | cut -d: -f2 | tr -d '", ')"
   rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
-  when: manual
+    # #25: deshabilitado hasta que exista staging real.
+    - when: never
   allow_failure: false
 
 deploy:production:
@@ -792,10 +869,46 @@ deploy:production:
       echo "Deployment a producción completado"
       echo "Version: $(date +%Y.%m.%d)-$(echo $CI_COMMIT_SHA | cut -c1-8)"
   rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
-    - if: $CI_COMMIT_TAG
-  when: manual
+    # #25: deshabilitado hasta que exista produccion real.
+    - when: never
   allow_failure: false
+
+# ===============================================
+# #20: Release con SBOM adjunto
+# ===============================================
+# Cuando se empuja un tag (p.ej. v2.1.0), toma el sbom.json generado
+# por security:dependency-scan y crea un Release en GitLab con el
+# SBOM como asset. Requiere la image release-cli.
+release:sbom:
+  stage: deploy
+  image: registry.gitlab.com/gitlab-org/release-cli:latest
+  needs:
+    - job: "security:dependency-scan"
+      artifacts: true
+  rules:
+    - if: $CI_COMMIT_TAG
+  script:
+    - echo "[RELEASE] Creando release $CI_COMMIT_TAG con SBOM..."
+    - |
+      if [ ! -f sbom.json ]; then
+        echo "[ERROR] sbom.json no encontrado - security:dependency-scan debio correr antes"
+        exit 1
+      fi
+  release:
+    tag_name: "$CI_COMMIT_TAG"
+    name: "Release $CI_COMMIT_TAG"
+    description: |
+      Release automatico del curso de Python.
+
+      Incluye el SBOM (Software Bill of Materials) en formato
+      CycloneDX generado por pip-audit.
+
+      Ver artefactos para el archivo sbom.json.
+    assets:
+      links:
+        - name: "SBOM (CycloneDX)"
+          url: "$CI_PROJECT_URL/-/jobs/$CI_JOB_ID/artifacts/file/sbom.json"
+          link_type: other
 
 # ===============================================
 # NOTIFICACIONES Y MONITOREO
