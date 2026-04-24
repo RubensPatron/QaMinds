@@ -6,6 +6,7 @@ Configuración del entorno para tests BDD con Selenium y API testing.
 """
 
 import atexit
+import logging
 import os
 import signal
 import subprocess
@@ -16,7 +17,6 @@ import requests
 from selenium import webdriver
 from selenium.common.exceptions import WebDriverException
 from selenium.webdriver.chrome.options import Options
-from selenium.webdriver.chrome.service import Service
 
 # Configuración global
 FLASK_APP_PORT = 5000
@@ -217,8 +217,6 @@ def before_scenario(context, scenario):
 
     # Configurar sesión para tests API que lo requieran
     if context.is_api_test:
-        import requests
-
         context.session = requests.Session()
 
 
@@ -328,7 +326,6 @@ def print_response_details(context):
 
 
 # Configuración de logging personalizada
-import logging
 
 
 def setup_custom_logging():

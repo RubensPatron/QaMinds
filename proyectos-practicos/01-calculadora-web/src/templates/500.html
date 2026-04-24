@@ -8,39 +8,39 @@
         <div class="text-center text-white py-5">
             <div class="error-container">
                 <i class="fas fa-server text-danger" style="font-size: 5rem; margin-bottom: 2rem;"></i>
-                
+
                 <h1 class="display-1 fw-bold text-danger">500</h1>
-                
+
                 <h2 class="h3 mb-3">Error Interno del Servidor</h2>
-                
+
                 <p class="lead mb-4">
                     Oops! Algo salió mal en nuestros servidores.
                 </p>
-                
+
                 <div class="mb-4">
                     <p class="text-white-50">
                         Nuestro equipo ha sido notificado y está trabajando para solucionarlo.
                         Por favor, intenta de nuevo en unos momentos.
                     </p>
                 </div>
-                
+
                 <div class="d-flex justify-content-center gap-3 flex-wrap">
                     <a href="/" class="btn btn-primary btn-lg">
                         <i class="fas fa-home me-2"></i>
                         Volver al Inicio
                     </a>
-                    
+
                     <button onclick="window.location.reload()" class="btn btn-outline-light btn-lg">
                         <i class="fas fa-redo me-2"></i>
                         Intentar de Nuevo
                     </button>
-                    
+
                     <button onclick="history.back()" class="btn btn-outline-secondary btn-lg">
                         <i class="fas fa-arrow-left me-2"></i>
                         Página Anterior
                     </button>
                 </div>
-                
+
                 <!-- Troubleshooting Tips -->
                 <div class="mt-5">
                     <h5 class="text-white-50 mb-3">Qué puedes hacer:</h5>
@@ -67,7 +67,7 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <!-- Status Check -->
                 <div class="mt-4">
                     <button id="status-check-btn" class="btn btn-outline-info btn-sm" onclick="checkApiStatus()">
@@ -76,7 +76,7 @@
                     </button>
                     <div id="status-result" class="mt-2"></div>
                 </div>
-                
+
                 <!-- Debug Info (only in development) -->
                 {% if config.DEBUG %}
                 <div class="mt-4 p-3 bg-dark rounded border border-danger">
@@ -137,18 +137,18 @@
 async function checkApiStatus() {
     const btn = document.getElementById('status-check-btn');
     const result = document.getElementById('status-result');
-    
+
     // Update button state
     btn.disabled = true;
     btn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Verificando...';
-    
+
     try {
         const response = await fetch('/api/health', {
             timeout: 5000
         });
-        
+
         const data = await response.json();
-        
+
         if (response.ok && data.status === 'healthy') {
             result.innerHTML = `
                 <div class="status-healthy">
@@ -159,7 +159,7 @@ async function checkApiStatus() {
         } else {
             throw new Error('Server status not healthy');
         }
-        
+
     } catch (error) {
         result.innerHTML = `
             <div class="status-error">
@@ -186,7 +186,7 @@ let retryTimeout = setTimeout(() => {
         </button>
         <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
     `;
-    
+
     document.querySelector('.error-container').appendChild(alertDiv);
 }, 30000);
 

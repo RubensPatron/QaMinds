@@ -5,7 +5,6 @@ Step Definitions para API REST de Calculadora
 Steps para testing BDD de la API REST usando requests.
 """
 
-import concurrent.futures
 import json
 from datetime import datetime
 from urllib.parse import urljoin
@@ -248,7 +247,8 @@ def step_delete_history(context):
 
 
 @when(
-    'envío una petición POST a "/api/calculate" con número {number:f} para operación "{operation}"'
+    'envío una petición POST a "/api/calculate" con número {number:f}'
+    ' para operación "{operation}"'
 )
 def step_post_operacion_simple(context, number, operation):
     """Realizar operación con un solo número"""
@@ -420,9 +420,10 @@ def step_verificar_primera_operacion(context, expected_operation):
     else:
         operation_str = str(first_operation)
 
-    assert (
-        expected_operation in operation_str
-    ), f"Primera operación esperada: '{expected_operation}', encontrada: '{operation_str}'"
+    assert expected_operation in operation_str, (
+        f"Primera operación esperada: '{expected_operation}',"
+        f" encontrada: '{operation_str}'"
+    )
 
 
 @then("el historial debería estar vacío")

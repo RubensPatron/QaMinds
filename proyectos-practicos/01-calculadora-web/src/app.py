@@ -5,14 +5,14 @@ Calculadora Web - Aplicación Flask
 Aplicación web que proporciona:
 - Interfaz web para calculadora
 - API REST para cálculos
-- Historial de operaciones por sesión
+- Historial de operaciones (en memoria del proceso)
 """
 
 import os
 from datetime import datetime
 
 from calculator import Calculator
-from flask import Flask, jsonify, render_template, request, session
+from flask import Flask, jsonify, render_template, request
 
 # Crear aplicación Flask
 app = Flask(__name__)
@@ -21,12 +21,14 @@ app.secret_key = os.environ.get("SECRET_KEY", "dev-secret-key-change-in-producti
 # Configuración
 app.config["DEBUG"] = os.environ.get("FLASK_ENV") == "development"
 
+# Historial compartido (en memoria del proceso)
+# Cada entrada: {"operation": str, "result": number, "timestamp": str}
+calculator_history: list = []
 
-def get_calculator():
-    """Obtiene la calculadora de la sesión o crea una nueva"""
-    if "calculator_history" not in session:
-        session["calculator_history"] = []
-    return Calculator(session["calculator_history"])
+
+def get_calculator() -> Calculator:
+    """Obtiene una calculadora vinculada al historial del proceso."""
+    return Calculator(calculator_history)
 
 
 @app.route("/")
@@ -38,36 +40,35 @@ def index():
 @app.route("/history")
 def history():
     """Página de historial de cálculos"""
-    history = session.get("calculator_history", [])
-    return render_template("history.html", history=history)
+    return render_template("history.html", history=list(reversed(calculator_history)))
 
 
 # API REST Endpoints
 
+VALID_BINARY_OPS = {"add", "subtract", "multiply", "divide", "power", "percentage"}
+VALID_UNARY_OPS = {"square_root"}
+
+
+def _perform_operation(calc: Calculator, operation: str, a, b):
+    """Ejecuta la operación sobre la calculadora."""
+    dispatch = {
+        "add": lambda: calc.add(a, b),
+        "subtract": lambda: calc.subtract(a, b),
+        "multiply": lambda: calc.multiply(a, b),
+        "divide": lambda: calc.divide(a, b),
+        "power": lambda: calc.power(a, b),
+        "percentage": lambda: calc.percentage(a, b),
+        "square_root": lambda: calc.square_root(a),
+    }
+    return dispatch[operation]()
+
 
 @app.route("/api/calculate", methods=["POST"])
 def api_calculate():
-    """
-    Endpoint para realizar cálculos
-
-    Request JSON:
-    {
-        "operation": "add|subtract|multiply|divide",
-        "a": number,
-        "b": number
-    }
-
-    Response JSON:
-    {
-        "result": number,
-        "operation": "string",
-        "timestamp": "ISO string"
-    }
-    """
+    """Endpoint para realizar cálculos."""
     try:
-        data = request.get_json()
+        data = request.get_json(silent=True)
 
-        # Validar entrada
         if not data:
             return jsonify({"error": "No JSON data provided"}), 400
 
@@ -75,83 +76,69 @@ def api_calculate():
         a = data.get("a")
         b = data.get("b")
 
-        # Validaciones
-        if operation not in ["add", "subtract", "multiply", "divide"]:
+        if operation is None:
+            return jsonify({"error": "Operation is required"}), 400
+
+        if operation not in VALID_BINARY_OPS and operation not in VALID_UNARY_OPS:
             return jsonify({"error": "Invalid operation"}), 400
 
-        if not isinstance(a, (int, float)) or not isinstance(b, (int, float)):
+        if a is None:
+            return jsonify({"error": "Parameter 'a' is required"}), 400
+
+        if operation in VALID_BINARY_OPS and b is None:
+            return jsonify({"error": "Parameter 'b' is required"}), 400
+
+        if not isinstance(a, (int, float)) or isinstance(a, bool):
             return jsonify({"error": "Invalid numbers"}), 400
 
-        # Realizar cálculo
+        if operation in VALID_BINARY_OPS:
+            if not isinstance(b, (int, float)) or isinstance(b, bool):
+                return jsonify({"error": "Invalid numbers"}), 400
+
         calc = get_calculator()
+        result = _perform_operation(calc, operation, a, b)
 
-        if operation == "add":
-            result = calc.add(a, b)
-        elif operation == "subtract":
-            result = calc.subtract(a, b)
-        elif operation == "multiply":
-            result = calc.multiply(a, b)
-        elif operation == "divide":
-            result = calc.divide(a, b)
+        symbol = calc.get_operation_symbol(operation)
+        if operation in VALID_UNARY_OPS:
+            operation_str = f"{symbol}({a}) = {result}"
+        else:
+            operation_str = f"{a} {symbol} {b} = {result}"
 
-        # Guardar en historial de sesión
-        operation_str = f"{a} {calc.get_operation_symbol(operation)} {b} = {result}"
         history_entry = {
-            "operation": operation_str,
+            "operation": operation,
+            "expression": operation_str,
             "result": result,
             "timestamp": datetime.now().isoformat(),
+            "type": operation,
         }
 
-        if "calculator_history" not in session:
-            session["calculator_history"] = []
-
-        session["calculator_history"].append(history_entry)
-        session.modified = True
-
+        calculator_history.append(history_entry)
         return jsonify(history_entry)
 
     except ValueError as e:
         return jsonify({"error": str(e)}), 400
-    except Exception as e:
+    except Exception:
         return jsonify({"error": "Internal server error"}), 500
 
 
 @app.route("/api/history", methods=["GET"])
 def api_get_history():
-    """
-    Obtener historial de cálculos de la sesión
-
-    Response JSON:
-    {
-        "history": [...],
-        "count": number
-    }
-    """
-    history = session.get("calculator_history", [])
-    return jsonify({"history": history, "count": len(history)})
+    """Obtener historial (más reciente primero)."""
+    history_reversed = list(reversed(calculator_history))
+    return jsonify({"history": history_reversed, "count": len(calculator_history)})
 
 
 @app.route("/api/history", methods=["DELETE"])
 def api_clear_history():
-    """
-    Limpiar historial de la sesión
-
-    Response JSON:
-    {
-        "message": "History cleared",
-        "cleared_count": number
-    }
-    """
-    history_count = len(session.get("calculator_history", []))
-    session.pop("calculator_history", None)
-    session.modified = True
-
-    return jsonify({"message": "History cleared", "cleared_count": history_count})
+    """Limpiar historial."""
+    cleared_count = len(calculator_history)
+    calculator_history.clear()
+    return jsonify({"message": "History cleared", "cleared_count": cleared_count})
 
 
 @app.route("/api/health", methods=["GET"])
 def api_health():
-    """Health check endpoint"""
+    """Health check endpoint."""
     return jsonify(
         {
             "status": "healthy",
@@ -191,11 +178,10 @@ def datetime_filter(timestamp):
 
 
 if __name__ == "__main__":
-    # Configuración para desarrollo
     port = int(os.environ.get("PORT", 5000))
     debug = os.environ.get("FLASK_ENV") == "development"
 
-    print(f"🚀 Iniciando Calculadora Web...")
+    print("🚀 Iniciando Calculadora Web...")
     print(f"📍 URL: http://localhost:{port}")
     print(f"🔧 Debug Mode: {debug}")
 

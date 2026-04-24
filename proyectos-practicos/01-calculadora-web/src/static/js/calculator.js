@@ -416,7 +416,7 @@ class CalculatorApp {
       return;
     }
 
-    this.history.forEach((entry, index) => {
+    this.history.forEach((entry) => {
       const historyItem = document.createElement('div');
       historyItem.className = 'history-item d-flex justify-content-between align-items-center';
 
@@ -557,34 +557,36 @@ document.addEventListener('DOMContentLoaded', () => {
   calculatorApp = new CalculatorApp();
 });
 
-// Funciones globales para compatibilidad con HTML
-function addToExpression(value) {
+// Funciones globales para compatibilidad con HTML (llamadas desde onclick).
+// Se asignan a `window` para que ESLint las reconozca como usadas y para
+// dejar explicita la intencion de exponerlas globalmente.
+window.addToExpression = function addToExpression(value) {
   calculatorApp?.addToExpression(value);
-}
+};
 
-function calculateResult() {
+window.calculateResult = function calculateResult() {
   calculatorApp?.calculateResult();
-}
+};
 
-function clearCalculator() {
+window.clearCalculator = function clearCalculator() {
   calculatorApp?.clearCalculator();
-}
+};
 
-function backspace() {
+window.backspace = function backspace() {
   calculatorApp?.backspace();
-}
+};
 
-function toggleSign() {
+window.toggleSign = function toggleSign() {
   calculatorApp?.toggleSign();
-}
+};
 
-function calculateFunction(func) {
+window.calculateFunction = function calculateFunction(func) {
   calculatorApp?.calculateFunction(func);
-}
+};
 
-function clearHistory() {
+window.clearHistory = function clearHistory() {
   calculatorApp?.clearHistory();
-}
+};
 
 // Exportar para módulos ES6 si es necesario
 if (typeof module !== 'undefined' && module.exports) {

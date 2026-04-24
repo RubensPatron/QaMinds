@@ -269,13 +269,13 @@ mobile_tests:
 ### Docker Configuration
 ```dockerfile
 # Multi-stage build
-FROM python:3.9-slim as builder
+FROM python:3.12-slim as builder
 
 WORKDIR /app
 COPY requirements.txt .
 RUN pip install --user -r requirements.txt
 
-FROM python:3.9-slim
+FROM python:3.12-slim
 
 WORKDIR /app
 COPY --from=builder /root/.local /root/.local
@@ -301,8 +301,8 @@ CMD ["python", "-m", "src.main"]
 
 ### 3. Development Cycle
 ```
-Feature Branch → Develop → Write BDD Tests → 
-Implement Code → Unit Tests → Code Review → 
+Feature Branch → Develop → Write BDD Tests →
+Implement Code → Unit Tests → Code Review →
 Merge → CI/CD Pipeline → Deploy
 ```
 
@@ -435,7 +435,7 @@ Merge → CI/CD Pipeline → Deploy
 
 ## ✨ ¡Felicidades por el Progreso Alcanzado!
 
-Has completado exitosamente el **primer proyecto profesional** del curso. 
+Has completado exitosamente el **primer proyecto profesional** del curso.
 
 **La Calculadora Web** demuestra competencia en:
 - ✅ Desarrollo full-stack completo
