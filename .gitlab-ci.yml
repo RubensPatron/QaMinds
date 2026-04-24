@@ -242,8 +242,26 @@ test:bdd:
     expire_in: 1 week
   allow_failure: true
 
+test:evaluador:
+  stage: test
+  before_script:
+    - python -m venv venv
+    - source venv/bin/activate
+    - pip install --upgrade pip
+    - pip install "pytest==8.3.3"
+  script:
+    - echo "[META] Tests del paquete evaluador/..."
+    # Meta-tests: protegen contra regresiones en el sistema de evaluacion.
+    - python -m pytest tests/ -q --junitxml=tests/junit-evaluador.xml
+  artifacts:
+    when: always
+    expire_in: 1 week
+    reports:
+      junit: tests/junit-evaluador.xml
+
 test:modules:
   stage: test
+  needs: ["test:evaluador"]
   before_script:
     - python -m venv venv
     - source venv/bin/activate
