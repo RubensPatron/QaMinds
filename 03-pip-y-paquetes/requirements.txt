@@ -1,0 +1,21 @@
+# Requirements de ejemplo para practicar `pip install -r`
+#
+# Uso:
+#   pip install -r requirements.txt
+#
+# Convenciones:
+# - Usa pines laxos (>=) para dependencias principales.
+# - Agrupa por propósito con comentarios.
+# - Mantén dependencias de desarrollo en requirements-dev.txt.
+
+# --- HTTP y APIs ---
+requests>=2.31.0
+
+# --- CLI con formato enriquecido ---
+rich>=13.7.0
+
+# --- Fechas y manejo de zonas horarias ---
+python-dateutil>=2.9.0
+
+# --- Variables de entorno desde .env ---
+python-dotenv>=1.0.0

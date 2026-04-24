@@ -1,0 +1,16 @@
+# Requirements de desarrollo (no necesarios en producción)
+#
+# Uso:
+#   pip install -r requirements-dev.txt
+
+# Incluye las dependencias de ejecución:
+-r requirements.txt
+
+# --- Testing ---
+pytest>=8.0.0
+pytest-cov>=4.1.0
+
+# --- Calidad de código ---
+black>=24.0.0
+flake8>=7.0.0
+isort>=5.13.0
