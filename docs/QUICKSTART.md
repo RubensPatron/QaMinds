@@ -129,7 +129,7 @@ módulo siguiente.
 |  🟡   | partial | En competencias: algunos checks ligados pasan y otros no. |
 
 Para detalles de pesos, categorías y competencias, consulta
-[docs/RUBRICA.md](docs/RUBRICA.md).
+[docs/RUBRICA.md](RUBRICA.md).
 
 ## 🗺️ Orden recomendado de estudio
 
@@ -249,8 +249,8 @@ Cada falla tiene un `<failure message="...">` con el detalle.
 
 Cuando termines el Quickstart, consulta:
 
-- [`README.md`](README.md) — descripción completa del curso.
-- [`docs/NAVEGACION.md`](docs/NAVEGACION.md) — mapa de toda la documentación.
-- [`docs/INDICE_DOCUMENTACION.md`](docs/INDICE_DOCUMENTACION.md) — índice por tema.
+- [`README.md`](../README.md) — descripción completa del curso.
+- [`docs/NAVEGACION.md`](NAVEGACION.md) — mapa de toda la documentación.
+- [`docs/INDICE_DOCUMENTACION.md`](INDICE_DOCUMENTACION.md) — índice por tema.
 
 ¡Éxito! 🐍

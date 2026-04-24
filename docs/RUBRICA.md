@@ -4,7 +4,7 @@ Documento transparente de **qué** se evalúa, **cuánto pesa** y
 **qué criterios** usa el evaluador automatizado del curso.
 
 > Fuente única de verdad: los archivos `checks.py` de cada módulo
-> y el paquete [`evaluador/`](evaluador/). Este documento resume y
+> y el paquete [`evaluador/`](../evaluador/). Este documento resume y
 > traduce esos checks a lenguaje humano.
 
 ## 🎯 Escala global
@@ -194,7 +194,7 @@ dicen **por dónde atacar**, no suman puntos extra.
 
 **¿Puedo sugerir cambios a la rúbrica?**
 Sí: abre un MR modificando el `checks.py` del módulo correspondiente.
-Ver [`CONTRIBUTING`](CONTRIBUTING.md) si existe, o documenta el
+Ver `CONTRIBUTING.md` (no existe aun en el repo) o documenta el
 "porqué" en la descripción del MR.
 
 **¿Qué pasa si un check está obsoleto o es injusto?**

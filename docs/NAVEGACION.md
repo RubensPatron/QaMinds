@@ -4,7 +4,7 @@
 
 ## 🚀 Inicio Rápido
 
-👉 **¿Primera vez?** Abre [**docs/QUICKSTART.md**](docs/QUICKSTART.md) — de repo
+👉 **¿Primera vez?** Abre [**docs/QUICKSTART.md**](QUICKSTART.md) — de repo
 clonado a primer check verde en ~15 minutos.
 
 ✅ **CONFIGURACIÓN AUTOMÁTICA DE AMBIENTE VIRTUAL**
@@ -23,7 +23,7 @@ cd 01-python-basico/
 
 ### 🧪 Evaluar tu progreso
 
-El paquete [`evaluador/`](evaluador/) corre los `checks.py` de cada
+El paquete [`evaluador/`](../evaluador/) corre los `checks.py` de cada
 módulo y reporta score, competencias y pistas de mejora:
 
 ```bash
@@ -33,7 +33,7 @@ python -m evaluador --json               # genera progreso.json
 python -m evaluador --strict             # sale != 0 si falla (para CI)
 ```
 
-Consulta [**docs/RUBRICA.md**](docs/RUBRICA.md) para ver pesos, categorías y
+Consulta [**docs/RUBRICA.md**](RUBRICA.md) para ver pesos, categorías y
 competencias.
 
 ---
@@ -44,38 +44,38 @@ competencias.
 
 | # | Módulo | Estado | Duración | Ir al Módulo |
 |---|--------|--------|----------|--------------|
-| 1 | [Python Básico](01-python-basico/) | ✅ | 1-2 semanas | 🐍 Sintaxis, OOP, archivos |
-| 2 | [Ambientes Virtuales](02-ambientes-virtuales/) | ✅ | 3-5 días | 🔧 venv, conda, pipenv |
-| 2.5 | [Pre-commit y Linting](02.5-pre-commit-y-linting/) | ✅ | 2-3 días | 🔍 Black, Flake8, MyPy |
-| 3 | [Pip y Paquetes](03-pip-y-paquetes/) | ✅ | 3-5 días | 📦 PyPI, dependencias |
+| 1 | [Python Básico](../01-python-basico/) | ✅ | 1-2 semanas | 🐍 Sintaxis, OOP, archivos |
+| 2 | [Ambientes Virtuales](../02-ambientes-virtuales/) | ✅ | 3-5 días | 🔧 venv, conda, pipenv |
+| 2.5 | [Pre-commit y Linting](../02.5-pre-commit-y-linting/) | ✅ | 2-3 días | 🔍 Black, Flake8, MyPy |
+| 3 | [Pip y Paquetes](../03-pip-y-paquetes/) | ✅ | 3-5 días | 📦 PyPI, dependencias |
 
 ### 🧪 **Nivel Intermedio** - Testing y DevOps (3 módulos)
 
 | # | Módulo | Estado | Duración | Ir al Módulo |
 |---|--------|--------|----------|--------------|
-| 4 | [Behave BDD](04-behave-bdd/) | ✅ | 1-2 semanas | 🥒 Gherkin, scenarios, data-driven |
-| 5 | [Git Básico](05-git-basico/) | ✅ | 1 semana | 🌿 Control versiones, branches |
-| 6 | [GitLab CI/CD](06-gitlab-cicd/) | ✅ | 1-2 semanas | 🔄 Pipelines, Docker, quality gates |
+| 4 | [Behave BDD](../04-behave-bdd/) | ✅ | 1-2 semanas | 🥒 Gherkin, scenarios, data-driven |
+| 5 | [Git Básico](../05-git-basico/) | ✅ | 1 semana | 🌿 Control versiones, branches |
+| 6 | [GitLab CI/CD](../06-gitlab-cicd/) | ✅ | 1-2 semanas | 🔄 Pipelines, Docker, quality gates |
 
 ### 🚀 **Nivel Avanzado** - Mobile Testing (2 módulos)
 
 | # | Módulo | Estado | Duración | Ir al Módulo |
 |---|--------|--------|----------|--------------|
-| 7 | [Appium Mobile Testing](07-appium-mobile-testing/) | ✅ | 2-3 semanas | 📱 Android, iOS, gestos, POM |
-| 8 | [Android Studio](08-android-studio/) | ✅ | 1-2 semanas | 🛠️ Development, emulators, debug |
+| 7 | [Appium Mobile Testing](../07-appium-mobile-testing/) | ✅ | 2-3 semanas | 📱 Android, iOS, gestos, POM |
+| 8 | [Android Studio](../08-android-studio/) | ✅ | 1-2 semanas | 🛠️ Development, emulators, debug |
 
 ---
 
 ## 🎯 Proyectos Prácticos
 
-### 📁 [Directorio de Proyectos](proyectos-practicos/)
+### 📁 [Directorio de Proyectos](../proyectos-practicos/)
 
 | # | Proyecto | Nivel | Estado | Tecnologías | Ir al Proyecto |
 |---|----------|-------|--------|-------------|----------------|
-| 1 | [Calculadora Web](proyectos-practicos/01-calculadora-web/) | Básico | ✅ COMPLETO | Flask, BDD, CI/CD, Docker | 🧮 Full-stack app |
-| 2 | [Task Manager](proyectos-practicos/02-task-manager/) | Intermedio | ⚠️ BACKEND COMPLETO (mobile pendiente) | Android, Backend API, Appium | 📱 Mobile + API |
-| 3 | [E-commerce API](proyectos-practicos/03-ecommerce-api/) | Avanzado | 📋 PLANIFICADO | FastAPI, PostgreSQL, K8s | 🛒 Enterprise API |
-| 4 | [Game Testing Suite](proyectos-practicos/04-game-testing-suite/) | Experto | 📋 PLANIFICADO | Unity, Device Farm, Analytics | 🎮 Testing suite |
+| 1 | [Calculadora Web](../proyectos-practicos/01-calculadora-web/) | Básico | ✅ COMPLETO | Flask, BDD, CI/CD, Docker | 🧮 Full-stack app |
+| 2 | [Task Manager](../proyectos-practicos/02-task-manager/) | Intermedio | ⚠️ BACKEND COMPLETO (mobile pendiente) | Android, Backend API, Appium | 📱 Mobile + API |
+| 3 | E-commerce API | Avanzado | 📋 PLANIFICADO | FastAPI, PostgreSQL, K8s | 🛒 Enterprise API |
+| 4 | Game Testing Suite | Experto | 📋 PLANIFICADO | Unity, Device Farm, Analytics | 🎮 Testing suite |
 
 ---
 
@@ -83,10 +83,10 @@ competencias.
 
 ### 📄 Documentos Principales
 
-- 📋 **[README Principal](README.md)** - Visión general del curso
-- 📊 **[Estado del Curso](docs/ESTADO_CURSO.md)** - Progreso detallado y logros
-- ⚙️ **[Setup Inicial](scripts/setup_inicial.py)** - Script de configuración automática
-- 📦 **[Requirements Master](requirements-master.txt)** - Todas las dependencias
+- 📋 **[README Principal](../README.md)** - Visión general del curso
+- 📊 **[Estado del Curso](ESTADO_CURSO.md)** - Progreso detallado y logros
+- ⚙️ **[Setup Inicial](../scripts/setup_inicial.py)** - Script de configuración automática
+- 📦 **[Requirements Master](../requirements-master.txt)** - Todas las dependencias
 
 ### 📚 Por Módulo
 
@@ -242,13 +242,13 @@ python init_module.py
 
 ## 🎉 ¡Comenzar Ahora
 
-**¿Nuevo en el curso?** → [Módulo 1: Python Básico](01-python-basico/)
+**¿Nuevo en el curso?** → [Módulo 1: Python Básico](../01-python-basico/)
 
 **¿Configurar entorno?** → Ejecutar `python scripts/setup_inicial.py`
 
-**¿Ver progreso?** → [Estado del Curso](docs/ESTADO_CURSO.md)
+**¿Ver progreso?** → [Estado del Curso](ESTADO_CURSO.md)
 
-**¿Proyecto práctico?** → [Calculadora Web](proyectos-practicos/01-calculadora-web/)
+**¿Proyecto práctico?** → [Calculadora Web](../proyectos-practicos/01-calculadora-web/)
 
 ---
 

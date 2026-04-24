@@ -154,7 +154,7 @@ python -m pytest 01-python-basico/test_module.py -v
 
 `test:modules` publica `progreso.json` como artifact (30 días) con el
 score por módulo, competencias y detalle por check. Ver
-[docs/RUBRICA.md](docs/RUBRICA.md) para interpretación.
+[docs/RUBRICA.md](RUBRICA.md) para interpretación.
 
 ### Stage 4: Security
 

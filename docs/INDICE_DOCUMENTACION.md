@@ -13,22 +13,22 @@
 
 | Documento | Descripción | Estado |
 |-----------|-------------|--------|
-| [README.md](README.md) | 🏠 Visión general del curso completo | ✅ Actualizado |
-| [docs/QUICKSTART.md](docs/QUICKSTART.md) | 🚀 Onboarding de ~15 min (clonar → primer check) | ✅ Completo |
-| [docs/RUBRICA.md](docs/RUBRICA.md) | 📏 Pesos, categorías y competencias del evaluador | ✅ Completo |
-| [docs/ESTADO_CURSO.md](docs/ESTADO_CURSO.md) | 📊 Progreso detallado y logros | ✅ Completo |
-| [docs/NAVEGACION.md](docs/NAVEGACION.md) | 🗺️ Guía de navegación rápida | ✅ Completo |
-| [docs/INDICE_DOCUMENTACION.md](docs/INDICE_DOCUMENTACION.md) | 📚 Este índice | ✅ Actual |
-| [docs/CI_CD_GUIDE.md](docs/CI_CD_GUIDE.md) | 🔄 Guía del pipeline GitLab CI/CD | ✅ Completo |
-| [requirements-master.txt](requirements-master.txt) | 📦 Dependencias completas (150+ paquetes) | ✅ Actualizado |
-| [scripts/setup_inicial.py](scripts/setup_inicial.py) | ⚙️ Script de configuración automática | ✅ Funcional |
+| [README.md](../README.md) | 🏠 Visión general del curso completo | ✅ Actualizado |
+| [docs/QUICKSTART.md](QUICKSTART.md) | 🚀 Onboarding de ~15 min (clonar → primer check) | ✅ Completo |
+| [docs/RUBRICA.md](RUBRICA.md) | 📏 Pesos, categorías y competencias del evaluador | ✅ Completo |
+| [docs/ESTADO_CURSO.md](ESTADO_CURSO.md) | 📊 Progreso detallado y logros | ✅ Completo |
+| [docs/NAVEGACION.md](NAVEGACION.md) | 🗺️ Guía de navegación rápida | ✅ Completo |
+| [docs/INDICE_DOCUMENTACION.md](INDICE_DOCUMENTACION.md) | 📚 Este índice | ✅ Actual |
+| [docs/CI_CD_GUIDE.md](CI_CD_GUIDE.md) | 🔄 Guía del pipeline GitLab CI/CD | ✅ Completo |
+| [requirements-master.txt](../requirements-master.txt) | 📦 Dependencias completas (150+ paquetes) | ✅ Actualizado |
+| [scripts/setup_inicial.py](../scripts/setup_inicial.py) | ⚙️ Script de configuración automática | ✅ Funcional |
 
 ### 🧪 **Infraestructura de Evaluación**
 
 | Componente | Descripción | Estado |
 |------------|-------------|--------|
-| [evaluador/](evaluador/) | 📦 Paquete que corre los `checks.py` de cada módulo (stdlib-only) | ✅ Estable |
-| [tests/](tests/) | 🧪 Meta-tests del paquete evaluador (pytest, 53 tests) | ✅ Verde |
+| [evaluador/](../evaluador/) | 📦 Paquete que corre los `checks.py` de cada módulo (stdlib-only) | ✅ Estable |
+| [tests-infra/](../tests-infra/) | 🧪 Meta-tests de la infra del curso (pytest, 90 tests) | ✅ Verde |
 | `<módulo>/checks.py` | 📝 Contrato declarativo de evaluación por módulo | ✅ 9/9 módulos |
 | `<módulo>/soluciones/` | 💡 Implementaciones de referencia ejecutables | ✅ 9/9 módulos |
 
@@ -40,95 +40,95 @@ Uso: `python -m evaluador [modulo] [--json] [--strict] [--quiet]`
 
 ### **Nivel Básico - Fundamentos**
 
-#### 🐍 [Módulo 01: Python Básico](01-python-basico/)
+#### 🐍 [Módulo 01: Python Básico](../01-python-basico/)
 
 | Archivo | Descripción | Estado |
 |---------|-------------|--------|
-| [README.md](01-python-basico/README.md) | 📖 Fundamentos completos de Python | ✅ Completado |
-| [verificar_modulo.py](01-python-basico/verificar_modulo.py) | 🔧 Script de verificación | ✅ |
+| [README.md](../01-python-basico/README.md) | 📖 Fundamentos completos de Python | ✅ Completado |
+| [verificar_modulo.py](../01-python-basico/verificar_modulo.py) | 🔧 Script de verificación | ✅ |
 
-#### 🔧 [Módulo 02: Ambientes Virtuales](02-ambientes-virtuales/)
-
-| Archivo | Descripción | Estado |
-|---------|-------------|--------|
-| [README.md](02-ambientes-virtuales/README.md) | 📖 Gestión de entornos virtuales | ✅ Completado |
-| [verificar_modulo.py](02-ambientes-virtuales/verificar_modulo.py) | 🔧 Script de verificación | ✅ |
-
-#### 🔍 [Módulo 02.5: Pre-commit y Linting](02.5-pre-commit-y-linting/)
+#### 🔧 [Módulo 02: Ambientes Virtuales](../02-ambientes-virtuales/)
 
 | Archivo | Descripción | Estado |
 |---------|-------------|--------|
-| [README.md](02.5-pre-commit-y-linting/README.md) | 📖 Herramientas de calidad de código | ✅ Completado |
-| [configuraciones/README.md](02.5-pre-commit-y-linting/configuraciones/README.md) | ⚙️ Configuraciones de herramientas | ✅ |
-#### 📦 [Módulo 03: Pip y Paquetes](03-pip-y-paquetes/)
+| [README.md](../02-ambientes-virtuales/README.md) | 📖 Gestión de entornos virtuales | ✅ Completado |
+| [verificar_modulo.py](../02-ambientes-virtuales/verificar_modulo.py) | 🔧 Script de verificación | ✅ |
+
+#### 🔍 [Módulo 02.5: Pre-commit y Linting](../02.5-pre-commit-y-linting/)
 
 | Archivo | Descripción | Estado |
 |---------|-------------|--------|
-| [README.md](03-pip-y-paquetes/README.md) | 📖 Gestión de paquetes Python | ✅ Completado |
-| [verificar_modulo.py](03-pip-y-paquetes/verificar_modulo.py) | 🔧 Script de verificación | ✅ |
+| [README.md](../02.5-pre-commit-y-linting/README.md) | 📖 Herramientas de calidad de código | ✅ Completado |
+| [configuraciones/README.md](../02.5-pre-commit-y-linting/configuraciones/README.md) | ⚙️ Configuraciones de herramientas | ✅ |
+#### 📦 [Módulo 03: Pip y Paquetes](../03-pip-y-paquetes/)
+
+| Archivo | Descripción | Estado |
+|---------|-------------|--------|
+| [README.md](../03-pip-y-paquetes/README.md) | 📖 Gestión de paquetes Python | ✅ Completado |
+| [verificar_modulo.py](../03-pip-y-paquetes/verificar_modulo.py) | 🔧 Script de verificación | ✅ |
 
 ### **Nivel Intermedio - Testing y DevOps**
 
-#### 🥒 [Módulo 04: Behave BDD](04-behave-bdd/)
+#### 🥒 [Módulo 04: Behave BDD](../04-behave-bdd/)
 
 | Archivo | Descripción | Estado |
 |---------|-------------|--------|
-| [README.md](04-behave-bdd/README.md) | 📖 Behavior Driven Development | ✅ Completado |
-| [verificar_modulo.py](04-behave-bdd/verificar_modulo.py) | 🔧 Script de verificación | ✅ |
+| [README.md](../04-behave-bdd/README.md) | 📖 Behavior Driven Development | ✅ Completado |
+| [verificar_modulo.py](../04-behave-bdd/verificar_modulo.py) | 🔧 Script de verificación | ✅ |
 
-#### 🌿 [Módulo 05: Git Básico](05-git-basico/)
-
-| Archivo | Descripción | Estado |
-|---------|-------------|--------|
-| [README.md](05-git-basico/README.md) | 📖 Control de versiones con Git | ✅ Completado |
-| [verificar_modulo.py](05-git-basico/verificar_modulo.py) | 🔧 Script de verificación | ✅ |
-
-#### 🔄 [Módulo 06: GitLab CI/CD](06-gitlab-cicd/)
+#### 🌿 [Módulo 05: Git Básico](../05-git-basico/)
 
 | Archivo | Descripción | Estado |
 |---------|-------------|--------|
-| [README.md](06-gitlab-cicd/README.md) | 📖 Pipelines de CI/CD | ✅ Completado |
-| [verificar_modulo.py](06-gitlab-cicd/verificar_modulo.py) | 🔧 Script de verificación | ✅ |
+| [README.md](../05-git-basico/README.md) | 📖 Control de versiones con Git | ✅ Completado |
+| [verificar_modulo.py](../05-git-basico/verificar_modulo.py) | 🔧 Script de verificación | ✅ |
+
+#### 🔄 [Módulo 06: GitLab CI/CD](../06-gitlab-cicd/)
+
+| Archivo | Descripción | Estado |
+|---------|-------------|--------|
+| [README.md](../06-gitlab-cicd/README.md) | 📖 Pipelines de CI/CD | ✅ Completado |
+| [verificar_modulo.py](../06-gitlab-cicd/verificar_modulo.py) | 🔧 Script de verificación | ✅ |
 
 ### **Nivel Avanzado - Mobile Testing**
 
-#### 📱 [Módulo 07: Appium Mobile Testing](07-appium-mobile-testing/)
+#### 📱 [Módulo 07: Appium Mobile Testing](../07-appium-mobile-testing/)
 
 | Archivo | Descripción | Estado |
 |---------|-------------|--------|
-| [README.md](07-appium-mobile-testing/README.md) | 📖 Automatización móvil | ✅ Completado |
-| [verificar_modulo.py](07-appium-mobile-testing/verificar_modulo.py) | 🔧 Script de verificación | ✅ |
+| [README.md](../07-appium-mobile-testing/README.md) | 📖 Automatización móvil | ✅ Completado |
+| [verificar_modulo.py](../07-appium-mobile-testing/verificar_modulo.py) | 🔧 Script de verificación | ✅ |
 
-#### 🛠️ [Módulo 08: Android Studio](08-android-studio/)
+#### 🛠️ [Módulo 08: Android Studio](../08-android-studio/)
 
 | Archivo | Descripción | Estado |
 |---------|-------------|--------|
-| [README.md](08-android-studio/README.md) | 📖 Desarrollo Android | ✅ Completado |
-| [verificar_modulo.py](08-android-studio/verificar_modulo.py) | 🔧 Script de verificación | ✅ |
+| [README.md](../08-android-studio/README.md) | 📖 Desarrollo Android | ✅ Completado |
+| [verificar_modulo.py](../08-android-studio/verificar_modulo.py) | 🔧 Script de verificación | ✅ |
 
 ---
 
 ## 🎯 Documentación de Proyectos Prácticos
 
-### 📁 [Directorio Principal de Proyectos](proyectos-practicos/)
+### 📁 [Directorio Principal de Proyectos](../proyectos-practicos/)
 
 | Archivo | Descripción | Estado |
 |---------|-------------|--------|
-| [README.md](proyectos-practicos/README.md) | 📖 Visión general de proyectos | ✅ Actualizado |
+| [README.md](../proyectos-practicos/README.md) | 📖 Visión general de proyectos | ✅ Actualizado |
 
 ### **Proyecto 1: Calculadora Web** ✅ **COMPLETADO**
 
-#### 🧮 [01-calculadora-web/](proyectos-practicos/01-calculadora-web/)
+#### 🧮 [01-calculadora-web/](../proyectos-practicos/01-calculadora-web/)
 
 | Archivo | Descripción | Estado |
 |---------|-------------|--------|
-| [README.md](proyectos-practicos/01-calculadora-web/README.md) | 📖 Documentación completa del proyecto | ✅ Completo |
-| [.gitlab-ci.yml](proyectos-practicos/01-calculadora-web/.gitlab-ci.yml) | 🔄 Pipeline CI/CD | ✅ Funcional |
-| [Dockerfile](proyectos-practicos/01-calculadora-web/Dockerfile) | 🐳 Multi-stage containerization | ✅ |
-| [docker-compose.yml](proyectos-practicos/01-calculadora-web/docker-compose.yml) | 🐳 Orquestación completa | ✅ |
-| [pytest.ini](proyectos-practicos/01-calculadora-web/pytest.ini) | 🧪 Configuración testing | ✅ |
-| [requirements.txt](proyectos-practicos/01-calculadora-web/requirements.txt) | 📦 Dependencias proyecto | ✅ |
-| [.env.example](proyectos-practicos/01-calculadora-web/.env.example) | ⚙️ Variables de entorno | ✅ |
+| [README.md](../proyectos-practicos/01-calculadora-web/README.md) | 📖 Documentación completa del proyecto | ✅ Completo |
+| [.gitlab-ci.yml](../proyectos-practicos/01-calculadora-web/.gitlab-ci.yml) | 🔄 Pipeline CI/CD | ✅ Funcional |
+| [Dockerfile](../proyectos-practicos/01-calculadora-web/Dockerfile) | 🐳 Multi-stage containerization | ✅ |
+| [docker-compose.yml](../proyectos-practicos/01-calculadora-web/docker-compose.yml) | 🐳 Orquestación completa | ✅ |
+| [pytest.ini](../proyectos-practicos/01-calculadora-web/pytest.ini) | 🧪 Configuración testing | ✅ |
+| [requirements.txt](../proyectos-practicos/01-calculadora-web/requirements.txt) | 📦 Dependencias proyecto | ✅ |
+| [.env.example](../proyectos-practicos/01-calculadora-web/.env.example) | ⚙️ Variables de entorno | ✅ |
 
 ### **Proyectos 2-4** 📋 **PLANIFICADOS**
 
@@ -234,14 +234,14 @@ Uso: `python -m evaluador [modulo] [--json] [--strict] [--quiet]`
 
 ### 🎯 **Para Principiantes**
 
-1. Empezar por [README.md](README.md) principal
-2. Revisar [docs/NAVEGACION.md](docs/NAVEGACION.md) para orientarse  
+1. Empezar por [README.md](../README.md) principal
+2. Revisar [docs/NAVEGACION.md](NAVEGACION.md) para orientarse  
 3. Seguir los módulos 1-8 en secuencia
 4. Cada módulo tiene su README específico
 
 ### ⚡ **Para Desarrolladores Experimentados**
 
-1. Revisar [docs/ESTADO_CURSO.md](docs/ESTADO_CURSO.md) para contexto
+1. Revisar [docs/ESTADO_CURSO.md](ESTADO_CURSO.md) para contexto
 2. Ir directamente a módulos de interés específico
 3. Enfocarse en proyectos prácticos
 4. Usar scripts de verificación para validar setup
