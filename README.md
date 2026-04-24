@@ -73,9 +73,25 @@ El curso crea y configura automáticamente el ambiente virtual.
    ```
 
 4. **Comienza por el módulo 01**: Cada carpeta tiene instrucciones detalladas
-5. **Sigue el orden**: Los módulos están diseñados secuencialmente  
+5. **Sigue el orden**: Los módulos están diseñados secuencialmente
 6. **Configura calidad**: El módulo 2.5 enseña herramientas profesionales
 7. **Practica constantemente**: Cada módulo incluye ejercicios prácticos
+
+### 🧪 Evaluar tu progreso
+
+El paquete [`evaluador/`](evaluador/) corre los `checks.py` de cada
+módulo y reporta score + competencias. No requiere dependencias
+externas (solo stdlib):
+
+```bash
+python -m evaluador                      # evalúa todos los módulos
+python -m evaluador 01-python-basico     # un módulo específico
+python -m evaluador --json               # genera progreso.json
+python -m evaluador --strict             # sale !=0 si falla (útil en CI)
+```
+
+Los pesos y criterios se documentan en [**RUBRICA.md**](RUBRICA.md).
+Las soluciones de referencia viven en `<módulo>/soluciones/`.
 
 ## 🆕 Novedades en Esta Versión
 
@@ -146,7 +162,7 @@ El curso crea y configura automáticamente el ambiente virtual.
 ## 🛠️ Herramientas que Aprenderás
 
 ### 🐍 Python y Ecosistema
-- Python 3.9+ con buenas prácticas
+- Python 3.12+ con buenas prácticas
 - Gestión de ambientes virtuales
 - Instalación y manejo de paquetes
 

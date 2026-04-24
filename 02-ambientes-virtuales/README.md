@@ -73,7 +73,7 @@ pip install -r requirements.txt
 ### Con conda:
 ```bash
 # Crear ambiente
-conda create -n nombre_ambiente python=3.9
+conda create -n nombre_ambiente python=3.12
 
 # Activar
 conda activate nombre_ambiente

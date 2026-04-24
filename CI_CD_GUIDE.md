@@ -26,7 +26,7 @@ El pipeline consta de 6 stages que se ejecutan secuencialmente:
 
 ### Requisitos Previos
 
-- **Python 3.9+** con `pip`
+- **Python 3.12+** con `pip`
 - **Node.js 16+** con `npm` (opcional, para herramientas de linting)
 - **Git** configurado
 
@@ -137,6 +137,19 @@ behave --format=json -o behave-results.json
 # Tests de módulos individuales
 python -m pytest 01-python-basico/test_module.py -v
 ```
+
+**Jobs específicos del pipeline** (`.gitlab-ci.yml`):
+
+| Job              | Qué corre                                                  | Dependencia      |
+| ---------------- | ---------------------------------------------------------- | ---------------- |
+| `test:unit`      | pytest de cada proyecto en `proyectos-practicos/` (matrix) | —                |
+| `test:bdd`       | behave sobre los `.feature` del curso                      | —                |
+| `test:evaluador` | Meta-tests del paquete `evaluador/` (`pytest tests/`)      | —                |
+| `test:modules`   | `python -m evaluador --json --strict` sobre los 9 módulos  | `test:evaluador` |
+
+`test:modules` publica `progreso.json` como artifact (30 días) con el
+score por módulo, competencias y detalle por check. Ver
+[RUBRICA.md](RUBRICA.md) para interpretación.
 
 ### Stage 4: Security
 

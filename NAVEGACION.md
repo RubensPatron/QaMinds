@@ -4,6 +4,9 @@
 
 ## 🚀 Inicio Rápido
 
+👉 **¿Primera vez?** Abre [**QUICKSTART.md**](QUICKSTART.md) — de repo
+clonado a primer check verde en ~15 minutos.
+
 ✅ **CONFIGURACIÓN AUTOMÁTICA DE AMBIENTE VIRTUAL**
 El curso maneja todo automáticamente. ¡Solo ejecuta el setup!
 
@@ -17,6 +20,21 @@ source venv/bin/activate  # Windows: venv\Scripts\activate
 # 3. Empezar con el primer módulo
 cd 01-python-basico/
 ```
+
+### 🧪 Evaluar tu progreso
+
+El paquete [`evaluador/`](evaluador/) corre los `checks.py` de cada
+módulo y reporta score, competencias y pistas de mejora:
+
+```bash
+python -m evaluador                      # todos los módulos
+python -m evaluador 01-python-basico     # uno solo
+python -m evaluador --json               # genera progreso.json
+python -m evaluador --strict             # sale != 0 si falla (para CI)
+```
+
+Consulta [**RUBRICA.md**](RUBRICA.md) para ver pesos, categorías y
+competencias.
 
 ---
 

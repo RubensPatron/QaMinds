@@ -3,7 +3,7 @@
 > **Acceso centralizado a toda la documentación del curso**
 
 **Estado**: ✅ **DOCUMENTACIÓN COMPLETA** - Todos los módulos y proyectos documentados
-**Última actualización**: 23 de abril de 2026
+**Última actualización**: 24 de abril de 2026
 
 ---
 
@@ -13,11 +13,25 @@
 | Documento | Descripción | Estado |
 |-----------|-------------|--------|
 | [README.md](README.md) | 🏠 Visión general del curso completo | ✅ Actualizado |
+| [QUICKSTART.md](QUICKSTART.md) | 🚀 Onboarding de ~15 min (clonar → primer check) | ✅ Completo |
+| [RUBRICA.md](RUBRICA.md) | 📏 Pesos, categorías y competencias del evaluador | ✅ Completo |
 | [ESTADO_CURSO.md](ESTADO_CURSO.md) | 📊 Progreso detallado y logros | ✅ Completo |
 | [NAVEGACION.md](NAVEGACION.md) | 🗺️ Guía de navegación rápida | ✅ Completo |
 | [INDICE_DOCUMENTACION.md](INDICE_DOCUMENTACION.md) | 📚 Este índice | ✅ Actual |
+| [CI_CD_GUIDE.md](CI_CD_GUIDE.md) | 🔄 Guía del pipeline GitLab CI/CD | ✅ Completo |
 | [requirements-master.txt](requirements-master.txt) | 📦 Dependencias completas (150+ paquetes) | ✅ Actualizado |
 | [setup_inicial.py](setup_inicial.py) | ⚙️ Script de configuración automática | ✅ Funcional |
+
+### 🧪 **Infraestructura de Evaluación**
+
+| Componente | Descripción | Estado |
+|------------|-------------|--------|
+| [evaluador/](evaluador/) | 📦 Paquete que corre los `checks.py` de cada módulo (stdlib-only) | ✅ Estable |
+| [tests/](tests/) | 🧪 Meta-tests del paquete evaluador (pytest, 53 tests) | ✅ Verde |
+| `<módulo>/checks.py` | 📝 Contrato declarativo de evaluación por módulo | ✅ 9/9 módulos |
+| `<módulo>/soluciones/` | 💡 Implementaciones de referencia | ✅ 9/9 módulos |
+
+Uso: `python -m evaluador [modulo] [--json] [--strict] [--quiet]`
 
 ---
 

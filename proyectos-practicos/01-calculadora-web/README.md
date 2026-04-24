@@ -52,7 +52,7 @@ Este proyecto es una calculadora web completa que demuestra las mejores práctic
 ### 📋 Prerrequisitos
 
 ```bash
-# Python 3.9 o superior
+# Python 3.12 o superior
 python --version
 
 # Git
