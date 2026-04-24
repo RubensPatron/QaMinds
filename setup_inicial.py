@@ -23,6 +23,22 @@ import sys
 from typing import Dict, List, Tuple
 
 # ===============================================
+# UTF-8 EVERYWHERE
+# ===============================================
+# Activa Python UTF-8 Mode si el interprete aun no lo tiene puesto.
+# Esto hace que todos los open() sin encoding, stdin/stdout/stderr y
+# rutas del filesystem usen UTF-8 en lugar del locale del sistema
+# (cp1252 en Windows suele romper emojis y acentos).
+os.environ.setdefault("PYTHONUTF8", "1")
+os.environ.setdefault("PYTHONIOENCODING", "utf-8")
+if hasattr(sys.stdout, "reconfigure"):
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+        sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, OSError):
+        pass
+
+# ===============================================
 # CONFIGURACIÓN GLOBAL
 # ===============================================
 

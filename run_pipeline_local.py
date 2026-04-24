@@ -9,6 +9,16 @@ import subprocess
 import sys
 from pathlib import Path
 
+# ---- UTF-8 everywhere ----
+os.environ.setdefault("PYTHONUTF8", "1")
+os.environ.setdefault("PYTHONIOENCODING", "utf-8")
+if hasattr(sys.stdout, "reconfigure"):
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+        sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, OSError):
+        pass
+
 
 def run_command(command, description, check_exit_code=True, cwd=None):
     """Ejecuta un comando y muestra el resultado"""

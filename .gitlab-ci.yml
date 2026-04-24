@@ -13,6 +13,15 @@ variables:
   DOCKER_DRIVER: overlay2
   DOCKER_TLS_CERTDIR: "/certs"
   SECURE_LOG_LEVEL: info
+  # ---- UTF-8 everywhere ----
+  # PYTHONUTF8=1 activa el Python UTF-8 Mode (PEP 540): fuerza que
+  # open(), stdin/stdout/stderr y el filesystem usen UTF-8 sin importar
+  # el locale del runner. PYTHONIOENCODING es respaldo para versiones
+  # previas y para subprocesos que no hereden PYTHONUTF8.
+  PYTHONUTF8: "1"
+  PYTHONIOENCODING: "utf-8"
+  LANG: "C.UTF-8"
+  LC_ALL: "C.UTF-8"
 
 # Cache para optimizar builds
 cache:
