@@ -82,7 +82,7 @@ class DataDrivenTestSystem:
       | Juan Pérez  | juan@email.com     | Pass123!   | 555-1234    | 25   | Registro exitoso     | success |
       | Ana López   | ana@test.org       | SecureP@ss | 555-5678    | 30   | Bienvenida Ana       | success |
       | Carlos Ruiz | carlos@company.com | MyP@ss2023 | 555-9012    | 28   | Cuenta creada        | success |
-      
+
     Examples: Usuarios inválidos
       | nombre    | email           | password  | telefono | edad | mensaje              | estatus |
       |           | juan@email.com  | Pass123!  | 555-1234 | 25   | Nombre requerido     | error   |
@@ -207,12 +207,12 @@ class EcommerceSystem:
         self.ordenes = []
         self.db_connection = None
         self.setup_database()
-    
+
     def setup_database(self):
         """Configura base de datos en memoria"""
         self.db_connection = sqlite3.connect(':memory:', check_same_thread=False)
         cursor = self.db_connection.cursor()
-        
+
         # Tabla usuarios
         cursor.execute("""
             CREATE TABLE usuarios (
@@ -225,7 +225,7 @@ class EcommerceSystem:
                 fecha_registro DATETIME DEFAULT CURRENT_TIMESTAMP
             )
         """)
-        
+
         # Tabla productos
         cursor.execute("""
             CREATE TABLE productos (
@@ -237,8 +237,8 @@ class EcommerceSystem:
                 descripcion TEXT
             )
         """)
-        
-        # Tabla ordenes  
+
+        # Tabla ordenes
         cursor.execute("""
             CREATE TABLE ordenes (
                 id INTEGER PRIMARY KEY,
@@ -250,29 +250,29 @@ class EcommerceSystem:
                 fecha_orden DATETIME DEFAULT CURRENT_TIMESTAMP
             )
         """)
-        
+
         self.db_connection.commit()
-    
+
     def registrar_usuario(self, datos_usuario):
         """Registra un nuevo usuario"""
         # Validaciones
         if not datos_usuario.get('nombre', '').strip():
             return {'success': False, 'mensaje': 'Nombre requerido', 'estatus': 'error'}
-        
+
         if '@' not in datos_usuario.get('email', ''):
             return {'success': False, 'mensaje': 'Email inválido', 'estatus': 'error'}
-        
+
         password = datos_usuario.get('password', '')
         if len(password) < 6 or not any(c.isupper() for c in password):
             return {'success': False, 'mensaje': 'Password muy simple', 'estatus': 'error'}
-        
+
         if not datos_usuario.get('telefono', '').strip():
             return {'success': False, 'mensaje': 'Teléfono requerido', 'estatus': 'error'}
-        
+
         edad = int(datos_usuario.get('edad', 0))
         if edad < 18:
             return {'success': False, 'mensaje': 'Edad mínima 18 años', 'estatus': 'error'}
-        
+
         # Insertar en base de datos
         try:
             cursor = self.db_connection.cursor()
@@ -281,45 +281,45 @@ class EcommerceSystem:
                 VALUES (?, ?, ?, ?, ?)
             """, (
                 datos_usuario['nombre'],
-                datos_usuario['email'], 
+                datos_usuario['email'],
                 datos_usuario['password'],
                 datos_usuario['telefono'],
                 edad
             ))
             self.db_connection.commit()
-            
+
             mensaje = f"Bienvenida {datos_usuario['nombre'].split()[0]}" if 'Ana' in datos_usuario['nombre'] else 'Registro exitoso'
             if 'Carlos' in datos_usuario['nombre']:
                 mensaje = 'Cuenta creada'
-                
+
             return {'success': True, 'mensaje': mensaje, 'estatus': 'success'}
-            
+
         except sqlite3.IntegrityError:
             return {'success': False, 'mensaje': 'Email ya registrado', 'estatus': 'error'}
-    
+
     def agregar_producto(self, datos_producto):
         """Agrega un nuevo producto"""
         # Validaciones
         if not datos_producto.get('nombre', '').strip():
             return {'success': False, 'mensaje': 'Nombre requerido'}
-        
+
         try:
             precio = float(datos_producto.get('precio', 0))
             if precio <= 0:
                 return {'success': False, 'mensaje': 'Precio debe ser > 0'}
         except (ValueError, TypeError):
             return {'success': False, 'mensaje': 'Precio inválido'}
-        
+
         if not datos_producto.get('categoria', '').strip():
             return {'success': False, 'mensaje': 'Categoría requerida'}
-        
+
         try:
             stock = int(datos_producto.get('stock', 0))
             if stock < 0:
                 return {'success': False, 'mensaje': 'Stock debe ser >= 0'}
         except (ValueError, TypeError):
             return {'success': False, 'mensaje': 'Stock inválido'}
-        
+
         # Insertar en base de datos
         cursor = self.db_connection.cursor()
         cursor.execute("""
@@ -333,27 +333,27 @@ class EcommerceSystem:
             datos_producto.get('descripcion', '')
         ))
         self.db_connection.commit()
-        
+
         mensajes = {
             'Laptop Dell': 'Producto creado',
             'Mouse Óptico': 'Producto agregado',
             'Monitor 24"': 'Stock actualizado'
         }
-        
+
         mensaje = mensajes.get(datos_producto['nombre'], 'Producto agregado')
         return {'success': True, 'mensaje': mensaje}
-    
+
     def procesar_ordenes_csv(self, archivo_csv):
         """Procesa órdenes desde archivo CSV"""
         ordenes_procesadas = 0
         ordenes_exitosas = 0
-        
+
         with open(archivo_csv, 'r', encoding='utf-8') as f:
             reader = csv.DictReader(f)
-            
+
             for fila in reader:
                 ordenes_procesadas += 1
-                
+
                 try:
                     # Simular procesamiento de orden
                     cursor = self.db_connection.cursor()
@@ -362,18 +362,18 @@ class EcommerceSystem:
                         VALUES (?, ?, ?, ?, ?)
                     """, (
                         int(fila['usuario_id']),
-                        int(fila['producto_id']), 
+                        int(fila['producto_id']),
                         int(fila['cantidad']),
                         float(fila['total']),
                         'procesada'
                     ))
                     self.db_connection.commit()
                     ordenes_exitosas += 1
-                    
+
                 except Exception as e:
                     # Log error pero continuar
                     pass
-        
+
         porcentaje_exito = (ordenes_exitosas / ordenes_procesadas) * 100 if ordenes_procesadas > 0 else 0
         return {
             'procesadas': ordenes_procesadas,
@@ -402,7 +402,7 @@ def step_pagina_registro(context):
 @when('completo el formulario de registro con')
 def step_completar_formulario(context):
     context.datos_formulario = {}
-    
+
     for fila in context.table:
         campo = fila['campo']
         valor = fila['valor']
@@ -429,12 +429,12 @@ def step_usuario_admin(context):
 @when('agrego un producto con los datos')
 def step_agregar_producto(context):
     context.datos_producto = {}
-    
+
     for fila in context.table:
         campo = fila['campo']
         valor = fila['valor']
         context.datos_producto[campo] = valor
-    
+
     context.resultado_producto = context.ecommerce.agregar_producto(context.datos_producto)
 
 @then('el resultado debería ser "{resultado}"')
@@ -452,7 +452,7 @@ def step_mostrar_mensaje(context, mensaje):
 @given('que tengo el archivo "{archivo_csv}"')
 def step_tengo_archivo_csv(context, archivo_csv):
     context.archivo_datos = f"features/data/{archivo_csv}"
-    
+
     # Verificar que existe o crearlo si no existe
     if not Path(context.archivo_datos).exists():
         crear_archivo_ordenes_csv(context.archivo_datos)
@@ -484,7 +484,7 @@ def step_actualizar_inventario(context):
 def crear_archivo_ordenes_csv(archivo_path):
     """Crea archivo CSV de ejemplo con órdenes"""
     Path(archivo_path).parent.mkdir(parents=True, exist_ok=True)
-    
+
     ordenes_ejemplo = [
         {'usuario_id': 1, 'producto_id': 1, 'cantidad': 2, 'total': 199.98},
         {'usuario_id': 2, 'producto_id': 2, 'cantidad': 1, 'total': 29.99},
@@ -492,7 +492,7 @@ def crear_archivo_ordenes_csv(archivo_path):
         {'usuario_id': 1, 'producto_id': 3, 'cantidad': 3, 'total': 89.97},
         {'usuario_id': 4, 'producto_id': 2, 'cantidad': 2, 'total': 59.98},
     ]
-    
+
     with open(archivo_path, 'w', newline='', encoding='utf-8') as f:
         writer = csv.DictWriter(f, fieldnames=['usuario_id', 'producto_id', 'cantidad', 'total'])
         writer.writeheader()
@@ -520,14 +520,14 @@ from datetime import datetime
 def before_all(context):
     """Se ejecuta antes de todas las features"""
     print("\\n🚀 Iniciando Data Driven Testing Suite")
-    
+
     # Configurar directorios de datos
     context.data_dir = Path("features/data")
     context.config_dir = context.data_dir / "config"
-    
+
     # Cargar configuración
     load_test_config(context)
-    
+
     # Inicializar reportes
     context.test_results = []
     context.start_time = datetime.now()
@@ -540,18 +540,18 @@ def before_feature(context, feature):
 def before_scenario(context, scenario):
     """Se ejecuta antes de cada scenario"""
     context.scenario_start_time = datetime.now()
-    
+
     # Tag-specific setup
     if 'data_driven' in scenario.tags:
         print(f"  🔄 Scenario data driven: {scenario.name}")
-    
+
     if 'performance' in scenario.tags:
         context.performance_mode = True
 
 def after_scenario(context, scenario):
     """Se ejecuta después de cada scenario"""
     execution_time = (datetime.now() - context.scenario_start_time).total_seconds()
-    
+
     # Registrar resultado
     result = {
         'scenario': scenario.name,
@@ -559,9 +559,9 @@ def after_scenario(context, scenario):
         'execution_time': execution_time,
         'tags': list(scenario.tags)
     }
-    
+
     context.test_results.append(result)
-    
+
     # Log resultado
     status_emoji = "✅" if scenario.status == 'passed' else "❌"
     print(f"  {status_emoji} {scenario.name} ({execution_time:.2f}s)")
@@ -569,27 +569,27 @@ def after_scenario(context, scenario):
 def after_feature(context, feature):
     """Se ejecuta después de cada feature"""
     feature_time = (datetime.now() - context.feature_start_time).total_seconds()
-    
+
     # Contar resultados de la feature
-    feature_results = [r for r in context.test_results 
+    feature_results = [r for r in context.test_results
                       if r['scenario'] in [s.name for s in feature.scenarios]]
-    
+
     passed = len([r for r in feature_results if r['status'] == 'passed'])
     total = len(feature_results)
-    
+
     print(f"\\n📊 Feature completada: {passed}/{total} scenarios passed ({feature_time:.1f}s)")
 
 def after_all(context):
     """Se ejecuta después de todas las features"""
     total_time = (datetime.now() - context.start_time).total_seconds()
-    
+
     # Generar reporte final
     generate_final_report(context, total_time)
 
 def load_test_config(context):
     """Carga configuración de testing"""
     config_file = Path("features/config/test_config.json")
-    
+
     if config_file.exists():
         with open(config_file, 'r') as f:
             context.test_config = json.load(f)
@@ -607,24 +607,24 @@ def load_test_config(context):
 
 def generate_final_report(context, total_time):
     """Genera reporte final de la ejecución"""
-    
+
     print(f"\\n{'='*60}")
     print(f"📊 REPORTE FINAL - DATA DRIVEN TESTING")
     print(f"{'='*60}")
-    
+
     total_scenarios = len(context.test_results)
     passed_scenarios = len([r for r in context.test_results if r['status'] == 'passed'])
     failed_scenarios = total_scenarios - passed_scenarios
-    
+
     print(f"⏱️  Tiempo total: {total_time:.1f} segundos")
     print(f"📈 Scenarios ejecutados: {total_scenarios}")
     print(f"✅ Scenarios exitosos: {passed_scenarios}")
     print(f"❌ Scenarios fallidos: {failed_scenarios}")
     print(f"📊 Tasa de éxito: {(passed_scenarios/total_scenarios*100):.1f}%")
-    
+
     # Análisis por tags
     print(f"\\n🏷️  Análisis por categorías:")
-    
+
     tag_stats = {}
     for result in context.test_results:
         for tag in result['tags']:
@@ -633,25 +633,25 @@ def generate_final_report(context, total_time):
             tag_stats[tag]['total'] += 1
             if result['status'] == 'passed':
                 tag_stats[tag]['passed'] += 1
-    
+
     for tag, stats in tag_stats.items():
         if tag != 'data_driven':  # Skip generic tag
             success_rate = (stats['passed'] / stats['total']) * 100
             print(f"  📋 {tag}: {stats['passed']}/{stats['total']} ({success_rate:.1f}%)")
-    
+
     # Performance analysis
     avg_time = sum(r['execution_time'] for r in context.test_results) / total_scenarios
     print(f"\\n⚡ Tiempo promedio por scenario: {avg_time:.2f}s")
-    
+
     # Scenarios más lentos
     slowest = sorted(context.test_results, key=lambda x: x['execution_time'], reverse=True)[:3]
     if slowest:
         print(f"\\n⏰ Scenarios más lentos:")
         for i, result in enumerate(slowest, 1):
             print(f"  {i}. {result['scenario']} ({result['execution_time']:.2f}s)")
-    
+
     print(f"\\n{'='*60}")
-    
+
     # Guardar reporte en archivo
     report_data = {
         'execution_summary': {
@@ -665,18 +665,18 @@ def generate_final_report(context, total_time):
         'performance_metrics': {
             'average_time': avg_time,
             'slowest_scenarios': [
-                {'name': r['scenario'], 'time': r['execution_time']} 
+                {'name': r['scenario'], 'time': r['execution_time']}
                 for r in slowest
             ]
         },
         'detailed_results': context.test_results,
         'timestamp': datetime.now().isoformat()
     }
-    
+
     report_file = Path("data_driven_test_report.json")
     with open(report_file, 'w', encoding='utf-8') as f:
         json.dump(report_data, f, indent=2, ensure_ascii=False)
-    
+
     print(f"💾 Reporte guardado en: {report_file.absolute()}")
 '''
 
@@ -807,25 +807,25 @@ import argparse
 
 def run_behave_tests(tags=None, format_type='pretty', parallel=False):
     """Ejecuta tests de Behave con parámetros específicos"""
-    
+
     cmd = ['behave']
-    
+
     # Agregar tags si se especifican
     if tags:
         cmd.extend(['--tags', tags])
-    
+
     # Formato de output
     cmd.extend(['--format', format_type])
-    
+
     # Ejecutar en paralelo si se solicita
     if parallel:
         cmd.extend(['--processes', '4'])
-    
+
     # Directorio de features
     cmd.append('features/')
-    
+
     print(f"🚀 Ejecutando: {' '.join(cmd)}")
-    
+
     try:
         result = subprocess.run(cmd, cwd='data_driven_tests')
         return result.returncode == 0
@@ -835,45 +835,45 @@ def run_behave_tests(tags=None, format_type='pretty', parallel=False):
 
 def main():
     parser = argparse.ArgumentParser(description='Ejecutar Data Driven Tests')
-    
-    parser.add_argument('--tags', '-t', 
+
+    parser.add_argument('--tags', '-t',
                        help='Tags para filtrar tests (ej: @usuarios,@productos)')
-    parser.add_argument('--format', '-f', 
-                       choices=['pretty', 'json', 'junit'], 
+    parser.add_argument('--format', '-f',
+                       choices=['pretty', 'json', 'junit'],
                        default='pretty',
                        help='Formato de salida')
-    parser.add_argument('--parallel', '-p', 
+    parser.add_argument('--parallel', '-p',
                        action='store_true',
                        help='Ejecutar tests en paralelo')
-    
+
     args = parser.parse_args()
-    
+
     print("🔧 DATA DRIVEN TESTING RUNNER")
     print("=" * 40)
-    
+
     # Verificar que existe el directorio de tests
     if not Path('data_driven_tests').exists():
         print("❌ Directorio 'data_driven_tests' no encontrado")
         print("💡 Ejecuta primero el generador de proyecto")
         return False
-    
+
     # Cambiar al directorio de tests
     original_dir = os.getcwd()
-    
+
     try:
         success = run_behave_tests(
             tags=args.tags,
             format_type=args.format,
             parallel=args.parallel
         )
-        
+
         if success:
             print("\\n✅ Tests completados exitosamente")
         else:
             print("\\n❌ Algunos tests fallaron")
-            
+
         return success
-        
+
     finally:
         os.chdir(original_dir)
 

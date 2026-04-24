@@ -1,7 +1,7 @@
 # Pipeline Básico de GitLab CI/CD
 # Este es un ejemplo de configuración básica para un pipeline de Python
 
-image: python:3.9-slim
+image: python:3.12-slim
 
 variables:
   PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"

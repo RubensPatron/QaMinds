@@ -151,7 +151,7 @@
   ],
   "ignoreRegExpList": [
     "inline-code",
-    "code-blocks", 
+    "code-blocks",
     "urls",
     "file-paths",
     "version-numbers",

@@ -321,7 +321,7 @@ authors = [
     {name = "Tu Nombre", email = "tu@email.com"}
 ]
 license = {text = "MIT"}
-requires-python = ">=3.8"
+requires-python = ">=3.12"
 dependencies = [
     "requests>=2.28.0",
     "click>=8.1.0"
@@ -485,7 +485,7 @@ repos:
     hooks:
       - id: requirements-txt-fixer  # Ordenar requirements.txt
       - id: check-requirements-txt  # Validar formato
-  
+
   - repo: https://github.com/jazzband/pip-tools
     rev: 6.14.0
     hooks:
@@ -616,7 +616,7 @@ format:
 ### Docker + Requirements
 ```dockerfile
 # Dockerfile optimizado con pip
-FROM python:3.11-slim
+FROM python:3.12-slim
 
 WORKDIR /app
 
@@ -659,31 +659,31 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: [3.9, 3.10, 3.11]
-    
+        python-version: [3.12, 3.13, 3.14]
+
     steps:
     - uses: actions/checkout@v3
-    
+
     - name: Set up Python ${{ matrix.python-version }}
       uses: actions/setup-python@v4
       with:
         python-version: ${{ matrix.python-version }}
-    
+
     - name: Cache pip dependencies
       uses: actions/cache@v3
       with:
         path: ~/.cache/pip
         key: ${{ runner.os }}-pip-${{ hashFiles('requirements/testing.txt') }}
-    
+
     - name: Install dependencies
       run: |
         python -m pip install --upgrade pip
         pip install -r requirements/testing.txt
-    
+
     - name: Run tests
       run: |
         pytest tests/ --cov=src/ --cov-report=xml
-    
+
     - name: Upload coverage to Codecov
       uses: codecov/codecov-action@v3
 ```

@@ -8,12 +8,10 @@ import importlib.util
 import json
 import os
 import shutil
-import subprocess
 import sys
-import tempfile
 from datetime import datetime
 from pathlib import Path
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict
 
 
 class VerificadorModulo8:
@@ -349,10 +347,10 @@ class VerificadorModulo8:
                         i < len(ejercicios.ejercicios)
                         and nombre in ejercicios.ejercicios[i]
                     ):
-                        print(f"    ✅ Ejercicio {i+1}: {nombre}")
+                        print(f"    ✅ Ejercicio {i + 1}: {nombre}")
                     else:
-                        print(f"    ⚠️  Ejercicio {i+1}: Nombre no coincide")
-                        self.warnings.append(f"Nombre de ejercicio {i+1} no coincide")
+                        print(f"    ⚠️  Ejercicio {i + 1}: Nombre no coincide")
+                        self.warnings.append(f"Nombre de ejercicio {i + 1} no coincide")
             else:
                 print("  ⚠️  Lista de ejercicios no encontrada o incorrecta")
                 self.warnings.append("Lista de ejercicios no válida")
@@ -550,27 +548,23 @@ class VerificadorModulo8:
             "timestamp": datetime.now().isoformat(),
         }
 
-    def generar_reporte_final(
+    def generar_reporte_final(  # noqa: C901
         self, puntuacion: float, tests_exitosos: int, tests_totales: int
     ):
         """Generar reporte final de verificación"""
-        print(f"\n{'='*70}")
+        print(f"\n{'=' * 70}")
         print("📊 REPORTE FINAL DE VERIFICACIÓN")
-        print(f"{'='*70}")
+        print(f"{'=' * 70}")
 
         # Estado general
         if puntuacion >= 90:
             estado = "🌟 EXCELENTE"
-            color = "verde"
         elif puntuacion >= 80:
             estado = "✅ APROBADO"
-            color = "verde"
         elif puntuacion >= 70:
             estado = "⚠️  SUFICIENTE"
-            color = "amarillo"
         else:
             estado = "❌ NECESITA MEJORAS"
-            color = "rojo"
 
         print(f"\n🎯 ESTADO GENERAL: {estado}")
         print(f"📈 PUNTUACIÓN: {puntuacion:.1f}/100")
@@ -624,7 +618,7 @@ class VerificadorModulo8:
         print("  4. 📚 Completar documentación")
         print("  5. 🎉 ¡Celebrar el progreso!")
 
-        print(f"\n{'='*70}")
+        print(f"\n{'=' * 70}")
 
         # Crear certificado de completitud si está aprobado
         if puntuacion >= 80:

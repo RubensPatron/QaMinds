@@ -1,0 +1,78 @@
+# Task Manager Mobile - Docker Compose
+# Development environment setup
+
+version: '3.8'
+
+services:
+  # Task Manager API
+  api:
+    build: .
+    container_name: task-manager-api
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=development
+      - FLASK_DEBUG=1
+    volumes:
+      - ./backend:/app/backend
+      - ./data:/app/data
+      - ./logs:/app/logs
+    networks:
+      - task-manager-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  # Testing container (for running tests)
+  test:
+    build: .
+    container_name: task-manager-tests
+    environment:
+      - FLASK_ENV=testing
+      - PYTHONPATH=/app
+    volumes:
+      - ./:/app
+      - ./reports:/app/reports
+    networks:
+      - task-manager-network
+    command: >
+      sh -c "python -m pytest tests/ -v --cov=backend
+             --cov-report=html:/app/reports/coverage
+             --cov-report=xml:/app/reports/coverage.xml"
+    depends_on:
+      - api
+    profiles:
+      - testing
+
+  # BDD Testing container
+  bdd-test:
+    build: .
+    container_name: task-manager-bdd
+    environment:
+      - FLASK_ENV=testing
+      - PYTHONPATH=/app
+    volumes:
+      - ./:/app
+      - ./reports:/app/reports
+    networks:
+      - task-manager-network
+    command: >
+      sh -c "behave features/api/
+             --format=html --outfile=/app/reports/bdd_report.html
+             --format=json --outfile=/app/reports/bdd_report.json"
+    depends_on:
+      - api
+    profiles:
+      - bdd-testing
+
+networks:
+  task-manager-network:
+    driver: bridge
+
+volumes:
+  task-manager-data:
+  task-manager-logs:

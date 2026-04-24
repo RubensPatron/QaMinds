@@ -15,21 +15,18 @@ Versión: 2.0.0
 ===============================================
 """
 
-import json
 import os
 import platform
 import shutil
 import subprocess
 import sys
-import urllib.request
-from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Tuple
 
 # ===============================================
 # CONFIGURACIÓN GLOBAL
 # ===============================================
 
-PYTHON_MIN_VERSION = (3, 9)
+PYTHON_MIN_VERSION = (3, 12)
 COURSE_MODULES = [
     "01-python-basico",
     "02-ambientes-virtuales",
@@ -45,7 +42,7 @@ COURSE_MODULES = [
 
 REQUIRED_TOOLS = {
     "git": "Git para control de versiones",
-    "python": "Python 3.9+ requerido",
+    "python": "Python 3.12+ requerido",
     "pip": "Package manager de Python",
 }
 
@@ -78,9 +75,9 @@ class Colors:
 def print_header(title: str) -> None:
     """Imprime un header decorado"""
     width = 60
-    print(f"\n{Colors.CYAN}{'='*width}")
+    print(f"\n{Colors.CYAN}{'=' * width}")
     print(f"{title.center(width)}")
-    print(f"{'='*width}{Colors.END}\n")
+    print(f"{'=' * width}{Colors.END}\n")
 
 
 def print_success(message: str) -> None:
@@ -225,7 +222,8 @@ def ensure_virtual_environment(venv_path: str = "venv") -> bool:
     if os.path.exists(venv_path):
         print_info(f"📁 Ambiente virtual '{venv_path}' encontrado")
         print_warning("🔄 Para continuar, necesitas activar el ambiente virtual:")
-        print(f"""
+        print(
+            f"""
 {Colors.CYAN}Ejecuta estos comandos y luego vuelve a ejecutar el script:
 
 {Colors.YELLOW}# Activar ambiente virtual
@@ -233,7 +231,8 @@ def ensure_virtual_environment(venv_path: str = "venv") -> bool:
 
 # Ejecutar setup nuevamente
 python setup_inicial.py{Colors.END}
-""")
+"""
+        )
         return False
 
     # Crear nuevo ambiente virtual
@@ -242,7 +241,8 @@ python setup_inicial.py{Colors.END}
 
     if success:
         print_success(f"✅ Ambiente virtual '{venv_path}' creado correctamente")
-        print(f"""
+        print(
+            f"""
 {Colors.CYAN}🎉 ¡Ambiente virtual listo!
 
 {Colors.YELLOW}SIGUIENTES PASOS:
@@ -253,7 +253,8 @@ python setup_inicial.py{Colors.END}
    python setup_inicial.py
 
 3. ¡Comienza a programar!{Colors.END}
-""")
+"""
+        )
         return False  # Retorna False para que el usuario active manualmente
     else:
         print_error("❌ Error creando ambiente virtual")
@@ -430,7 +431,8 @@ def install_android_tools_info() -> None:
     """Muestra información para instalar herramientas de Android"""
     print_header("Configuración de Android (Módulo 8)")
 
-    print(f"""
+    print(
+        f"""
 {Colors.CYAN}Para completar la configuración de Android Studio:
 
 1. 📱 Descargar Android Studio:
@@ -449,16 +451,18 @@ def install_android_tools_info() -> None:
    adb devices
    emulator -list-avds
 
-{Colors.YELLOW}💡 Tip: El módulo 08-android-studio contiene 
+{Colors.YELLOW}💡 Tip: El módulo 08-android-studio contiene
    instrucciones detalladas paso a paso.{Colors.END}
-""")
+"""
+    )
 
 
 def install_appium_info() -> None:
     """Muestra información para instalar Appium"""
     print_header("Configuración de Appium (Módulo 7)")
 
-    print(f"""
+    print(
+        f"""
 {Colors.CYAN}Para completar la configuración de Appium:
 
 1. 📦 Instalar Node.js:
@@ -477,9 +481,10 @@ def install_appium_info() -> None:
 5. ✅ Verificar instalación:
    appium --version
 
-{Colors.YELLOW}💡 Tip: El módulo 07-appium-mobile-testing 
+{Colors.YELLOW}💡 Tip: El módulo 07-appium-mobile-testing
    incluye scripts de verificación automática.{Colors.END}
-""")
+"""
+    )
 
 
 # ===============================================
@@ -504,7 +509,8 @@ def generate_setup_report(
     total_modules = len(COURSE_MODULES)
     modules_ok = sum(course_structure.values())
 
-    print(f"""
+    print(
+        f"""
 {Colors.BOLD}📊 RESUMEN GENERAL{Colors.END}
 ├─ Herramientas requeridas: {required_ok}/{total_required} ✓
 ├─ Herramientas opcionales: {sum(optional_tools.values())}/{len(optional_tools)} ✓
@@ -513,7 +519,8 @@ def generate_setup_report(
 ├─ Dependencias: {'✅' if deps_installed else '❌'}
 └─ Pre-commit hooks: {'✅' if precommit_setup else '❌'}
 
-""")
+"""
+    )
 
     # Detalles por categoría
     print(f"{Colors.BOLD}🔧 HERRAMIENTAS REQUERIDAS{Colors.END}")
@@ -535,9 +542,10 @@ def generate_setup_report(
     system_ready = required_ok == total_required and venv_created and deps_installed
 
     if system_ready:
-        print(f"""
+        print(
+            f"""
 {Colors.GREEN}{Colors.BOLD}🎉 ¡SISTEMA LISTO PARA COMENZAR!{Colors.END}
-        
+
 Próximos pasos:
 1. Activa tu entorno virtual: {get_activation_script()}
 2. Comienza con el módulo 01-python-basico
@@ -545,17 +553,20 @@ Próximos pasos:
 4. Implementa los proyectos prácticos
 
 {Colors.CYAN}¡Disfruta aprendiendo Python! 🐍{Colors.END}
-""")
+"""
+        )
     else:
-        print(f"""
+        print(
+            f"""
 {Colors.YELLOW}{Colors.BOLD}⚠️  CONFIGURACIÓN INCOMPLETA{Colors.END}
 
 Revisa los elementos marcados con ❌ arriba.
 Consulta la documentación de cada módulo para instrucciones específicas.
 
-{Colors.BLUE}💡 Puedes ejecutar este script nuevamente después de 
+{Colors.BLUE}💡 Puedes ejecutar este script nuevamente después de
    instalar las herramientas faltantes.{Colors.END}
-""")
+"""
+        )
 
 
 # ===============================================
@@ -567,12 +578,13 @@ def setup_main():
     """Función principal del setup"""
     print_header("🐍 SETUP INICIAL - CURSO DE PYTHON COMPLETO")
 
-    print(f"""
-{Colors.CYAN}Este script configurará automáticamente tu entorno 
+    print(
+        f"""
+{Colors.CYAN}Este script configurará automáticamente tu entorno
 de desarrollo para el curso completo de Python.
 
 Incluye configuración para:
-• Módulos 1-8 (Básico → Intermedio → Avanzado)  
+• Módulos 1-8 (Básico → Intermedio → Avanzado)
 • Proyectos prácticos integrados
 • Testing BDD y mobile con Appium
 • CI/CD con GitLab
@@ -582,7 +594,8 @@ Incluye configuración para:
 El script creará y configurará todo automáticamente.
 ¡No necesitas configurar nada manualmente!{Colors.END}
 
-""")
+"""
+    )
 
     # Confirmación del usuario
     response = input(f"{Colors.YELLOW}¿Continuar con el setup? (Y/n): {Colors.END}")
@@ -605,7 +618,7 @@ El script creará y configurará todo automáticamente.
     # 2. Verificar estructura del curso
     print_header("2. VERIFICACIÓN DE ESTRUCTURA")
     course_structure = verify_course_structure()
-    module_details = check_module_completeness()
+    check_module_completeness()
 
     # 3. Asegurar ambiente virtual (NUEVO FLUJO AUTOMÁTICO)
     print_header("3. CONFIGURACIÓN DE AMBIENTE VIRTUAL")

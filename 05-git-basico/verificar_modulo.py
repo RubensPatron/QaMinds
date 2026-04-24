@@ -11,7 +11,7 @@ import subprocess
 import sys
 from datetime import datetime
 from pathlib import Path
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List
 
 
 class VerificadorGit:
@@ -311,13 +311,10 @@ class VerificadorGit:
         # Determinar estado general
         if len(self.errores) == 0:
             estado = "COMPLETADO"
-            emoji = "🎉"
         elif porcentaje_completitud >= 80:
             estado = "CASI COMPLETO"
-            emoji = "⚠️"
         else:
             estado = "INCOMPLETO"
-            emoji = "❌"
 
         reporte = {
             "modulo": "05-git-basico",
@@ -367,7 +364,9 @@ class VerificadorGit:
         estado_emoji = (
             "🎉"
             if reporte["estado"] == "COMPLETADO"
-            else "⚠️" if reporte["estado"] == "CASI COMPLETO" else "❌"
+            else "⚠️"
+            if reporte["estado"] == "CASI COMPLETO"
+            else "❌"
         )
 
         print(f"📁 Módulo: {reporte['modulo']}")

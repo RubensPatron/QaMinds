@@ -4,7 +4,6 @@ Script para ejecutar el pipeline de CI/CD localmente
 Simula los mismos pasos que se ejecutan en GitLab CI/CD
 """
 
-import json
 import os
 import subprocess
 import sys
@@ -13,9 +12,9 @@ from pathlib import Path
 
 def run_command(command, description, check_exit_code=True, cwd=None):
     """Ejecuta un comando y muestra el resultado"""
-    print(f"\n{'='*50}")
+    print(f"\n{'=' * 50}")
     print(f"🔄 {description}")
-    print(f"{'='*50}")
+    print(f"{'=' * 50}")
     print(f"Comando: {command}")
 
     try:

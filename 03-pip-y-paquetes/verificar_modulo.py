@@ -7,7 +7,6 @@ Ejecuta pruebas básicas y verifica la funcionalidad del sistema de paquetes.
 """
 
 import importlib.util
-import os
 import shutil
 import subprocess
 import sys
@@ -239,7 +238,7 @@ def generar_reporte_modulo():
             print(f"❌ {archivo} - {descripcion}")
 
     print(
-        f"\n📈 Completitud de archivos: {archivos_completos}/{len(archivos_esperados)} ({archivos_completos/len(archivos_esperados)*100:.1f}%)"
+        f"\n📈 Completitud de archivos: {archivos_completos}/{len(archivos_esperados)} ({archivos_completos / len(archivos_esperados) * 100:.1f}%)"
     )
 
     # Verificar funcionalidades
@@ -266,7 +265,7 @@ def generar_reporte_modulo():
         print(f"{status} {nombre}")
 
     print(
-        f"\n📈 Funcionalidades operativas: {funcionalidades_ok}/{len(verificaciones)} ({funcionalidades_ok/len(verificaciones)*100:.1f}%)"
+        f"\n📈 Funcionalidades operativas: {funcionalidades_ok}/{len(verificaciones)} ({funcionalidades_ok / len(verificaciones) * 100:.1f}%)"
     )
 
     # Conclusión

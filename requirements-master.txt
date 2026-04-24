@@ -61,7 +61,7 @@ urllib3>=2.0.2
 # SQLAlchemy y drivers
 sqlalchemy>=2.0.15
 psycopg2-binary>=2.9.6
-sqlite3; python_version>="3.7"  # Built-in
+# sqlite3 es modulo de la stdlib, no se instala via pip
 
 # Migraciones
 alembic>=1.11.1
@@ -79,7 +79,8 @@ uiautomator2>=2.16.23
 # ===== CONTAINERIZACIÓN Y DEVOPS =====
 # Docker
 docker>=6.1.2
-docker-compose>=1.29.2
+# docker-compose (Python package) esta abandonado y fija PyYAML<6,
+# lo que entra en conflicto con pyyaml>=6.0. Usar 'docker compose' (plugin V2).
 
 # Environment management
 python-decouple>=3.8
@@ -142,7 +143,7 @@ cryptography>=41.0.1
 
 # ===== CI/CD Y DEPLOYMENT =====
 # GitLab CI específico
-gitlab-ci-lint>=0.1.0
+# gitlab-ci-lint no disponible para Python >=3.6; usar `glab ci lint` o API
 python-gitlab>=3.15.0
 
 # Environment detection
@@ -150,9 +151,10 @@ coverage>=7.2.7
 tox>=4.6.0
 
 # ===== MOBILE Y DESKTOP TESTING =====
-# Desktop automation
-pyautogui>=0.9.54
-pynput>=1.7.6
+# Desktop automation (solo Windows/macOS; en Linux evdev requiere
+# headers del kernel y X11 no disponibles en imagenes slim)
+pyautogui>=0.9.54; sys_platform != "linux"
+pynput>=1.7.6; sys_platform != "linux"
 
 # Image processing (para OCR en tests)
 pillow>=9.5.0
@@ -223,7 +225,7 @@ pytest-asyncio>=0.21.0  # Para testing asíncrono
 # BDD Testing
 behave>=1.2.6
 
-# Mobile Testing  
+# Mobile Testing
 appium-python-client>=2.6.0
 selenium>=4.0.0
 
@@ -279,7 +281,7 @@ jupyter>=1.0.0
 ipython>=8.5.0
 
 # Debugging
-pdb++>=0.10.0
+pdbpp>=0.10.0
 ipdb>=0.13.0
 
 # Performance profiling

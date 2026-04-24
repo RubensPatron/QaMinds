@@ -12,10 +12,10 @@ stages:
 
 # Variables globales
 variables:
-  PYTHON_VERSION: "3.9"
+  PYTHON_VERSION: "3.11"
   PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
   DOCKER_IMAGE_TAG: "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA"
-  
+
 # Cache configuration
 cache:
   paths:
@@ -57,24 +57,19 @@ validate:code-quality:
     - pip install flake8 black isort mypy bandit
   script:
     # Verificar formato de código con Black
-    - black --check --diff src/ tests/ || (echo "❌ Código no formateado correctamente" && exit 1)
-    
+    - black --check --line-length=88 src/ tests/ features/
     # Verificar orden de imports con isort
-    - isort --check-only --diff src/ tests/ || (echo "❌ Imports no ordenados correctamente" && exit 1)
-    
+    - isort --check-only --profile black --line-length=88 src/ tests/ features/
     # Análisis estático con flake8
-    - flake8 src/ tests/ --max-line-length=88 --extend-ignore=E203,W503
-    
-    # Verificación de tipos con mypy
-    - mypy src/ --ignore-missing-imports --no-strict-optional
-    
-    # Análisis de seguridad con bandit
+    - flake8 src/ tests/ features/ --max-line-length=88 --extend-ignore=E203,W503
+    # Verificación de tipos con mypy (no bloqueante)
+    - mypy src/ --ignore-missing-imports --no-strict-optional || echo "mypy warnings"
+    # Análisis de seguridad con bandit (no bloqueante)
     - bandit -r src/ -f json -o bandit-report.json || true
   artifacts:
     reports:
       codequality: bandit-report.json
     expire_in: 1 week
-  allow_failure: true
 
 # ===============================================
 # STAGE: TEST
@@ -83,25 +78,23 @@ validate:code-quality:
 test:unit:
   stage: test
   image: python:${PYTHON_VERSION}-slim
-  services:
-    - name: python:${PYTHON_VERSION}-slim
   before_script:
     - apt-get update -qq && apt-get install -y -qq git curl
     - python -m venv venv
     - source venv/bin/activate
     - pip install --upgrade pip
     - pip install -r requirements.txt
-    - pip install coverage pytest-html pytest-json-report
   script:
-    - cd src && python -m pytest ../tests/ 
-        --cov=. 
-        --cov-report=xml:../coverage.xml 
-        --cov-report=html:../htmlcov 
-        --html=../test-report.html 
-        --json-report --json-report-file=../test-report.json
-        --junitxml=../junit.xml
+    - python -m pytest tests/
+        --cov=src
+        --cov-report=xml:coverage.xml
+        --cov-report=html:htmlcov
+        --cov-report=term-missing
+        --cov-fail-under=80
+        --junitxml=junit.xml
         -v
   artifacts:
+    when: always
     reports:
       junit: junit.xml
       coverage_report:
@@ -109,8 +102,6 @@ test:unit:
         path: coverage.xml
     paths:
       - htmlcov/
-      - test-report.html
-      - test-report.json
     expire_in: 1 week
   coverage: '/TOTAL.*\s+(\d+%)$/'
 
@@ -126,21 +117,21 @@ test:integration:
     - source venv/bin/activate
     - pip install --upgrade pip
     - pip install -r requirements.txt
-    
+
     # Configurar ChromeDriver para Selenium
     - wget -O /tmp/chromedriver.zip https://chromedriver.storage.googleapis.com/114.0.5735.90/chromedriver_linux64.zip
     - unzip /tmp/chromedriver.zip -d /usr/local/bin/
     - chmod +x /usr/local/bin/chromedriver
-    
+
     # Iniciar aplicación en background
     - cd src && python app.py &
     - sleep 10  # Esperar a que inicie la aplicación
   script:
     # Ejecutar tests BDD con Behave
-    - cd .. && behave features/ 
-        --format=json.pretty 
-        --outfile=behave-report.json 
-        --format=junit 
+    - cd .. && behave features/
+        --format=json.pretty
+        --outfile=behave-report.json
+        --format=junit
         --outfile=behave-junit.xml
         --tags=@smoke
   artifacts:
@@ -159,18 +150,18 @@ test:api:
     - source venv/bin/activate
     - pip install --upgrade pip
     - pip install -r requirements.txt
-    
+
     # Iniciar aplicación para tests de API
     - cd src && python app.py &
     - sleep 5
   script:
     # Tests específicos de API
     - cd .. && behave features/ --tags=@api --format=json.pretty --outfile=api-test-report.json
-    
+
     # Tests de carga con curl
     - echo "🚀 Iniciando tests de carga básicos..."
     - for i in {1..10}; do curl -s -X GET http://localhost:5000/api/health > /dev/null && echo "✅ Health check $i OK" || echo "❌ Health check $i FAILED"; done
-    
+
     # Test de API con múltiples operaciones
     - echo "🔢 Testing operaciones matemáticas..."
     - curl -X POST http://localhost:5000/api/calculate -H "Content-Type: application/json" -d '{"operation":"add","a":5,"b":3}' | grep -q "\"result\":8" && echo "✅ Suma OK" || echo "❌ Suma FAILED"
@@ -212,7 +203,7 @@ security:secret-scan:
       else
         echo "✅ No se encontraron secretos evidentes"
       fi
-    
+
     # Verificar archivos sensibles
     - |
       SENSITIVE_FILES=".env .env.local .env.production id_rsa id_dsa .ssh"
@@ -242,46 +233,46 @@ build:docker:
     - |
       cat > Dockerfile << EOF
       FROM python:${PYTHON_VERSION}-slim
-      
+
       WORKDIR /app
-      
+
       # Instalar dependencias del sistema
       RUN apt-get update && apt-get install -y \\
           curl \\
           && rm -rf /var/lib/apt/lists/*
-      
+
       # Copiar requirements y instalar dependencias Python
       COPY requirements.txt .
       RUN pip install --no-cache-dir -r requirements.txt
-      
+
       # Copiar código fuente
       COPY src/ ./src/
       COPY features/ ./features/
       COPY tests/ ./tests/
-      
+
       # Configurar usuario no-root
       RUN useradd -m -u 1000 appuser && chown -R appuser:appuser /app
       USER appuser
-      
+
       # Configurar variables de entorno
       ENV FLASK_ENV=production
       ENV PYTHONPATH=/app/src
-      
+
       # Healthcheck
       HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \\
         CMD curl -f http://localhost:5000/api/health || exit 1
-      
+
       # Exponer puerto
       EXPOSE 5000
-      
+
       # Comando por defecto
       CMD ["python", "src/app.py"]
       EOF
-    
+
     # Construir imagen Docker
     - docker build -t $DOCKER_IMAGE_TAG .
     - docker push $DOCKER_IMAGE_TAG
-    
+
     # Crear alias latest para rama principal
     - |
       if [ "$CI_COMMIT_BRANCH" = "$CI_DEFAULT_BRANCH" ]; then
@@ -301,7 +292,7 @@ build:static-assets:
     - echo "📦 Optimizando assets estáticos..."
     - mkdir -p dist/static
     - cp -r src/static/* dist/static/ || echo "No hay assets para copiar"
-    
+
     # Minificar JavaScript si existe
     - |
       if [ -f "src/static/js/calculator.js" ]; then
@@ -328,13 +319,13 @@ deploy:staging:
   script:
     - echo "🚀 Desplegando a staging..."
     - echo "Docker Image: $DOCKER_IMAGE_TAG"
-    
+
     # Simular despliegue (en un caso real, aquí iría el comando real de despliegue)
     - |
       echo "Comando de despliegue (simulado):"
       echo "kubectl set image deployment/calculadora-web calculadora=$DOCKER_IMAGE_TAG"
       echo "kubectl rollout status deployment/calculadora-web"
-    
+
     # Health check del despliegue
     - echo "⏳ Esperando que el servicio esté disponible..."
     - sleep 30
@@ -354,24 +345,24 @@ deploy:production:
     - apk add --no-cache curl jq
   script:
     - echo "🚀 Desplegando a producción..."
-    
+
     # Verificaciones pre-despliegue
     - echo "🔍 Verificaciones pre-despliegue..."
     - echo "✅ Tests pasados"
     - echo "✅ Security scan OK"
     - echo "✅ Build completado"
-    
+
     # Despliegue real (simulado)
     - |
       echo "Ejecutando despliegue a producción:"
       echo "kubectl set image deployment/calculadora-web calculadora=$DOCKER_IMAGE_TAG"
       echo "kubectl rollout status deployment/calculadora-web"
-    
+
     # Post-deployment verification
     - echo "⏳ Verificando despliegue..."
     - sleep 60
     - echo "✅ Despliegue a producción completado"
-    
+
     # Notificar éxito
     - echo "📬 Notificando éxito del despliegue..."
   only:
@@ -391,14 +382,14 @@ monitoring:smoke-test:
     - apk add --no-cache curl jq
   script:
     - echo "🔍 Ejecutando smoke tests post-despliegue..."
-    
+
     # Health checks básicos
     - |
       ENDPOINTS=(
         "https://calculadora.example.com/api/health"
         "https://calculadora.example.com/"
       )
-      
+
       for endpoint in "${ENDPOINTS[@]}"; do
         echo "Testing $endpoint..."
         if curl -f -s "$endpoint" > /dev/null; then
@@ -408,14 +399,14 @@ monitoring:smoke-test:
           exit 1
         fi
       done
-    
+
     # Test funcional básico
     - |
       echo "🧪 Test funcional de API..."
       RESPONSE=$(curl -s -X POST https://calculadora.example.com/api/calculate \
         -H "Content-Type: application/json" \
         -d '{"operation":"add","a":2,"b":3}')
-      
+
       if echo "$RESPONSE" | jq -e '.result == 5' > /dev/null; then
         echo "✅ API funcionando correctamente"
       else
@@ -436,20 +427,20 @@ monitoring:performance:
     - apk add --no-cache curl apache2-utils
   script:
     - echo "⚡ Ejecutando tests de rendimiento básicos..."
-    
+
     # Test de carga básico con Apache Bench
     - |
       echo "🚀 Test de carga - 100 requests, 10 concurrent"
       ab -n 100 -c 10 -T application/json -p /dev/stdin \
         https://calculadora.example.com/api/calculate <<< \
         '{"operation":"add","a":5,"b":3}'
-    
+
     # Verificar tiempo de respuesta
     - |
       echo "⏱️  Verificando tiempo de respuesta..."
       RESPONSE_TIME=$(curl -w "%{time_total}" -s -o /dev/null https://calculadora.example.com/api/health)
       echo "Tiempo de respuesta: $RESPONSE_TIME segundos"
-      
+
       if (( $(echo "$RESPONSE_TIME > 2.0" | bc -l) )); then
         echo "⚠️  Tiempo de respuesta alto: $RESPONSE_TIME s"
       else

@@ -282,7 +282,7 @@ class AnalizadorTexto:
         <h1>📊 Reporte de Análisis de Texto</h1>
         <p><strong>Archivo:</strong> {estadisticas.get('archivo', 'N/A')}</p>
         <p><strong>Fecha de análisis:</strong> {estadisticas.get('fecha_analisis', 'N/A')}</p>
-        
+
         <h2>📈 Estadísticas Generales</h2>
         <div class="stat">
             <span class="stat-label">Total de líneas:</span>
@@ -304,7 +304,7 @@ class AnalizadorTexto:
             <span class="stat-label">Palabras únicas:</span>
             <span class="stat-value">{estadisticas.get('palabras_unicas', 0):,}</span>
         </div>
-        
+
         <h2>🏆 Palabras Más Frecuentes</h2>
         <div class="palabras-frecuentes">
             <table>
@@ -321,7 +321,7 @@ class AnalizadorTexto:
         html += f"""
             </table>
         </div>
-        
+
         <h2>📖 Análisis de Legibilidad</h2>
         <div class="legibilidad">
             <div class="stat">

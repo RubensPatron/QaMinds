@@ -18,14 +18,14 @@ module.exports = {
     'no-undef': 'error',
     'no-unreachable': 'error',
     'no-duplicate-case': 'error',
-    
+
     // Buenas prácticas
     'eqeqeq': 'error',
     'no-eval': 'error',
     'no-implied-eval': 'error',
     'no-new-func': 'error',
     'no-script-url': 'error',
-    
+
     // Estilo (warnings para no bloquear CI)
     'indent': ['warn', 2],
     'quotes': ['warn', 'single'],
@@ -33,12 +33,12 @@ module.exports = {
     'comma-dangle': ['warn', 'always-multiline'],
     'no-trailing-spaces': 'warn',
     'eol-last': 'warn',
-    
+
     // Variables
     'no-var': 'error',
     'prefer-const': 'error',
     'prefer-arrow-callback': 'warn',
-    
+
     // Específico para calculadora web
     'no-global-assign': 'error',
     'no-implicit-globals': 'error',
@@ -51,7 +51,7 @@ module.exports = {
     'fetch': 'readonly',
     'alert': 'readonly',
     'confirm': 'readonly',
-    
+
     // Bootstrap (si se usa)
     'bootstrap': 'readonly',
     'Bootstrap': 'readonly',
@@ -62,6 +62,7 @@ module.exports = {
     '.git/',
     'dist/',
     'build/',
+    '**/htmlcov/**',
     '*.min.js',
   ],
 };

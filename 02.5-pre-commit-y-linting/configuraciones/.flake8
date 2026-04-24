@@ -12,22 +12,22 @@ max-complexity = 10
 # E203: whitespace before ':' (incompatible con Black)
 # W503: line break before binary operator (PEP 8 actualizado)
 # E501: line too long (manejado por Black)
-extend-ignore = 
+extend-ignore =
     E203,
     W503,
     E501
 
 # Seleccionar errores específicos a verificar
-select = 
+select =
     E,   # pycodestyle errors
-    W,   # pycodestyle warnings  
+    W,   # pycodestyle warnings
     F,   # pyflakes
     C,   # mccabe complexity
     B,   # flake8-bugbear
     I,   # isort
 
 # Directorios y archivos a excluir
-exclude = 
+exclude =
     .git,
     __pycache__,
     .pytest_cache,
@@ -49,7 +49,7 @@ exclude =
 per-file-ignores =
     # __init__.py puede tener imports no usados
     __init__.py:F401,F403
-    # archivos de configuración pueden tener imports * 
+    # archivos de configuración pueden tener imports *
     settings/*.py:F401,F403
     # tests pueden tener imports no usados y líneas largas
     test_*.py:F401,E501
@@ -61,7 +61,7 @@ per-file-ignores =
 
 # Configuración específica para imports
 import-order-style = google
-application-import-names = 
+application-import-names =
     mi_proyecto,
     app,
     src
@@ -69,7 +69,7 @@ application-import-names =
 # Mostrar estadísticas al final
 statistics = True
 
-# Mostrar el código fuente de las líneas con errores  
+# Mostrar el código fuente de las líneas con errores
 show-source = True
 
 # Formato de salida
@@ -87,22 +87,22 @@ ignore-decorators = @override,@overload
 # flake8-import-order
 import-order-style = google
 
-# flake8-quotes  
+# flake8-quotes
 quotes = double
 avoid-escape = True
 
 # flake8-naming conventions
-classmethod-decorators = 
+classmethod-decorators =
     classmethod,
     validator,
     root_validator
 
-staticmethod-decorators = 
+staticmethod-decorators =
     staticmethod,
     staticproperty
 
 # flake8-bugbear específico
-extend-immutable-calls = 
+extend-immutable-calls =
     fastapi.Depends,
     fastapi.Query,
     fastapi.Path

@@ -27,7 +27,7 @@ El archivo `.gitlab-ci.yml` en la raíz del proyecto define la configuración de
 
 ```yaml
 # Imagen base para todos los jobs
-image: python:3.9-slim
+image: python:3.12-slim
 
 # Variables globales
 variables:

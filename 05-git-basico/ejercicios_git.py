@@ -4,15 +4,12 @@ Módulo 5: Git Básico - Ejercicios Prácticos
 Sistema interactivo de aprendizaje de Git con simulación de comandos
 """
 
-import json
 import os
 import shutil
 import subprocess
-import sys
 import tempfile
 from datetime import datetime
-from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, Tuple
 
 
 class SimuladorGit:
@@ -121,7 +118,7 @@ class EjerciciosGit:
             print("❌ Número de ejercicio inválido")
             return
 
-        print(f"\n🚀 Ejecutando Ejercicio {numero}: {self.ejercicios[numero-1]}")
+        print(f"\n🚀 Ejecutando Ejercicio {numero}: {self.ejercicios[numero - 1]}")
         print("-" * 50)
 
         # Crear workspace temporal si no existe
@@ -572,10 +569,11 @@ class EjerciciosGit:
                         clone_dir = os.path.join(
                             self.simulador.workspace, "clon_repositorio"
                         )
-                        success_clone, clone_output = (
-                            self.simulador.ejecutar_comando_git(
-                                f"git clone {remote_dir} {clone_dir}"
-                            )
+                        (
+                            success_clone,
+                            clone_output,
+                        ) = self.simulador.ejecutar_comando_git(
+                            f"git clone {remote_dir} {clone_dir}"
                         )
 
                         if success_clone:
@@ -892,13 +890,13 @@ Calculadora básica para demostrar flujo de Git
 class Calculator:
     def add(self, a, b):
         return a + b
-    
+
     def subtract(self, a, b):
         return a - b
-    
+
     def multiply(self, a, b):
         return a * b
-    
+
     def divide(self, a, b):
         if b == 0:
             raise ValueError("Cannot divide by zero")
@@ -978,9 +976,10 @@ if __name__ == "__main__":
                         )
 
                     # Branches
-                    success_branches, branches_output = (
-                        self.simulador.ejecutar_comando_git("git branch", repo_dir)
-                    )
+                    (
+                        success_branches,
+                        branches_output,
+                    ) = self.simulador.ejecutar_comando_git("git branch", repo_dir)
                     if success_branches:
                         print(f"\n🌿 Branches: {branches_output.strip()}")
 
@@ -1002,7 +1001,7 @@ if __name__ == "__main__":
         print("\n🚀 Ejecutando todos los ejercicios...")
 
         for i in range(1, len(self.ejercicios) + 1):
-            print(f"\n{'='*60}")
+            print(f"\n{'=' * 60}")
             self.ejecutar_ejercicio(i)
 
             if i not in self.simulador.ejercicios_completados:
@@ -1071,7 +1070,7 @@ if __name__ == "__main__":
             )
             * 100,
             "ejercicios_pendientes": [
-                f"{i}. {self.ejercicios[i-1]}"
+                f"{i}. {self.ejercicios[i - 1]}"
                 for i in range(1, len(self.ejercicios) + 1)
                 if i not in self.simulador.ejercicios_completados
             ],

@@ -10,14 +10,12 @@ Autor: Sistema de Verificación Automático
 Módulo: 02-ambientes-virtuales
 """
 
-import importlib.util
 import json
 import os
 import subprocess
 import sys
 from datetime import datetime
 from pathlib import Path
-from typing import Any, Dict, List, Tuple
 
 
 class VerificadorModuloAmbientes:
@@ -379,12 +377,12 @@ class VerificadorModuloAmbientes:
         self.tests_total = test_count
         return success
 
-    def _generar_reporte_final(self):
+    def _generar_reporte_final(self):  # noqa: C901
         """Genera reporte final de la verificación"""
 
-        print(f"\n{'='*60}")
+        print(f"\n{'=' * 60}")
         print("📊 REPORTE FINAL DE VERIFICACIÓN")
-        print(f"{'='*60}")
+        print(f"{'=' * 60}")
 
         # Estadísticas básicas
         print(f"📁 Módulo: 02-ambientes-virtuales")
@@ -430,7 +428,7 @@ class VerificadorModuloAmbientes:
 
         # Verificar venv
         try:
-            import venv
+            import venv  # noqa: F401
 
             print("  ✅ venv (incluido con Python)")
         except ImportError:
@@ -454,7 +452,7 @@ class VerificadorModuloAmbientes:
                 print("  ✅ conda")
             else:
                 print("  ⚠️  conda (opcional)")
-        except:
+        except Exception:
             print("  ⚠️  conda (opcional)")
 
         # Puntuación final
@@ -489,7 +487,7 @@ class VerificadorModuloAmbientes:
         except Exception as e:
             print(f"\n⚠️  No se pudo guardar el reporte: {e}")
 
-        print(f"\n{'='*60}")
+        print(f"\n{'=' * 60}")
 
 
 def main():

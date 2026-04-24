@@ -5,11 +5,18 @@ Demuestra manejo de contextos nativos y WebView
 
 import time
 
+import pytest
 from appium import webdriver
 from appium.webdriver.common.appiumby import AppiumBy
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
+
+# Estos ejemplos requieren un servidor Appium y un emulador/dispositivo
+# conectados; se omiten en CI y en cualquier entorno sin Appium.
+pytestmark = pytest.mark.skip(
+    reason="Ejemplo pedagógico: requiere servidor Appium + emulador"
+)
 
 
 class HybridAppHandler:
@@ -268,7 +275,7 @@ class HybridAppTester:
             )
             settings_button.click()
             return True
-        except:
+        except Exception:
             return False
 
     def _step_navigate_to_webview(self):
@@ -282,7 +289,7 @@ class HybridAppTester:
             # Esperar y cambiar a WebView
             webview_context = self.hybrid_handler.wait_for_webview(10)
             return self.hybrid_handler.switch_to_webview(webview_context)
-        except:
+        except Exception:
             return False
 
     def _step_fill_web_form(self):
@@ -301,7 +308,7 @@ class HybridAppTester:
             # Esperar confirmación
             time.sleep(2)
             return True
-        except:
+        except Exception:
             return False
 
     def _step_return_to_native(self):
@@ -312,7 +319,7 @@ class HybridAppTester:
             back_button.click()
 
             return self.hybrid_handler.switch_to_native()
-        except:
+        except Exception:
             return False
 
     def _step_verify_changes(self):
@@ -326,7 +333,7 @@ class HybridAppTester:
             )
 
             return "dark" in theme_indicator.text.lower()
-        except:
+        except Exception:
             return False
 
     def debug_contexts(self):
@@ -345,7 +352,7 @@ class HybridAppTester:
                     try:
                         activity = self.driver.current_activity
                         print(f"    📍 Activity: {activity}")
-                    except:
+                    except Exception:
                         print("    ⚠️ No se pudo obtener activity")
 
                 elif "WEBVIEW" in context:
@@ -355,7 +362,7 @@ class HybridAppTester:
                         title = self.driver.title
                         print(f"    🌐 URL: {url}")
                         print(f"    📄 Title: {title}")
-                    except:
+                    except Exception:
                         print("    ⚠️ No se pudo obtener info web")
 
             except Exception as e:
@@ -406,10 +413,10 @@ def demo_hybrid_app_testing():
         passed_tests = 0
 
         for test in tests:
-            print(f"\n{'='*30}")
+            print(f"\n{'=' * 30}")
             if test():
                 passed_tests += 1
-            print(f"{'='*30}")
+            print(f"{'=' * 30}")
 
         print(f"\n📊 Resultados: {passed_tests}/{len(tests)} tests pasaron")
 

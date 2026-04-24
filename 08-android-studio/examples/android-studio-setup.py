@@ -4,14 +4,11 @@ Android Studio Setup Automation
 Automatización completa del setup de Android Studio para testing
 """
 
-import json
 import os
 import platform
 import subprocess
 import sys
-import time
-from pathlib import Path
-from typing import Dict, List, Optional
+from typing import Dict, Optional
 
 
 class AndroidStudioSetup:
@@ -100,7 +97,7 @@ class AndroidStudioSetup:
                 print("  ✅ Java disponible")
             else:
                 print("  ❌ Java no disponible")
-        except:
+        except Exception:
             checks["java"] = False
             print("  ❌ Java no encontrado")
 
@@ -330,7 +327,7 @@ adb version
                     ]
                     verification["devices_connected"] = len(devices)
 
-            except:
+            except Exception:
                 pass
 
         # Contar AVDs
@@ -354,7 +351,7 @@ adb version
                         if line.strip()
                     ]
                     verification["avds_available"] = len(avds)
-                except:
+                except Exception:
                     pass
 
         # Mostrar resultados
@@ -386,17 +383,17 @@ adb version
         # Crear build.gradle básico
         build_gradle = """android {
     compileSdkVersion 33
-    
+
     defaultConfig {
         applicationId "com.example.testing"
         minSdkVersion 21
         targetSdkVersion 33
         versionCode 1
         versionName "1.0"
-        
+
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
-    
+
     testOptions {
         execution 'ANDROIDX_TEST_ORCHESTRATOR'
     }
@@ -404,7 +401,7 @@ adb version
 
 dependencies {
     implementation 'androidx.appcompat:appcompat:1.6.1'
-    
+
     androidTestImplementation 'androidx.test:runner:1.5.2'
     androidTestImplementation 'androidx.test:rules:1.5.0'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'

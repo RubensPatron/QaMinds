@@ -7,7 +7,6 @@ Valida la estructura y configuración del curso de Python
 """
 
 import argparse
-import os
 import sys
 from pathlib import Path
 

@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Calculadora Web{% endblock %}</title>
-    
+
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    
+
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <!-- Custom CSS -->
     <style>
         :root {
@@ -21,13 +21,13 @@
             --calculator-warning: #f39c12;
             --calculator-danger: #e74c3c;
         }
-        
+
         body {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
-        
+
         .calculator-container {
             max-width: 400px;
             margin: 2rem auto;
@@ -36,14 +36,14 @@
             box-shadow: 0 20px 40px rgba(0,0,0,0.3);
             overflow: hidden;
         }
-        
+
         .calculator-display {
             background: #1a252f;
             padding: 2rem;
             text-align: right;
             border-bottom: 2px solid var(--calculator-secondary);
         }
-        
+
         .display-input {
             background: transparent;
             border: none;
@@ -53,22 +53,22 @@
             text-align: right;
             font-weight: 300;
         }
-        
+
         .display-input:focus {
             outline: none;
         }
-        
+
         .display-result {
             color: var(--calculator-accent);
             font-size: 1.2rem;
             margin-top: 0.5rem;
             min-height: 1.5rem;
         }
-        
+
         .calculator-buttons {
             padding: 1rem;
         }
-        
+
         .calc-btn {
             aspect-ratio: 1;
             border: none;
@@ -79,66 +79,66 @@
             transition: all 0.2s ease;
             color: white;
         }
-        
+
         .calc-btn:hover {
             transform: scale(1.05);
             box-shadow: 0 5px 15px rgba(0,0,0,0.3);
         }
-        
+
         .calc-btn:active {
             transform: scale(0.95);
         }
-        
+
         .btn-number {
             background: var(--calculator-secondary);
             border: 1px solid #4a5f7a;
         }
-        
+
         .btn-number:hover {
             background: #4a5f7a;
             color: white;
         }
-        
+
         .btn-operator {
             background: var(--calculator-accent);
         }
-        
+
         .btn-operator:hover {
             background: #2980b9;
             color: white;
         }
-        
+
         .btn-equals {
             background: var(--calculator-success);
         }
-        
+
         .btn-equals:hover {
             background: #229954;
             color: white;
         }
-        
+
         .btn-clear {
             background: var(--calculator-danger);
         }
-        
+
         .btn-clear:hover {
             background: #c0392b;
             color: white;
         }
-        
+
         .btn-function {
             background: var(--calculator-warning);
         }
-        
+
         .btn-function:hover {
             background: #d68910;
             color: white;
         }
-        
+
         .navbar-dark {
             background-color: var(--calculator-bg) !important;
         }
-        
+
         .history-section {
             background: rgba(255,255,255,0.1);
             border-radius: 15px;
@@ -146,7 +146,7 @@
             margin-top: 1rem;
             backdrop-filter: blur(10px);
         }
-        
+
         .history-item {
             background: rgba(255,255,255,0.1);
             padding: 0.5rem 1rem;
@@ -154,56 +154,56 @@
             border-radius: 10px;
             border-left: 3px solid var(--calculator-accent);
         }
-        
+
         .alert-custom {
             background: rgba(231, 76, 60, 0.1);
             border: 1px solid var(--calculator-danger);
             color: var(--calculator-danger);
             border-radius: 10px;
         }
-        
+
         @media (max-width: 768px) {
             .calculator-container {
                 margin: 1rem;
                 max-width: none;
             }
-            
+
             .calc-btn {
                 font-size: 1rem;
             }
-            
+
             .display-input {
                 font-size: 1.5rem;
             }
         }
-        
+
         /* Tema oscuro personalizado */
         .dark-theme {
             --calculator-bg: #1a1a1a;
             --calculator-secondary: #2d2d2d;
         }
-        
+
         /* Animaciones */
         .fade-in {
             animation: fadeIn 0.5s ease-in;
         }
-        
+
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(20px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        
+
         .pulse {
             animation: pulse 0.3s ease;
         }
-        
+
         @keyframes pulse {
             0% { transform: scale(1); }
             50% { transform: scale(1.05); }
             100% { transform: scale(1); }
         }
     </style>
-    
+
     {% block extra_css %}{% endblock %}
 </head>
 <body>
@@ -251,7 +251,7 @@
                 </div>
             {% endfor %}
         {% endif %}
-        
+
         {% block content %}{% endblock %}
     </div>
 
@@ -271,14 +271,14 @@
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    
+
     <!-- Custom JavaScript -->
     <script>
         // Theme toggle functionality
         function toggleTheme() {
             const body = document.body;
             const themeIcon = document.getElementById('theme-icon');
-            
+
             if (body.classList.contains('dark-theme')) {
                 body.classList.remove('dark-theme');
                 themeIcon.className = 'fas fa-moon';
@@ -289,23 +289,23 @@
                 localStorage.setItem('theme', 'dark');
             }
         }
-        
+
         // Load saved theme
         document.addEventListener('DOMContentLoaded', function() {
             const savedTheme = localStorage.getItem('theme');
             const themeIcon = document.getElementById('theme-icon');
-            
+
             if (savedTheme === 'dark') {
                 document.body.classList.add('dark-theme');
                 themeIcon.className = 'fas fa-sun';
             }
         });
-        
+
         // Global error handler
         window.addEventListener('error', function(event) {
             console.error('Error global:', event.error);
         });
-        
+
         // Service worker registration for PWA (optional)
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', function() {
@@ -313,111 +313,10 @@
             });
         }
     </script>
-    
+
     <!-- Calculator JavaScript -->
     <script src="{{ url_for('static', filename='js/calculator.js') }}"></script>
-    
-    {% block extra_js %}{% endblock %}
-</body>
-</html>
-            }
-            
-            // Add fade-in animation to main content
-            const container = document.querySelector('.container');
-            if (container) {
-                container.classList.add('fade-in');
-            }
-        });
-        
-        // Keyboard support
-        document.addEventListener('keydown', function(event) {
-            const key = event.key;
-            
-            // Numbers
-            if (/^[0-9]$/.test(key)) {
-                const btn = document.querySelector(`[data-value="${key}"]`);
-                if (btn) {
-                    btn.click();
-                    btn.classList.add('pulse');
-                    setTimeout(() => btn.classList.remove('pulse'), 300);
-                }
-            }
-            
-            // Operators
-            const operatorMap = {
-                '+': 'add',
-                '-': 'subtract', 
-                '*': 'multiply',
-                '/': 'divide',
-                'Enter': 'equals',
-                '=': 'equals',
-                'Escape': 'clear',
-                'c': 'clear',
-                'C': 'clear',
-                '.': 'decimal'
-            };
-            
-            if (operatorMap[key]) {
-                event.preventDefault();
-                const btn = document.querySelector(`[data-action="${operatorMap[key]}"]`);
-                if (btn) {
-                    btn.click();
-                    btn.classList.add('pulse');
-                    setTimeout(() => btn.classList.remove('pulse'), 300);
-                }
-            }
-        });
-        
-        // Show loading state
-        function showLoading(element) {
-            const originalText = element.innerHTML;
-            element.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
-            element.disabled = true;
-            
-            setTimeout(() => {
-                element.innerHTML = originalText;
-                element.disabled = false;   
-            }, 500);
-        }
-        
-        // Show success message
-        function showSuccess(message) {
-            const alertDiv = document.createElement('div');
-            alertDiv.className = 'alert alert-success alert-dismissible fade show position-fixed top-0 end-0 m-3';
-            alertDiv.style.zIndex = '9999';
-            alertDiv.innerHTML = `
-                ${message}
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-            `;
-            document.body.appendChild(alertDiv);
-            
-            setTimeout(() => {
-                if (alertDiv.parentNode) {
-                    alertDiv.parentNode.removeChild(alertDiv);
-                }
-            }, 3000);
-        }
-        
-        // Show error message  
-        function showError(message) {
-            const alertDiv = document.createElement('div');
-            alertDiv.className = 'alert alert-danger alert-dismissible fade show position-fixed top-0 end-0 m-3';
-            alertDiv.style.zIndex = '9999';
-            alertDiv.innerHTML = `
-                <i class="fas fa-exclamation-triangle me-2"></i>
-                ${message}
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-            `;
-            document.body.appendChild(alertDiv);
-            
-            setTimeout(() => {
-                if (alertDiv.parentNode) {
-                    alertDiv.parentNode.removeChild(alertDiv);
-                }
-            }, 5000);
-        }
-    </script>
-    
+
     {% block extra_js %}{% endblock %}
 </body>
 </html>

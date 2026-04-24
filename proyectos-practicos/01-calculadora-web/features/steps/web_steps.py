@@ -130,7 +130,7 @@ def step_ver_operacion_historial(context):
         history_container = context.driver.find_element(By.ID, "history-container")
         history_items = history_container.find_elements(By.CLASS_NAME, "history-item")
         assert len(history_items) > 0, "No se encontraron elementos en el historial"
-    except:
+    except Exception:
         # Si no hay historial visible, al menos verificar que el cálculo se procesó
         result_display = context.driver.find_element(By.ID, "result-display")
         assert result_display.text != "", "No hay resultado visible"
@@ -170,7 +170,7 @@ def step_hacer_clic_boton(context, button):
             )
             element.click()
             time.sleep(0.5)
-        except:
+        except Exception:
             raise AssertionError(f"No se pudo encontrar el botón '{button}': {e}")
 
 
@@ -214,7 +214,7 @@ def step_ver_mensaje_error(context):
         assert (
             "error" in result_display.text.lower() or "Error" in result_display.text
         ), "No se encontró mensaje de error"
-    except:
+    except Exception:
         # Buscar toasts o modales de error
         try:
             error_elements = context.driver.find_elements(By.CLASS_NAME, "alert-danger")
@@ -222,7 +222,7 @@ def step_ver_mensaje_error(context):
             error_elements.extend(context.driver.find_elements(By.CLASS_NAME, "modal"))
 
             assert len(error_elements) > 0, "No se encontró mensaje de error"
-        except:
+        except Exception:
             raise AssertionError("No se encontró mensaje de error en ningún formato")
 
 
@@ -242,7 +242,10 @@ def step_display_mostrar_error(context):
         or "infinito" in result_value
         or "nan" in display_value
         or "nan" in result_value
-    ), f"No se encontró mensaje de error. Display: '{display_value}', Result: '{result_value}'"
+    ), (
+        f"No se encontró mensaje de error. Display: '{display_value}',"
+        f" Result: '{result_value}'"
+    )
 
 
 # Advanced functionality steps
@@ -285,7 +288,7 @@ def step_historial_contiene_operaciones(context, count):
         assert (
             len(history_items) == count
         ), f"Esperado {count} operaciones, encontrado {len(history_items)}"
-    except:
+    except Exception:
         # Si no hay historial visible, verificar que count sea 0
         assert (
             count == 0
@@ -311,7 +314,7 @@ def step_ver_lista_historial(context):
     try:
         history_section = context.driver.find_element(By.ID, "history-list")
         assert history_section.is_displayed(), "La sección de historial no está visible"
-    except:
+    except Exception:
         # Verificar título alternativo
         title_elements = context.driver.find_elements(By.TAG_NAME, "h2")
         found_history_title = any(
@@ -329,10 +332,6 @@ def step_cerrar_navegador(context):
     if hasattr(context, "driver"):
         context.driver.quit()
         del context.driver
-    current_value = display.get_attribute("value")
-    assert (
-        current_value == value
-    ), f"Display muestra '{current_value}', se esperaba '{value}'"
 
 
 @then('el display debería mostrar "{expected_value}"')
@@ -451,14 +450,14 @@ def step_presionar_tecla(context, key):
 
 
 @then("debería ver un mensaje de error")
-def step_ver_mensaje_error(context):
+def step_ver_mensaje_error(context):  # noqa: F811  # pylint: disable=function-redefined
     """Verificar que aparece un mensaje de error"""
     # Esperar a que aparezca el modal de error o mensaje de error
     try:
         context.wait.until(EC.presence_of_element_located((By.ID, "errorModal")))
         modal = context.driver.find_element(By.ID, "errorModal")
         assert "show" in modal.get_attribute("class"), "Modal de error no está visible"
-    except:
+    except Exception:
         # Alternativamente, buscar mensajes de error en alerts
         alerts = context.driver.find_elements(By.CSS_SELECTOR, ".alert-danger")
         assert len(alerts) > 0, "No se encontró mensaje de error"
@@ -470,7 +469,7 @@ def step_error_contener_texto(context, error_text):
     try:
         error_message = context.driver.find_element(By.ID, "error-message")
         assert error_text in error_message.text, f"Error no contiene '{error_text}'"
-    except:
+    except Exception:
         # Buscar en alerts si no hay modal
         alerts = context.driver.find_elements(By.CSS_SELECTOR, ".alert-danger")
         found = any(error_text in alert.text for alert in alerts)
@@ -492,7 +491,9 @@ def step_no_expresion_mostrada(context):
 
 
 @then("debería ver la operación en el historial")
-def step_ver_operacion_historial(context):
+def step_ver_operacion_historial(  # noqa: F811  # pylint: disable=function-redefined
+    context,
+):
     """Verificar que la operación aparece en el historial"""
     time.sleep(1)  # Esperar a que se actualice el historial
     history_items = context.driver.find_elements(By.CSS_SELECTOR, ".history-item")
@@ -500,7 +501,9 @@ def step_ver_operacion_historial(context):
 
 
 @when('realizo la operación "{operation}"')
-def step_realizar_operacion(context, operation):
+def step_realizar_operacion(  # noqa: F811  # pylint: disable=function-redefined
+    context, operation
+):
     """Realizar una operación completa (ej: "5 + 3 = 8")"""
     # Parsear la operación
     parts = operation.split()
@@ -645,7 +648,7 @@ def step_botones_clickeables(context):
     for button_text in ["1", "2", "+", "="]:
         try:
             step_click_boton(context, button_text)
-        except:
+        except Exception:
             raise AssertionError(
                 f"Botón '{button_text}' no es clickeable en vista móvil"
             )

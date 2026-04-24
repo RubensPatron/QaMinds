@@ -11,10 +11,10 @@
                 <div class="display-expression" id="expression-display">
                     <small class="text-white-50"></small>
                 </div>
-                <input type="text" 
-                       class="display-input" 
-                       id="display" 
-                       value="0" 
+                <input type="text"
+                       class="display-input"
+                       id="display"
+                       value="0"
                        readonly
                        placeholder="0">
                 <div class="display-result" id="result-display"></div>
@@ -25,32 +25,32 @@
                 <div class="row g-2">
                     <!-- First Row: Clear, Backspace, Operations -->
                     <div class="col-3">
-                        <button class="btn calc-btn btn-clear w-100" 
-                                data-action="clear" 
+                        <button class="btn calc-btn btn-clear w-100"
+                                data-action="clear"
                                 onclick="clearCalculator()"
                                 title="Limpiar (Esc)">
                             <i class="fas fa-trash-alt"></i>
                         </button>
                     </div>
                     <div class="col-3">
-                        <button class="btn calc-btn btn-function w-100" 
-                                data-action="backspace" 
+                        <button class="btn calc-btn btn-function w-100"
+                                data-action="backspace"
                                 onclick="backspace()"
                                 title="Borrar (Backspace)">
                             <i class="fas fa-backspace"></i>
                         </button>
                     </div>
                     <div class="col-3">
-                        <button class="btn calc-btn btn-function w-100" 
-                                data-action="percentage" 
+                        <button class="btn calc-btn btn-function w-100"
+                                data-action="percentage"
                                 onclick="addToExpression('%')"
                                 title="Porcentaje">
                             <i class="fas fa-percent"></i>
                         </button>
                     </div>
                     <div class="col-3">
-                        <button class="btn calc-btn btn-operator w-100" 
-                                data-action="divide" 
+                        <button class="btn calc-btn btn-operator w-100"
+                                data-action="divide"
                                 onclick="addToExpression('÷')"
                                 title="División (/)">
                             <i class="fas fa-divide"></i>
@@ -61,23 +61,23 @@
                 <div class="row g-2 mt-1">
                     <!-- Numbers Row 1: 7, 8, 9, × -->
                     <div class="col-3">
-                        <button class="btn calc-btn btn-number w-100" 
-                                data-value="7" 
+                        <button class="btn calc-btn btn-number w-100"
+                                data-value="7"
                                 onclick="addToExpression('7')">7</button>
                     </div>
                     <div class="col-3">
-                        <button class="btn calc-btn btn-number w-100" 
-                                data-value="8" 
+                        <button class="btn calc-btn btn-number w-100"
+                                data-value="8"
                                 onclick="addToExpression('8')">8</button>
                     </div>
                     <div class="col-3">
-                        <button class="btn calc-btn btn-number w-100" 
-                                data-value="9" 
+                        <button class="btn calc-btn btn-number w-100"
+                                data-value="9"
                                 onclick="addToExpression('9')">9</button>
                     </div>
                     <div class="col-3">
-                        <button class="btn calc-btn btn-operator w-100" 
-                                data-action="multiply" 
+                        <button class="btn calc-btn btn-operator w-100"
+                                data-action="multiply"
                                 onclick="addToExpression('×')"
                                 title="Multiplicación (*)">
                             <i class="fas fa-times"></i>
@@ -88,23 +88,23 @@
                 <div class="row g-2 mt-1">
                     <!-- Numbers Row 2: 4, 5, 6, - -->
                     <div class="col-3">
-                        <button class="btn calc-btn btn-number w-100" 
-                                data-value="4" 
+                        <button class="btn calc-btn btn-number w-100"
+                                data-value="4"
                                 onclick="addToExpression('4')">4</button>
                     </div>
                     <div class="col-3">
-                        <button class="btn calc-btn btn-number w-100" 
-                                data-value="5" 
+                        <button class="btn calc-btn btn-number w-100"
+                                data-value="5"
                                 onclick="addToExpression('5')">5</button>
                     </div>
                     <div class="col-3">
-                        <button class="btn calc-btn btn-number w-100" 
-                                data-value="6" 
+                        <button class="btn calc-btn btn-number w-100"
+                                data-value="6"
                                 onclick="addToExpression('6')">6</button>
                     </div>
                     <div class="col-3">
-                        <button class="btn calc-btn btn-operator w-100" 
-                                data-action="subtract" 
+                        <button class="btn calc-btn btn-operator w-100"
+                                data-action="subtract"
                                 onclick="addToExpression('-')"
                                 title="Resta (-)">
                             <i class="fas fa-minus"></i>
@@ -115,23 +115,23 @@
                 <div class="row g-2 mt-1">
                     <!-- Numbers Row 3: 1, 2, 3, + -->
                     <div class="col-3">
-                        <button class="btn calc-btn btn-number w-100" 
-                                data-value="1" 
+                        <button class="btn calc-btn btn-number w-100"
+                                data-value="1"
                                 onclick="addToExpression('1')">1</button>
                     </div>
                     <div class="col-3">
-                        <button class="btn calc-btn btn-number w-100" 
-                                data-value="2" 
+                        <button class="btn calc-btn btn-number w-100"
+                                data-value="2"
                                 onclick="addToExpression('2')">2</button>
                     </div>
                     <div class="col-3">
-                        <button class="btn calc-btn btn-number w-100" 
-                                data-value="3" 
+                        <button class="btn calc-btn btn-number w-100"
+                                data-value="3"
                                 onclick="addToExpression('3')">3</button>
                     </div>
                     <div class="col-3">
-                        <button class="btn calc-btn btn-operator w-100" 
-                                data-action="add" 
+                        <button class="btn calc-btn btn-operator w-100"
+                                data-action="add"
                                 onclick="addToExpression('+')"
                                 title="Suma (+)">
                             <i class="fas fa-plus"></i>
@@ -142,29 +142,29 @@
                 <div class="row g-2 mt-1">
                     <!-- Bottom Row: sign, 0, decimal, = -->
                     <div class="col-3">
-                        <button class="btn calc-btn btn-function w-100" 
-                                data-action="sign" 
+                        <button class="btn calc-btn btn-function w-100"
+                                data-action="sign"
                                 onclick="toggleSign()"
                                 title="Cambiar signo">
                             <i class="fas fa-plus-minus"></i>
                         </button>
                     </div>
                     <div class="col-3">
-                        <button class="btn calc-btn btn-number w-100" 
-                                data-value="0" 
+                        <button class="btn calc-btn btn-number w-100"
+                                data-value="0"
                                 onclick="addToExpression('0')">0</button>
                     </div>
                     <div class="col-3">
-                        <button class="btn calc-btn btn-function w-100" 
-                                data-action="decimal" 
+                        <button class="btn calc-btn btn-function w-100"
+                                data-action="decimal"
                                 onclick="addToExpression('.')"
                                 title="Punto decimal">
                             <i class="fas fa-circle" style="font-size: 0.5rem;"></i>
                         </button>
                     </div>
                     <div class="col-3">
-                        <button class="btn calc-btn btn-equals w-100" 
-                                data-action="equals" 
+                        <button class="btn calc-btn btn-equals w-100"
+                                data-action="equals"
                                 onclick="calculateResult()"
                                 title="Calcular (Enter)">
                             <i class="fas fa-equals"></i>
@@ -176,22 +176,22 @@
                 <div class="row g-2 mt-2">
                     <div class="col-12">
                         <div class="btn-group w-100" role="group">
-                            <button class="btn calc-btn btn-function" 
+                            <button class="btn calc-btn btn-function"
                                     onclick="calculateFunction('sqrt')"
                                     title="Raíz cuadrada">
                                 √
                             </button>
-                            <button class="btn calc-btn btn-function" 
+                            <button class="btn calc-btn btn-function"
                                     onclick="calculateFunction('power')"
                                     title="Potencia (x²)">
                                 x²
                             </button>
-                            <button class="btn calc-btn btn-function" 
+                            <button class="btn calc-btn btn-function"
                                     onclick="addToExpression('(')"
                                     title="Paréntesis abierto">
                                 (
                             </button>
-                            <button class="btn calc-btn btn-function" 
+                            <button class="btn calc-btn btn-function"
                                     onclick="addToExpression(')')"
                                     title="Paréntesis cerrado">
                                 )
@@ -216,7 +216,7 @@
                     Limpiar
                 </button>
             </div>
-            
+
             <div id="history-container" class="history-list">
                 <div class="text-center text-white-50 py-4">
                     <i class="fas fa-calculator fa-2x mb-2"></i>
@@ -224,7 +224,7 @@
                     <small>Realiza tu primera operación</small>
                 </div>
             </div>
-            
+
             <div class="mt-3">
                 <a href="/history" class="btn btn-outline-light btn-sm w-100">
                     <i class="fas fa-list me-1"></i>
@@ -266,295 +266,4 @@
         </div>
     </div>
 </div>
-{% endblock %}
-
-// Toggle sign
-function toggleSign() {
-    if (currentExpression && currentExpression !== '0') {
-        if (currentExpression.startsWith('-')) {
-            currentExpression = currentExpression.substring(1);
-        } else {
-            currentExpression = '-' + currentExpression;
-        }
-        updateDisplay();
-    }
-}
-
-// Calculate result
-async function calculateResult() {
-    if (!currentExpression || currentExpression === '0') {
-        return;
-    }
-    
-    try {
-        // Parse expression for API call
-        const result = await evaluateExpression(currentExpression);
-        
-        if (result !== null) {
-            resultDisplay.textContent = `= ${result}`;
-            
-            // Add to history display
-            addToQuickHistory(currentExpression, result);
-            
-            // Set result as new expression for continued calculations
-            currentExpression = result.toString();
-            updateDisplay();
-            
-            showSuccess('Cálculo realizado exitosamente');
-        }
-    } catch (error) {
-        console.error('Error calculating:', error);
-        showCalculationError(error.message);
-    }
-}
-
-// Evaluate expression using API
-async function evaluateExpression(expression) {
-    try {
-        // Simple expression parser for basic operations
-        const cleanExpression = expression.replace(/×/g, '*').replace(/÷/g, '/');
-        
-        // For now, handle simple binary operations
-        const match = cleanExpression.match(/^(-?\d*\.?\d+)\s*([+\-*/])\s*(-?\d*\.?\d+)$/);
-        
-        if (match) {
-            const [, a, operator, b] = match;
-            const operationMap = {
-                '+': 'add',
-                '-': 'subtract', 
-                '*': 'multiply',
-                '/': 'divide'
-            };
-            
-            const response = await fetch('/api/calculate', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({
-                    operation: operationMap[operator],
-                    a: parseFloat(a),
-                    b: parseFloat(b)
-                })
-            });
-            
-            const data = await response.json();
-            
-            if (!response.ok) {
-                throw new Error(data.error || 'Error en el cálculo');
-            }
-            
-            return data.result;
-        } else {
-            // For more complex expressions, use eval (not recommended for production)
-            // This is just for demonstration purposes
-            const result = Function('"use strict"; return (' + cleanExpression + ')')();
-            
-            if (isNaN(result) || !isFinite(result)) {
-                throw new Error('Resultado inválido');
-            }
-            
-            return result;
-        }
-    } catch (error) {
-        throw new Error(error.message || 'Error evaluando la expresión');
-    }
-}
-
-// Calculate advanced functions
-async function calculateFunction(func) {
-    if (!currentExpression || currentExpression === '0') {
-        return;
-    }
-    
-    try {
-        const value = parseFloat(currentExpression);
-        let result;
-        
-        switch (func) {
-            case 'sqrt':
-                if (value < 0) {
-                    throw new Error('No se puede calcular raíz cuadrada de número negativo');
-                }
-                result = Math.sqrt(value);
-                break;
-            case 'power':
-                result = Math.pow(value, 2);
-                break;
-            default:
-                throw new Error('Función no soportada');
-        }
-        
-        resultDisplay.textContent = `= ${result}`;
-        addToQuickHistory(`${func}(${currentExpression})`, result);
-        currentExpression = result.toString();
-        updateDisplay();
-        
-        showSuccess('Función calculada exitosamente');
-        
-    } catch (error) {
-        showCalculationError(error.message);
-    }
-}
-
-// Show calculation error
-function showCalculationError(message) {
-    document.getElementById('error-message').textContent = message;
-    const modal = new bootstrap.Modal(document.getElementById('errorModal'));
-    modal.show();
-}
-
-// Quick history functions
-function addToQuickHistory(expression, result) {
-    const quickHistory = document.getElementById('quick-history');
-    const timestamp = new Date().toLocaleTimeString();
-    
-    const historyItem = document.createElement('div');
-    historyItem.className = 'history-item';
-    historyItem.innerHTML = `
-        <div class="d-flex justify-content-between align-items-center">
-            <span class="text-white">${expression} = ${result}</span>
-            <small class="text-white-50">${timestamp}</small>
-        </div>
-    `;
-    
-    // Remove "no operations" message
-    const noOpsMessage = quickHistory.querySelector('.text-white-50');
-    if (noOpsMessage && noOpsMessage.textContent.includes('No hay operaciones')) {
-        noOpsMessage.remove();
-    }
-    
-    // Add new item at the top
-    quickHistory.insertBefore(historyItem, quickHistory.firstChild);
-    
-    // Keep only last 5 items
-    const items = quickHistory.querySelectorAll('.history-item');
-    if (items.length > 5) {
-        items[items.length - 1].remove();
-    }
-}
-
-// Load quick history from API
-async function loadQuickHistory() {
-    try {
-        const response = await fetch('/api/history');
-        const data = await response.json();
-        
-        if (data.history && data.history.length > 0) {
-            const quickHistory = document.getElementById('quick-history');
-            quickHistory.innerHTML = '';
-            
-            // Show last 5 operations
-            const recentHistory = data.history.slice(-5).reverse();
-            
-            recentHistory.forEach(item => {
-                const historyItem = document.createElement('div');
-                historyItem.className = 'history-item';
-                const timestamp = new Date(item.timestamp).toLocaleTimeString();
-                
-                historyItem.innerHTML = `
-                    <div class="d-flex justify-content-between align-items-center">
-                        <span class="text-white">${item.operation}</span>
-                        <small class="text-white-50">${timestamp}</small>
-                    </div>
-                `;
-                quickHistory.appendChild(historyItem);
-            });
-        }
-    } catch (error) {
-        console.error('Error loading history:', error);
-    }
-}
-
-// Clear history
-async function clearHistory() {
-    if (confirm('¿Estás seguro de que quieres limpiar todo el historial?')) {
-        try {
-            const response = await fetch('/api/history', {
-                method: 'DELETE'
-            });
-            
-            if (response.ok) {
-                const quickHistory = document.getElementById('quick-history');
-                quickHistory.innerHTML = '<p class="text-white-50 text-center">No hay operaciones aún</p>';
-                showSuccess('Historial limpiado exitosamente');
-            } else {
-                throw new Error('Error limpiando historial');
-            }
-        } catch (error) {
-            showError('Error al limpiar el historial');
-        }
-    }
-}
-
-// Enhanced keyboard support
-document.addEventListener('keydown', function(event) {
-    const key = event.key;
-    
-    // Prevent default for calculator keys
-    if (/^[0-9+\-*/=().%]$/.test(key) || key === 'Enter' || key === 'Escape' || key === 'Backspace') {
-        event.preventDefault();
-    }
-    
-    // Handle special keys
-    switch (key) {
-        case 'Backspace':
-            backspace();
-            break;
-        case 'Escape':
-            clearCalculator();
-            break;
-        case 'Enter':
-        case '=':
-            calculateResult();
-            break;
-        case '+':
-            addToExpression('+');
-            break;
-        case '-':
-            addToExpression('-');
-            break;
-        case '*':
-            addToExpression('×');
-            break;
-        case '/':
-            addToExpression('÷');
-            break;
-        case '%':
-            addToExpression('%');
-            break;
-        case '.':
-            addToExpression('.');
-            break;
-        case '(':
-            addToExpression('(');
-            break;
-        case ')':
-            addToExpression(')');
-            break;
-        default:
-            // Numbers
-            if (/^[0-9]$/.test(key)) {
-                addToExpression(key);
-            }
-            break;
-    }
-});
-
-// Auto-save state (optional)
-setInterval(() => {
-    if (currentExpression) {
-        localStorage.setItem('calculator_state', currentExpression);
-    }
-}, 1000);
-
-// Load saved state
-document.addEventListener('DOMContentLoaded', function() {
-    const savedState = localStorage.getItem('calculator_state');
-    if (savedState) {
-        currentExpression = savedState;
-        updateDisplay();
-    }
-});
-</script>
 {% endblock %}

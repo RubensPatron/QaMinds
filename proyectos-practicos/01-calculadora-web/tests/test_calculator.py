@@ -8,16 +8,14 @@ Tests unitarios usando pytest para todas las funcionalidades.
 import json
 import os
 import sys
-import tempfile
-from datetime import datetime
 
 import pytest
 
 # Agregar el directorio src al path
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
-from app import app, calculator_history, get_calculator
-from calculator import Calculator
+from app import app, calculator_history  # noqa: E402
+from calculator import Calculator  # noqa: E402
 
 
 class TestCalculator:

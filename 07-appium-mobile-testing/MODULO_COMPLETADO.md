@@ -34,7 +34,7 @@
 - 📱 Configuración completa de Appium Server
 - 🔧 Verificación de herramientas (ADB, Node.js, NPM)
 - 🎯 Desired Capabilities para Android e iOS
-- 🔍 Localizadores multiplataforma 
+- 🔍 Localizadores multiplataforma
 - ✋ Sistema completo de gestos táctiles
 - 🏗️ Page Object Model para móviles
 - 🔄 Manejo de contextos nativos y WebView
@@ -68,7 +68,7 @@
 ### Frameworks y Libraries
 - appium-python-client 2.11.1
 - selenium 4.15.0
-- pytest 7.4.0 
+- pytest 7.4.0
 - pytest-xdist 3.3.1
 - pytest-html 4.0.2
 

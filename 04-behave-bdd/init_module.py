@@ -6,7 +6,6 @@ Se asegura de que el ambiente virtual esté activo y las dependencias instaladas
 """
 
 import os
-import subprocess
 import sys
 from pathlib import Path
 

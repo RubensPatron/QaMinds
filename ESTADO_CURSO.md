@@ -73,7 +73,7 @@
 
 ### ✅ Proyectos Portfolio
 
-- **🧮 Calculadora Web Completa**: 
+- **🧮 Calculadora Web Completa**:
   - Frontend JavaScript interactivo
   - Backend Flask con API REST
   - Testing BDD completo (Behave + Selenium)

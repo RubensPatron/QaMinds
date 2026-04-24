@@ -5,10 +5,7 @@ Verifica que todos los componentes del módulo estén funcionando correctamente
 """
 
 import importlib.util
-import shutil
-import subprocess
 import sys
-import tempfile
 from datetime import datetime
 from pathlib import Path
 
@@ -295,7 +292,7 @@ class VerificadorModulo06:
                     try:
                         config = yaml.safe_load(contenido)
                         es_yaml_valido = isinstance(config, dict)
-                    except:
+                    except Exception:
                         es_yaml_valido = False
 
                     self.log_verificacion(

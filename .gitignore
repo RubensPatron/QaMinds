@@ -166,10 +166,10 @@ dist/assets/
 build/static/
 # But keep source static files like:
 # - src/static/ (source code)
-# - app/static/ (source code) 
+# - app/static/ (source code)
 # - static/ in root only if it's generated
 
-# Media files (uploads, user content) 
+# Media files (uploads, user content)
 media/
 
 # Node modules (if using npm for frontend tools)

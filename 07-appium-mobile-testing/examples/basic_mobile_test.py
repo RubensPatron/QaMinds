@@ -9,6 +9,12 @@ from appium.webdriver.common.appiumby import AppiumBy
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 
+# Estos ejemplos requieren un servidor Appium y un emulador/dispositivo
+# Android conectados; se omiten en CI y en cualquier entorno sin Appium.
+pytestmark = pytest.mark.skip(
+    reason="Ejemplo pedagógico: requiere servidor Appium + emulador Android"
+)
+
 
 class TestBasicMobileApp:
     """Test básico para aplicación móvil"""
@@ -68,7 +74,7 @@ class TestBasicMobileApp:
             element = driver.find_element(AppiumBy.ACCESSIBILITY_ID, "clear")
             element.click()
             print("✅ Element found by accessibility ID")
-        except:
+        except Exception:
             print("⚠️ Accessibility ID not available")
 
     def test_using_xpath(self, android_driver):

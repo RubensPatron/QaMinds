@@ -498,28 +498,28 @@ resultado = operacion_lenta()
 class Persona:
     # Variable de clase (compartida por todas las instancias)
     especie = "Homo sapiens"
-    
+
     # Constructor
     def __init__(self, nombre, edad):
         # Variables de instancia
         self.nombre = nombre
         self.edad = edad
         self._privado = "No accesible desde fuera"  # Convención para privado
-    
+
     # Métodos de instancia
     def presentarse(self):
         return f"Hola, soy {self.nombre} y tengo {self.edad} años"
-    
+
     def cumplir_anos(self):
         self.edad += 1
         print(f"¡Feliz cumpleaños! Ahora tienes {self.edad} años")
-    
+
     # Método de clase
     @classmethod
     def desde_string(cls, datos_string):
         nombre, edad = datos_string.split('-')
         return cls(nombre, int(edad))
-    
+
     # Método estático
     @staticmethod
     def es_mayor_edad(edad):
@@ -548,10 +548,10 @@ class Animal:
     def __init__(self, nombre, especie):
         self.nombre = nombre
         self.especie = especie
-    
+
     def hacer_sonido(self):
         return "Algún sonido..."
-    
+
     def dormir(self):
         return f"{self.nombre} está durmiendo"
 
@@ -560,11 +560,11 @@ class Perro(Animal):
     def __init__(self, nombre, raza):
         super().__init__(nombre, "Canino")  # Llamar constructor padre
         self.raza = raza
-    
+
     # Sobrescribir método padre
     def hacer_sonido(self):
         return "¡Guau guau!"
-    
+
     # Método específico de la clase hija
     def mover_cola(self):
         return f"{self.nombre} está moviendo la cola"
@@ -573,10 +573,10 @@ class Gato(Animal):
     def __init__(self, nombre, color):
         super().__init__(nombre, "Felino")
         self.color = color
-    
+
     def hacer_sonido(self):
         return "¡Miau!"
-    
+
     def ronronear(self):
         return f"{self.nombre} está ronroneando"
 
@@ -605,28 +605,28 @@ class Libro:
         self.titulo = titulo
         self.autor = autor
         self.paginas = paginas
-    
+
     # Representación para desarrolladores
     def __repr__(self):
         return f"Libro('{self.titulo}', '{self.autor}', {self.paginas})"
-    
+
     # Representación para usuarios
     def __str__(self):
         return f"'{self.titulo}' por {self.autor}"
-    
+
     # Comparaciones
     def __eq__(self, otro):
         if isinstance(otro, Libro):
             return self.titulo == otro.titulo and self.autor == otro.autor
         return False
-    
+
     def __lt__(self, otro):
         return self.paginas < otro.paginas
-    
+
     # Longitud
     def __len__(self):
         return self.paginas
-    
+
     # Hacer el objeto iterable (simulando páginas)
     def __iter__(self):
         return iter(range(1, self.paginas + 1))
@@ -797,7 +797,7 @@ class MiContextManager:
     def __enter__(self):
         print("Entrando al contexto")
         return self
-    
+
     def __exit__(self, exc_type, exc_value, traceback):
         print("Saliendo del contexto")
         if exc_type is not None:
@@ -1009,24 +1009,24 @@ from mi_modulo import MiClase
 def calcular_promedio(calificaciones: list[float]) -> float:
     """
     Calcula el promedio aritmético de una lista de calificaciones.
-    
+
     Args:
         calificaciones: Lista de calificaciones numéricas.
-        
+
     Returns:
         Promedio aritmético de las calificaciones.
-        
+
     Raises:
         ValueError: Si la lista está vacía.
         TypeError: Si alguna calificación no es numérica.
-        
+
     Example:
         >>> calcular_promedio([8.5, 9.0, 7.5])
         8.333333333333334
     """
     if not calificaciones:
         raise ValueError("La lista de calificaciones no puede estar vacía")
-    
+
     return sum(calificaciones) / len(calificaciones)
 ```
 

@@ -160,7 +160,7 @@ python init_module.py
 **Tiempo**: 8-10 semanas
 **Salida**: Portfolio con testing automatizado web y móvil
 
-### 🔧 **DevOps Engineer** 
+### 🔧 **DevOps Engineer**
 **Módulos clave**: 2, 2.5, 5, 6 + Proyecto 1
 **Tiempo**: 6-8 semanas  
 **Salida**: CI/CD pipelines, containerización, automation

@@ -7,7 +7,7 @@
 
 # Configuraciones críticas - Revisión obligatoria de maintainer
 .gitlab-ci.yml @maintainer
-.gitignore @maintainer  
+.gitignore @maintainer
 .pre-commit-config.yaml @maintainer
 package.json @maintainer
 requirements*.txt @maintainer
@@ -70,7 +70,7 @@ Dockerfile* @maintainer @devops-expert @container-expert
 # ===================================
 #
 # 1. Reemplaza los @usernames con usuarios reales de GitLab
-# 2. Los usuarios mencionados deben tener acceso al repositorio  
+# 2. Los usuarios mencionados deben tener acceso al repositorio
 # 3. Al menos uno de los code owners debe aprobar el MR
 # 4. Los code owners reciben notificaciones automáticas
 #

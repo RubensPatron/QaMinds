@@ -4,14 +4,12 @@ AVD Manager Demo
 Demostración de gestión avanzada de Android Virtual Devices
 """
 
-import json
 import os
 import platform
 import subprocess
 import sys
 import time
-from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional
 
 
 class AVDManager:
@@ -462,9 +460,7 @@ class AVDManager:
             if self.create_avd(config_name):
                 created_count += 1
 
-        print(
-            f"\n📊 Suite de testing: {created_count}/{len(test_configs)} AVDs creados"
-        )
+        print(f"\n📊 Suite de testing: {created_count}/{len(test_configs)} AVDs creados")
         return created_count == len(test_configs)
 
     def demonstrate_avd_management(self):

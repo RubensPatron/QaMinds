@@ -4,17 +4,15 @@ Módulo 8: Android Studio - Ejercicios Prácticos
 Sistema interactivo para aprender Android Studio desde configuración hasta testing avanzado
 """
 
-import json
 import os
 import platform
 import shutil
 import subprocess
-import sys
 import tempfile
 import time
 from datetime import datetime
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, Optional
 
 
 class SimuladorAndroidStudio:
@@ -76,7 +74,7 @@ class SimuladorAndroidStudio:
 
         return None
 
-    def verificar_herramientas_android(self) -> Dict[str, any]:
+    def verificar_herramientas_android(self) -> Dict[str, any]:  # noqa: C901
         """Verificar herramientas de Android disponibles"""
         herramientas = {}
 
@@ -118,7 +116,7 @@ class SimuladorAndroidStudio:
                         adb_disponible = True
                         adb_path = path
                         break
-                    except:
+                    except Exception:
                         continue
 
         self.adb_path = adb_path
@@ -137,7 +135,7 @@ class SimuladorAndroidStudio:
                     for line in lines
                     if line.strip() and "device" in line
                 ]
-            except:
+            except Exception:
                 pass
 
         herramientas["dispositivos"] = {
@@ -194,7 +192,7 @@ class SimuladorAndroidStudio:
                         if "Name:" in line:
                             avd_name = line.split("Name:")[1].strip()
                             avds.append(avd_name)
-            except:
+            except Exception:
                 pass
 
         herramientas["avds"] = {"disponibles": len(avds), "lista": avds}
@@ -211,7 +209,7 @@ class SimuladorAndroidStudio:
                 # Extraer versión de stderr (donde Java escribe la versión)
                 version_line = result.stderr.split("\n")[0] if result.stderr else ""
                 java_version = version_line
-        except:
+        except Exception:
             pass
 
         herramientas["java"] = {"disponible": java_disponible, "version": java_version}
@@ -230,7 +228,7 @@ class SimuladorAndroidStudio:
                     if "Gradle" in line:
                         gradle_version = line.strip()
                         break
-        except:
+        except Exception:
             pass
 
         herramientas["gradle"] = {
@@ -392,7 +390,7 @@ class EjerciciosAndroidStudio:
             print("❌ Número de ejercicio inválido")
             return
 
-        print(f"\n📱 Ejecutando Ejercicio {numero}: {self.ejercicios[numero-1]}")
+        print(f"\n📱 Ejecutando Ejercicio {numero}: {self.ejercicios[numero - 1]}")
         print("-" * 70)
 
         # Crear workspace temporal si no existe
@@ -765,7 +763,7 @@ class EjerciciosAndroidStudio:
         print("\n📱 Ejecutando todos los ejercicios de Android Studio...")
 
         for i in range(1, len(self.ejercicios) + 1):
-            print(f"\n{'='*70}")
+            print(f"\n{'=' * 70}")
             self.ejecutar_ejercicio(i)
 
             if i not in self.simulador.ejercicios_completados:
@@ -1196,7 +1194,7 @@ Desarrollado con ❤️ para Android Development Excellence
             )
             * 100,
             "ejercicios_pendientes": [
-                f"{i}. {self.ejercicios[i-1]}"
+                f"{i}. {self.ejercicios[i - 1]}"
                 for i in range(1, len(self.ejercicios) + 1)
                 if i not in self.simulador.ejercicios_completados
             ],

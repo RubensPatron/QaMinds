@@ -147,6 +147,6 @@ Al completar este módulo, el estudiante será capaz de:
 
 ### 🎖️ Estado Final: **MÓDULO PERFECTO - LISTO PARA PRODUCCIÓN**
 
-Este módulo proporciona una base sólida y completa para la gestión profesional de paquetes Python, desde conceptos básicos hasta técnicas empresariales avanzadas. 
+Este módulo proporciona una base sólida y completa para la gestión profesional de paquetes Python, desde conceptos básicos hasta técnicas empresariales avanzadas.
 
 **🚀 ¡Excelente trabajo completando el Módulo 3!**

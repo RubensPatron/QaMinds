@@ -8,11 +8,9 @@ Este script te guía a través de la creación y gestión de ambientes virtuales
 Uso: python ambientes_practica.py
 """
 
-import os
 import platform
 import subprocess
 import sys
-from pathlib import Path
 
 
 class GestorAmbientes:
@@ -32,7 +30,7 @@ class GestorAmbientes:
     def verificar_venv(self):
         """Verifica si venv está disponible"""
         try:
-            import venv
+            import venv  # noqa: F401
 
             print("✅ venv está disponible")
             return True
@@ -171,7 +169,8 @@ def menu_principal():
 # Ejercicios prácticos para el estudiante:
 def ejercicios_sugeridos():
     """Lista de ejercicios para practicar"""
-    print("""
+    print(
+        """
 🎯 EJERCICIOS ADICIONALES:
 
 1. Crea tres ambientes diferentes:
@@ -191,7 +190,8 @@ def ejercicios_sugeridos():
    - Prueba pipenv o poetry si estás avanzado
 
 5. Configura tu IDE favorito para usar el ambiente virtual
-""")
+"""
+    )
 
 
 if __name__ == "__main__":
