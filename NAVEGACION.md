@@ -91,8 +91,8 @@ competencias.
 ### 📚 Por Módulo
 
 - 📖 Cada módulo tiene su **README.md** con objetivos y contenido
-- ✅ **MODULO_COMPLETADO.md** - Verificación de completitud
-- 🔧 **verificar_modulo.py** - Scripts de verificación automática
+- ✅ `python -m evaluador <modulo>` — verificación automática de completitud
+- 🔧 **verificar_modulo.py** - Scripts de verificación específicos por módulo
 - 📊 **reporte_verificacion.json** - Estado detallado
 
 ---
@@ -228,7 +228,7 @@ python init_module.py
 - [ ] Leer README del módulo
 - [ ] Completar ejercicios
 - [ ] Ejecutar `verificar_modulo.py`
-- [ ] Confirmar `MODULO_COMPLETADO.md`
+- [ ] Ejecutar `python -m evaluador <modulo>` hasta obtener 100/100
 
 ### 📋 Proyectos
 

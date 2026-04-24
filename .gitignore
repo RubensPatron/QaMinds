@@ -108,6 +108,8 @@ licenses.json
 flake8-report.json
 coverage.json
 test-results.json
+# Reporte JUnit XML de validate_course.py
+validation-report.xml
 
 # Unit test / coverage reports
 junit.xml

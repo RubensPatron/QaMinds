@@ -52,7 +52,12 @@ entender **qué tipo** de habilidad se está midiendo:
 | `funcionalidad`   | El código hace lo correcto con entradas normales.              | `sumar(2, 3) == 5`.                          |
 | `edge`            | Maneja casos borde o errores esperados.                        | `dividir(1, 0)` lanza `ValueError`.          |
 | `competencia`     | Uso explícito de una herramienta o concepto del temario.       | `pyproject.toml` declara `[tool.black]`.     |
-| `calidad`         | Estilo, docstrings, type hints, etc.                           | Funciones públicas con docstring.            |
+
+> Nota: una categoría `calidad` (estilo, docstrings, type hints) está
+> reservada para una iteración futura; por ahora no tiene puntos
+> asignados porque la calidad de código la imponen pre-commit y CI
+> (black, isort, flake8, pylint, bandit) como _gate_ binario, no como
+> rubro calificable dentro del evaluador.
 
 ### Distribución por categoría (% del curso)
 
@@ -62,7 +67,9 @@ entender **qué tipo** de habilidad se está midiendo:
 | `funcionalidad`   | 60     | 50.0% |
 | `edge`            |  5     |  4.2% |
 | `competencia`     | 12     | 10.0% |
-| `calidad`         |  0     |  0.0% |
+
+> La categoría `calidad` no suma puntos (0 checks asignados); ver
+> nota arriba.
 
 > Diseño pedagógico: la mitad del peso está en que el código **haga
 > lo correcto**, no solo en que exista. Los casos borde son el

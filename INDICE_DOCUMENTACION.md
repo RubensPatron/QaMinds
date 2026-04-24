@@ -30,7 +30,7 @@
 | [evaluador/](evaluador/) | 📦 Paquete que corre los `checks.py` de cada módulo (stdlib-only) | ✅ Estable |
 | [tests/](tests/) | 🧪 Meta-tests del paquete evaluador (pytest, 53 tests) | ✅ Verde |
 | `<módulo>/checks.py` | 📝 Contrato declarativo de evaluación por módulo | ✅ 9/9 módulos |
-| `<módulo>/soluciones/` | 💡 Implementaciones de referencia | ✅ 9/9 módulos |
+| `<módulo>/soluciones/` | 💡 Implementaciones de referencia (código en mod.01; guía escrita en mods. 02, 02.5, 03-08) | ✅ 9/9 módulos |
 
 Uso: `python -m evaluador [modulo] [--json] [--strict] [--quiet]`
 
@@ -45,7 +45,6 @@ Uso: `python -m evaluador [modulo] [--json] [--strict] [--quiet]`
 | Archivo | Descripción | Estado |
 |---------|-------------|--------|
 | [README.md](01-python-basico/README.md) | 📖 Fundamentos completos de Python | ✅ Completado |
-| [MODULO_COMPLETADO.md](01-python-basico/MODULO_COMPLETADO.md) | ✅ Verificación de completitud | ✅ |
 | [verificar_modulo.py](01-python-basico/verificar_modulo.py) | 🔧 Script de verificación | ✅ |
 
 #### 🔧 [Módulo 02: Ambientes Virtuales](02-ambientes-virtuales/)
@@ -53,7 +52,6 @@ Uso: `python -m evaluador [modulo] [--json] [--strict] [--quiet]`
 | Archivo | Descripción | Estado |
 |---------|-------------|--------|
 | [README.md](02-ambientes-virtuales/README.md) | 📖 Gestión de entornos virtuales | ✅ Completado |
-| [MODULO_COMPLETADO.md](02-ambientes-virtuales/MODULO_COMPLETADO.md) | ✅ Verificación de completitud | ✅ |
 | [verificar_modulo.py](02-ambientes-virtuales/verificar_modulo.py) | 🔧 Script de verificación | ✅ |
 
 #### 🔍 [Módulo 02.5: Pre-commit y Linting](02.5-pre-commit-y-linting/)
@@ -62,14 +60,11 @@ Uso: `python -m evaluador [modulo] [--json] [--strict] [--quiet]`
 |---------|-------------|--------|
 | [README.md](02.5-pre-commit-y-linting/README.md) | 📖 Herramientas de calidad de código | ✅ Completado |
 | [configuraciones/README.md](02.5-pre-commit-y-linting/configuraciones/README.md) | ⚙️ Configuraciones de herramientas | ✅ |
-| [MODULO_COMPLETADO.md](02.5-pre-commit-y-linting/MODULO_COMPLETADO.md) | ✅ Verificación de completitud | ✅ |
-
 #### 📦 [Módulo 03: Pip y Paquetes](03-pip-y-paquetes/)
 
 | Archivo | Descripción | Estado |
 |---------|-------------|--------|
 | [README.md](03-pip-y-paquetes/README.md) | 📖 Gestión de paquetes Python | ✅ Completado |
-| [MODULO_COMPLETADO.md](03-pip-y-paquetes/MODULO_COMPLETADO.md) | ✅ Verificación de completitud | ✅ |
 | [verificar_modulo.py](03-pip-y-paquetes/verificar_modulo.py) | 🔧 Script de verificación | ✅ |
 
 ### **Nivel Intermedio - Testing y DevOps**
@@ -79,7 +74,6 @@ Uso: `python -m evaluador [modulo] [--json] [--strict] [--quiet]`
 | Archivo | Descripción | Estado |
 |---------|-------------|--------|
 | [README.md](04-behave-bdd/README.md) | 📖 Behavior Driven Development | ✅ Completado |
-| [MODULO_COMPLETADO.md](04-behave-bdd/MODULO_COMPLETADO.md) | ✅ Verificación de completitud | ✅ |
 | [verificar_modulo.py](04-behave-bdd/verificar_modulo.py) | 🔧 Script de verificación | ✅ |
 
 #### 🌿 [Módulo 05: Git Básico](05-git-basico/)
@@ -87,7 +81,6 @@ Uso: `python -m evaluador [modulo] [--json] [--strict] [--quiet]`
 | Archivo | Descripción | Estado |
 |---------|-------------|--------|
 | [README.md](05-git-basico/README.md) | 📖 Control de versiones con Git | ✅ Completado |
-| [MODULO_COMPLETADO.md](05-git-basico/MODULO_COMPLETADO.md) | ✅ Verificación de completitud | ✅ |
 | [verificar_modulo.py](05-git-basico/verificar_modulo.py) | 🔧 Script de verificación | ✅ |
 
 #### 🔄 [Módulo 06: GitLab CI/CD](06-gitlab-cicd/)
@@ -95,7 +88,6 @@ Uso: `python -m evaluador [modulo] [--json] [--strict] [--quiet]`
 | Archivo | Descripción | Estado |
 |---------|-------------|--------|
 | [README.md](06-gitlab-cicd/README.md) | 📖 Pipelines de CI/CD | ✅ Completado |
-| [MODULO_COMPLETADO.md](06-gitlab-cicd/MODULO_COMPLETADO.md) | ✅ Verificación de completitud | ✅ |
 | [verificar_modulo.py](06-gitlab-cicd/verificar_modulo.py) | 🔧 Script de verificación | ✅ |
 
 ### **Nivel Avanzado - Mobile Testing**
@@ -105,7 +97,6 @@ Uso: `python -m evaluador [modulo] [--json] [--strict] [--quiet]`
 | Archivo | Descripción | Estado |
 |---------|-------------|--------|
 | [README.md](07-appium-mobile-testing/README.md) | 📖 Automatización móvil | ✅ Completado |
-| [MODULO_COMPLETADO.md](07-appium-mobile-testing/MODULO_COMPLETADO.md) | ✅ Verificación de completitud | ✅ |
 | [verificar_modulo.py](07-appium-mobile-testing/verificar_modulo.py) | 🔧 Script de verificación | ✅ |
 
 #### 🛠️ [Módulo 08: Android Studio](08-android-studio/)
@@ -113,7 +104,6 @@ Uso: `python -m evaluador [modulo] [--json] [--strict] [--quiet]`
 | Archivo | Descripción | Estado |
 |---------|-------------|--------|
 | [README.md](08-android-studio/README.md) | 📖 Desarrollo Android | ✅ Completado |
-| [MODULO_COMPLETADO.md](08-android-studio/MODULO_COMPLETADO.md) | ✅ Verificación de completitud | ✅ |
 | [verificar_modulo.py](08-android-studio/verificar_modulo.py) | 🔧 Script de verificación | ✅ |
 
 ---
