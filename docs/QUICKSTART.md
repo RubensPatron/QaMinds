@@ -10,7 +10,7 @@ en menos de 15 minutos. Si algo falla, salta a [Troubleshooting](#-troubleshooti
 
 | Camino | Cuándo usarlo | Tiempo |
 |--------|---------------|--------|
-| **A. Automatizado** (`setup_inicial.py`) | Primera vez, máquina limpia, quieres todo listo de una. | ≈8 min |
+| **A. Automatizado** (`scripts/setup_inicial.py`) | Primera vez, máquina limpia, quieres todo listo de una. | ≈8 min |
 | **B. Manual** (5 pasos) | Quieres entender cada pieza, ya tienes venv, o el automático falló. | ≈15 min |
 
 ### Camino A: Automatizado (recomendado)
@@ -18,7 +18,7 @@ en menos de 15 minutos. Si algo falla, salta a [Troubleshooting](#-troubleshooti
 ```bash
 git clone https://gitlab.com/jpgarduno-cursos/python.git curso-python
 cd curso-python
-python setup_inicial.py        # crea venv, instala deps, configura git hooks
+python scripts/setup_inicial.py        # crea venv, instala deps, configura git hooks
 # Luego:
 #   Linux/Mac:           source venv/bin/activate
 #   Git Bash (Windows):  source venv/Scripts/activate
@@ -27,7 +27,7 @@ python -m evaluador
 ```
 
 Salta directo a [📊 Qué significa cada estado](#-qué-significa-cada-estado).
-Si `setup_inicial.py` falla, usa el camino manual y revisa
+Si `scripts/setup_inicial.py` falla, usa el camino manual y revisa
 [Troubleshooting](#-troubleshooting).
 
 ---
@@ -129,7 +129,7 @@ módulo siguiente.
 |  🟡   | partial | En competencias: algunos checks ligados pasan y otros no. |
 
 Para detalles de pesos, categorías y competencias, consulta
-[RUBRICA.md](RUBRICA.md).
+[docs/RUBRICA.md](docs/RUBRICA.md).
 
 ## 🗺️ Orden recomendado de estudio
 
@@ -236,10 +236,10 @@ Tipos aceptados: `feat`, `fix`, `docs`, `style`, `refactor`, `test`,
    seguro.
 3. Si no hay fix upstream, documenta la decisión en el PR.
 
-### `validate_course.py` falla pero todo parece bien
+### `scripts/validate_course.py` falla pero todo parece bien
 
 ```bash
-python validate_course.py --validate-only
+python scripts/validate_course.py --validate-only
 cat validation-report.xml    # mira exactamente qué caso falló
 ```
 
@@ -250,7 +250,7 @@ Cada falla tiene un `<failure message="...">` con el detalle.
 Cuando termines el Quickstart, consulta:
 
 - [`README.md`](README.md) — descripción completa del curso.
-- [`NAVEGACION.md`](NAVEGACION.md) — mapa de toda la documentación.
-- [`INDICE_DOCUMENTACION.md`](INDICE_DOCUMENTACION.md) — índice por tema.
+- [`docs/NAVEGACION.md`](docs/NAVEGACION.md) — mapa de toda la documentación.
+- [`docs/INDICE_DOCUMENTACION.md`](docs/INDICE_DOCUMENTACION.md) — índice por tema.
 
 ¡Éxito! 🐍

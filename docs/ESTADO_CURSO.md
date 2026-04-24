@@ -149,7 +149,7 @@ Con los módulos 1-8 completados, tienes las bases para:
 ### 🛠️ Herramientas Configuradas  
 
 - ✅ requirements-master.txt con 150+ dependencias
-- ✅ setup_inicial.py completamente funcional
+- ✅ scripts/setup_inicial.py completamente funcional
 - ✅ Pre-commit hooks automáticos
 - ✅ Configuraciones de calidad de código
 
@@ -178,7 +178,7 @@ Has completado exitosamente **8/8 módulos principales** del curso de Python.
 
 | **Script** | **Ubicaciones** | **Funcionalidad** |
 |-----------|----------------|-------------------|
-| 🔧 `setup_inicial.py` | Raíz del proyecto | Configuración automática completa |
+| 🔧 `scripts/setup_inicial.py` | Raíz del proyecto | Configuración automática completa |
 | 🆕 `init_module.py` | **12 ubicaciones** | Verificación de ambiente virtual |
 | 📊 `verificar_modulo.py` | 9 módulos | Verificación de completitud |
 | 📦 `requirements-master.txt` | Raíz (150+ deps) | Dependencias organizadas |

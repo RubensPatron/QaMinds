@@ -27,7 +27,7 @@ Python es uno de los lenguajes más populares porque:
 
 ## ⚠️ CONFIGURACIÓN RÁPIDA
 
-**Si ya ejecutaste `python setup_inicial.py`, tu ambiente virtual está listo. ¡Puedes empezar directamente!**
+**Si ya ejecutaste `python scripts/setup_inicial.py`, tu ambiente virtual está listo. ¡Puedes empezar directamente!**
 
 **Para activar tu ambiente virtual (si aún no está activo):**
 
@@ -44,7 +44,7 @@ source venv/bin/activate  # Windows: venv\Scripts\activate
 ```bash
 # Volver al directorio principal y ejecutar setup
 cd ..
-python setup_inicial.py
+python scripts/setup_inicial.py
 ```
 
 **🚫 NUNCA instales paquetes sin ambiente virtual activo**

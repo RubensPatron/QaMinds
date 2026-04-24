@@ -213,7 +213,7 @@ def validate_root_files(suite: TestSuite) -> bool:
 
     required_files = [
         "README.md",
-        "setup_inicial.py",
+        "scripts/setup_inicial.py",
         "requirements-master.txt",
         ".gitlab-ci.yml",
         "pyproject.toml",
@@ -242,10 +242,10 @@ def validate_python_files(suite: TestSuite) -> bool:
     print_with_emoji("🐍", "[INFO]", "Validando archivos Python principales...")
 
     python_files = [
-        "setup_inicial.py",
-        "validate_course.py",
-        "init_module.py",
-        "run_pipeline_local.py",
+        "scripts/setup_inicial.py",
+        "scripts/validate_course.py",
+        "scripts/init_module.py",
+        "scripts/run_pipeline_local.py",
     ]
 
     all_valid = True

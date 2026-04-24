@@ -7,7 +7,7 @@
     "lint:js": "eslint .",
     "lint:md": "markdownlint-cli2 '**/*.md' --ignore-pattern node_modules/",
     "commitlint": "commitlint --edit",
-    "validate": "python validate_course.py --validate-only"
+    "validate": "python scripts/validate_course.py --validate-only"
   },
   "devDependencies": {
     "@commitlint/cli": "^17.6.0",

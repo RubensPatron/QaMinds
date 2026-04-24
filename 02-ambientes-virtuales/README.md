@@ -123,7 +123,7 @@ mi-proyecto/
 
 ### ⚠️ Buenas Prácticas
 
-✅ **Si ejecutaste `python setup_inicial.py`, tu ambiente virtual está listo!**
+✅ **Si ejecutaste `python scripts/setup_inicial.py`, tu ambiente virtual está listo!**
 
 **Para verificar tu configuración en este módulo:**
 

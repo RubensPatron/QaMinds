@@ -75,7 +75,7 @@ validate:structure:
     - pip install --upgrade pip
   script:
     - echo "Validando estructura del curso..."
-    - python validate_course.py --validate-only
+    - python scripts/validate_course.py --validate-only
     # Verificar que todos los módulos tienen archivos requeridos
     - |
       for module in 01-python-basico 02-ambientes-virtuales 02.5-pre-commit-y-linting 03-pip-y-paquetes 04-behave-bdd 05-git-basico 06-gitlab-cicd 07-appium-mobile-testing 08-android-studio; do
@@ -109,12 +109,12 @@ validate:lockfiles:
   before_script:
     - pip install --quiet pip-tools
   script:
-    - python tools/lock_requirements.py --check
+    - python scripts/lock_requirements.py --check
   rules:
     # Solo corre si alguien toco un .in o el script de lock.
     - changes:
         - "**/requirements*.in"
-        - "tools/lock_requirements.py"
+        - "scripts/lock_requirements.py"
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
 
 # ===============================================
@@ -179,7 +179,7 @@ lint:python:
 
     # #15: cobertura de docstrings. Threshold definido en pyproject.toml.
     - echo "Verificando docstrings con interrogate..."
-    - interrogate --config pyproject.toml 0?-*/ tools/ evaluador/
+    - interrogate --config pyproject.toml 0?-*/ scripts/ evaluador/
 
   artifacts:
     paths:
@@ -637,11 +637,11 @@ integration:end-to-end:
     - |
       # Simular flujo completo de estudiante
       echo "Simulando setup inicial de estudiante..."
-      python setup_inicial.py --test-mode || echo "Setup inicial completado"
+      python scripts/setup_inicial.py --test-mode || echo "Setup inicial completado"
 
       # Test de cada módulo secuencialmente
       echo "Probando secuencia de módulos..."
-      python validate_course.py --validate-only
+      python scripts/validate_course.py --validate-only
 
       # Test de scripts principales
       echo "Verificando scripts principales..."
@@ -649,7 +649,7 @@ integration:end-to-end:
       import subprocess
       import sys
 
-      scripts = ['setup_inicial.py', 'validate_course.py', 'init_module.py']
+      scripts = ['scripts/setup_inicial.py', 'scripts/validate_course.py', 'scripts/init_module.py']
       for script in scripts:
           try:
               result = subprocess.run([sys.executable, script, '--help'],
@@ -951,7 +951,7 @@ deploy:production:
     - |
       # Deployment a producción con checks adicionales
       echo "Pre-deployment checks..."
-      python validate_course.py --validate-only
+      python scripts/validate_course.py --validate-only
 
       echo "Deployment a producción completado"
       echo "Version: $(date +%Y.%m.%d)-$(echo $CI_COMMIT_SHA | cut -c1-8)"

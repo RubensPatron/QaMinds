@@ -20,7 +20,7 @@ Al completar este módulo, podrás:
 
 ## 📋 Configuración Inicial
 
-✅ **Si ejecutaste `python setup_inicial.py`, el entorno base está listo!**
+✅ **Si ejecutaste `python scripts/setup_inicial.py`, el entorno base está listo!**
 
 **Para verificar tu configuración:**
 

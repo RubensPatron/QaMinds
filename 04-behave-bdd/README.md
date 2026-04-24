@@ -97,7 +97,7 @@ def step_veo_dashboard(context):
 
 ### Instalación
 
-✅ **Si ejecutaste `python setup_inicial.py`, Behave ya está instalado!**
+✅ **Si ejecutaste `python scripts/setup_inicial.py`, Behave ya está instalado!**
 
 **Para verificar tu configuración:**
 

@@ -113,7 +113,8 @@ def stage_validate():
 
     # Validar estructura del curso
     if not run_command(
-        "python validate_course.py --validate-only", "Validando estructura del curso"
+        "python scripts/validate_course.py --validate-only",
+        "Validando estructura del curso",
     ):
         return False
 
@@ -317,7 +318,9 @@ def stage_deploy():
     print("=" * 60)
 
     # Final validation
-    if not run_command("python validate_course.py", "Validación final del curso"):
+    if not run_command(
+        "python scripts/validate_course.py", "Validación final del curso"
+    ):
         return False
 
     print("✅ Deploy simulation completed")

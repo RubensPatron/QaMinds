@@ -45,10 +45,10 @@ Al completar este curso sabrás:
 
 ## 🚀 Cómo Empezar
 
-👉 **¿Primera vez?** Sigue la guía rápida: [**QUICKSTART.md**](QUICKSTART.md)
+👉 **¿Primera vez?** Sigue la guía rápida: [**docs/QUICKSTART.md**](docs/QUICKSTART.md)
 (clonar → venv → primer check verde en ≈15 minutos).
 
-📏 **¿Cómo se califica?** Consulta [**RUBRICA.md**](RUBRICA.md) para
+📏 **¿Cómo se califica?** Consulta [**docs/RUBRICA.md**](docs/RUBRICA.md) para
 ver pesos por módulo, categorías de checks y competencias.
 
 ✅ **CONFIGURACIÓN AUTOMÁTICA DE AMBIENTE VIRTUAL**
@@ -62,7 +62,7 @@ El curso crea y configura automáticamente el ambiente virtual.
 
    ```bash
    # El script crea el ambiente virtual Y lo configura automáticamente
-   python setup_inicial.py
+   python scripts/setup_inicial.py
 
    # Si necesitas activar el ambiente después:
    source venv/bin/activate  # Windows: venv\Scripts\activate
@@ -97,7 +97,7 @@ python -m evaluador --json               # genera progreso.json
 python -m evaluador --strict             # sale !=0 si falla (útil en CI)
 ```
 
-Los pesos y criterios se documentan en [**RUBRICA.md**](RUBRICA.md).
+Los pesos y criterios se documentan en [**docs/RUBRICA.md**](docs/RUBRICA.md).
 Las soluciones de referencia viven en `<módulo>/soluciones/`.
 
 ## 🆕 Novedades en Esta Versión
@@ -138,10 +138,10 @@ Las soluciones de referencia viven en `<módulo>/soluciones/`.
 
 ### 📖 **Documentación Completa**
 
-- 📋 **[Guía de Navegación](NAVEGACION.md)** - Acceso rápido a todos los módulos y proyectos
-- 📊 **[Estado del Curso](ESTADO_CURSO.md)** - Progreso detallado y logros desbloqueados  
-- 📚 **[Índice de Documentación](INDICE_DOCUMENTACION.md)** - Catálogo completo de toda la documentación
-- ⚙️ **[Setup Inicial Automatizado](setup_inicial.py)** - Configuración completa del entorno
+- 📋 **[Guía de Navegación](docs/NAVEGACION.md)** - Acceso rápido a todos los módulos y proyectos
+- 📊 **[Estado del Curso](docs/ESTADO_CURSO.md)** - Progreso detallado y logros desbloqueados  
+- 📚 **[Índice de Documentación](docs/INDICE_DOCUMENTACION.md)** - Catálogo completo de toda la documentación
+- ⚙️ **[Setup Inicial Automatizado](scripts/setup_inicial.py)** - Configuración completa del entorno
 - 📦 **[Requirements Master](requirements-master.txt)** - 150+ dependencias organizadas
 
 ### 🌐 **Referencias Técnicas**
@@ -229,7 +229,7 @@ Este curso incluye un **pipeline completo de CI/CD** que garantiza la calidad de
 
 ```bash
 # Ejecutar todo el pipeline localmente
-python run_pipeline_local.py
+python scripts/run_pipeline_local.py
 
 # Solo formateo rápido
 black . && isort . && flake8
@@ -247,7 +247,7 @@ black . && isort . && flake8
 | **ESLint** | JavaScript linting | `.eslintrc.js` |
 | **Commitlint** | Commits convencionales | `.commitlintrc.js` |
 
-📖 **[Ver Guía Completa de CI/CD](CI_CD_GUIDE.md)** para configuración detallada
+📖 **[Ver Guía Completa de CI/CD](docs/CI_CD_GUIDE.md)** para configuración detallada
 
 ## �🔧 Troubleshooting Común
 
@@ -403,17 +403,17 @@ cat ~/.ssh/id_ed25519.pub
 
 ### 🗺️ **Navegación Rápida de Documentación**
 
-- **¿Nuevo en el curso?** → [Guía de Navegación](NAVEGACION.md)  
-- **¿Ver progreso actual?** → [Estado del Curso](ESTADO_CURSO.md)
-- **¿Buscar documentación específica?** → [Índice Completo](INDICE_DOCUMENTACION.md)
-- **¿Configurar entorno?** → Ejecutar [`setup_inicial.py`](setup_inicial.py)
+- **¿Nuevo en el curso?** → [Guía de Navegación](docs/NAVEGACION.md)  
+- **¿Ver progreso actual?** → [Estado del Curso](docs/ESTADO_CURSO.md)
+- **¿Buscar documentación específica?** → [Índice Completo](docs/INDICE_DOCUMENTACION.md)
+- **¿Configurar entorno?** → Ejecutar [`scripts/setup_inicial.py`](scripts/setup_inicial.py)
 - **🆕 ¿Iniciar un módulo?** → Ejecutar `python init_module.py` dentro del módulo
 
 ### 🚀 **¿Listo para Empezar?**
 
 ```bash
 # 1. Configuración automática completa
-python setup_inicial.py
+python scripts/setup_inicial.py
 
 # 2. Verificar que todo funcione
 python -c "import sys; print(f'Python {sys.version}')"

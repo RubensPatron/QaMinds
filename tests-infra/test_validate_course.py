@@ -17,12 +17,16 @@ para correr en un directorio temporal. **No mutamos el repo del curso**.
 
 from __future__ import annotations
 
+import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import pytest
 
-import validate_course as vc
+# scripts/ no es paquete; lo agregamos al sys.path para importar el modulo.
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+
+import validate_course as vc  # noqa: E402
 
 
 # ---------------------------------------------------------------------------
@@ -189,22 +193,26 @@ def sandbox(tmp_path: Path, monkeypatch) -> Path:
     # Archivos de raiz que validate_root_files espera.
     for root_file in (
         "README.md",
-        "setup_inicial.py",
+        "scripts/setup_inicial.py",
         "requirements-master.txt",
         ".gitlab-ci.yml",
         "pyproject.toml",
         "package.json",
         ".gitignore",
     ):
-        (tmp_path / root_file).write_text("stub\n", encoding="utf-8")
+        full = tmp_path / root_file
+        full.parent.mkdir(parents=True, exist_ok=True)
+        full.write_text("stub\n", encoding="utf-8")
     # Scripts python que validate_python_files espera.
     for script in (
-        "setup_inicial.py",
-        "validate_course.py",
-        "init_module.py",
-        "run_pipeline_local.py",
+        "scripts/setup_inicial.py",
+        "scripts/validate_course.py",
+        "scripts/init_module.py",
+        "scripts/run_pipeline_local.py",
     ):
-        (tmp_path / script).write_text("# stub\n", encoding="utf-8")
+        full = tmp_path / script
+        full.parent.mkdir(parents=True, exist_ok=True)
+        full.write_text("# stub\n", encoding="utf-8")
     monkeypatch.chdir(tmp_path)
     return tmp_path
 
@@ -265,7 +273,7 @@ class TestValidatePythonFiles:
         assert suite.failures == 0
 
     def test_fails_when_init_module_missing(self, sandbox):
-        (sandbox / "init_module.py").unlink()
+        (sandbox / "scripts/init_module.py").unlink()
         suite = vc.TestSuite("py")
         assert vc.validate_python_files(suite) is False
         assert suite.failures == 1

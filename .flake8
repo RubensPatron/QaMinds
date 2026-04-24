@@ -60,6 +60,7 @@ per-file-ignores =
     # archivos de configuración pueden tener imports *
     settings/*.py:F401,F403
     # tests pueden tener imports no usados y líneas largas
+    tests-infra/*.py:F401,E501
     test_*.py:F401,E501
     tests/*.py:F401,E501
     # archivos de migración pueden tener nombres largos

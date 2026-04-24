@@ -56,7 +56,7 @@ npm install
 
 ```bash
 # Ejecutar todo el pipeline
-python run_pipeline_local.py
+python scripts/run_pipeline_local.py
 
 # O ejecutar stages individuales (ver comandos abajo)
 ```
@@ -71,7 +71,7 @@ python run_pipeline_local.py
 
 ```bash
 # Validar estructura
-python validate_course.py --validate-only
+python scripts/validate_course.py --validate-only
 
 # Validar commit convencional (último commit)
 npx commitlint --from HEAD~1 --to HEAD
@@ -154,7 +154,7 @@ python -m pytest 01-python-basico/test_module.py -v
 
 `test:modules` publica `progreso.json` como artifact (30 días) con el
 score por módulo, competencias y detalle por check. Ver
-[RUBRICA.md](RUBRICA.md) para interpretación.
+[docs/RUBRICA.md](docs/RUBRICA.md) para interpretación.
 
 ### Stage 4: Security
 
@@ -187,7 +187,7 @@ npx cspell '**/*.md' '**/*.py' --config cspell.json
 
 ```bash
 # Validación final completa
-python validate_course.py
+python scripts/validate_course.py
 ```
 
 ## 🛠️ Herramientas Utilizadas
@@ -225,7 +225,7 @@ black .
 isort .
 
 # Verificar calidad completa
-python run_pipeline_local.py
+python scripts/run_pipeline_local.py
 
 # Solo linting rápido
 black --check . && isort --check . && flake8
@@ -257,7 +257,7 @@ python -m pytest --cov=. --cov-report=html
 
 ```bash
 # Verificar dependencias instaladas
-python run_pipeline_local.py  # Incluye verificación de deps
+python scripts/run_pipeline_local.py  # Incluye verificación de deps
 
 # Ejecutar solo un stage específico
 python -c "from run_pipeline_local import stage_lint; stage_lint()"
@@ -378,7 +378,7 @@ El pipeline genera varios reportes:
 
 Si tienes problemas:
 
-1. Ejecuta `python run_pipeline_local.py` para diagnosis completa
+1. Ejecuta `python scripts/run_pipeline_local.py` para diagnosis completa
 2. Revisa los logs detallados de cada stage
 3. Consulta la documentación de cada herramienta
 4. Verifica las configuraciones en archivos `.flake8`, `mypy.ini`, etc.

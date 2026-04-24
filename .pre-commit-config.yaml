@@ -43,7 +43,7 @@ repos:
     hooks:
       - id: bandit
         args: [-c, .bandit, -q, -f, json, -o, .bandit-report.json]
-        exclude: ^tests/
+        exclude: ^tests-infra/
 
   # Pylint - Análisis profundo de código
   # NOTA: se fija en 3.3.9 (ultimo estable de la rama 3.x) porque

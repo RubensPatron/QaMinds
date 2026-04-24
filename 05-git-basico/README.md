@@ -55,7 +55,7 @@ git config --list
 
 ## 🚀 Inicio Rápido
 
-✅ **Si ejecutaste `python setup_inicial.py`, Git ya está configurado!**
+✅ **Si ejecutaste `python scripts/setup_inicial.py`, Git ya está configurado!**
 
 **Para verificar tu entorno:**
 

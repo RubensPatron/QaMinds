@@ -646,7 +646,7 @@ appium doctor --android
 
 ### Instalación de Cliente Python
 
-✅ **Si ejecutaste `python setup_inicial.py`, Appium Python ya está instalado!**
+✅ **Si ejecutaste `python scripts/setup_inicial.py`, Appium Python ya está instalado!**
 
 **Para verificar tu configuración:**
 

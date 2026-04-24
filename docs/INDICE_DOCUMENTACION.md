@@ -14,14 +14,14 @@
 | Documento | Descripción | Estado |
 |-----------|-------------|--------|
 | [README.md](README.md) | 🏠 Visión general del curso completo | ✅ Actualizado |
-| [QUICKSTART.md](QUICKSTART.md) | 🚀 Onboarding de ~15 min (clonar → primer check) | ✅ Completo |
-| [RUBRICA.md](RUBRICA.md) | 📏 Pesos, categorías y competencias del evaluador | ✅ Completo |
-| [ESTADO_CURSO.md](ESTADO_CURSO.md) | 📊 Progreso detallado y logros | ✅ Completo |
-| [NAVEGACION.md](NAVEGACION.md) | 🗺️ Guía de navegación rápida | ✅ Completo |
-| [INDICE_DOCUMENTACION.md](INDICE_DOCUMENTACION.md) | 📚 Este índice | ✅ Actual |
-| [CI_CD_GUIDE.md](CI_CD_GUIDE.md) | 🔄 Guía del pipeline GitLab CI/CD | ✅ Completo |
+| [docs/QUICKSTART.md](docs/QUICKSTART.md) | 🚀 Onboarding de ~15 min (clonar → primer check) | ✅ Completo |
+| [docs/RUBRICA.md](docs/RUBRICA.md) | 📏 Pesos, categorías y competencias del evaluador | ✅ Completo |
+| [docs/ESTADO_CURSO.md](docs/ESTADO_CURSO.md) | 📊 Progreso detallado y logros | ✅ Completo |
+| [docs/NAVEGACION.md](docs/NAVEGACION.md) | 🗺️ Guía de navegación rápida | ✅ Completo |
+| [docs/INDICE_DOCUMENTACION.md](docs/INDICE_DOCUMENTACION.md) | 📚 Este índice | ✅ Actual |
+| [docs/CI_CD_GUIDE.md](docs/CI_CD_GUIDE.md) | 🔄 Guía del pipeline GitLab CI/CD | ✅ Completo |
 | [requirements-master.txt](requirements-master.txt) | 📦 Dependencias completas (150+ paquetes) | ✅ Actualizado |
-| [setup_inicial.py](setup_inicial.py) | ⚙️ Script de configuración automática | ✅ Funcional |
+| [scripts/setup_inicial.py](scripts/setup_inicial.py) | ⚙️ Script de configuración automática | ✅ Funcional |
 
 ### 🧪 **Infraestructura de Evaluación**
 
@@ -235,20 +235,20 @@ Uso: `python -m evaluador [modulo] [--json] [--strict] [--quiet]`
 ### 🎯 **Para Principiantes**
 
 1. Empezar por [README.md](README.md) principal
-2. Revisar [NAVEGACION.md](NAVEGACION.md) para orientarse  
+2. Revisar [docs/NAVEGACION.md](docs/NAVEGACION.md) para orientarse  
 3. Seguir los módulos 1-8 en secuencia
 4. Cada módulo tiene su README específico
 
 ### ⚡ **Para Desarrolladores Experimentados**
 
-1. Revisar [ESTADO_CURSO.md](ESTADO_CURSO.md) para contexto
+1. Revisar [docs/ESTADO_CURSO.md](docs/ESTADO_CURSO.md) para contexto
 2. Ir directamente a módulos de interés específico
 3. Enfocarse en proyectos prácticos
 4. Usar scripts de verificación para validar setup
 
 ### 🔍 **Para Buscar Información Específica**
 
-1. Usar este **INDICE_DOCUMENTACION.md** como mapa
+1. Usar este **docs/INDICE_DOCUMENTACION.md** como mapa
 2. Buscar en READMEs específicos por tema
 3. Revisar scripts de verificación para detalles técnicos
 4. Consultar configuraciones para setup avanzado

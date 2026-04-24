@@ -19,7 +19,7 @@ Al completar este módulo, podrás:
 
 ## 📋 Configuración Inicial
 
-✅ **Si ejecutaste `python setup_inicial.py`, las herramientas de CI/CD están instaladas!**
+✅ **Si ejecutaste `python scripts/setup_inicial.py`, las herramientas de CI/CD están instaladas!**
 
 **Para verificar tu entorno:**
 

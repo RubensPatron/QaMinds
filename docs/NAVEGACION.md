@@ -4,7 +4,7 @@
 
 ## 🚀 Inicio Rápido
 
-👉 **¿Primera vez?** Abre [**QUICKSTART.md**](QUICKSTART.md) — de repo
+👉 **¿Primera vez?** Abre [**docs/QUICKSTART.md**](docs/QUICKSTART.md) — de repo
 clonado a primer check verde en ~15 minutos.
 
 ✅ **CONFIGURACIÓN AUTOMÁTICA DE AMBIENTE VIRTUAL**
@@ -12,7 +12,7 @@ El curso maneja todo automáticamente. ¡Solo ejecuta el setup!
 
 ```bash
 # 1. Configurar entorno automáticamente (RECOMENDADO)
-python setup_inicial.py
+python scripts/setup_inicial.py
 
 # 2. Si necesitas activar el ambiente después:
 source venv/bin/activate  # Windows: venv\Scripts\activate
@@ -33,7 +33,7 @@ python -m evaluador --json               # genera progreso.json
 python -m evaluador --strict             # sale != 0 si falla (para CI)
 ```
 
-Consulta [**RUBRICA.md**](RUBRICA.md) para ver pesos, categorías y
+Consulta [**docs/RUBRICA.md**](docs/RUBRICA.md) para ver pesos, categorías y
 competencias.
 
 ---
@@ -84,8 +84,8 @@ competencias.
 ### 📄 Documentos Principales
 
 - 📋 **[README Principal](README.md)** - Visión general del curso
-- 📊 **[Estado del Curso](ESTADO_CURSO.md)** - Progreso detallado y logros
-- ⚙️ **[Setup Inicial](setup_inicial.py)** - Script de configuración automática
+- 📊 **[Estado del Curso](docs/ESTADO_CURSO.md)** - Progreso detallado y logros
+- ⚙️ **[Setup Inicial](scripts/setup_inicial.py)** - Script de configuración automática
 - 📦 **[Requirements Master](requirements-master.txt)** - Todas las dependencias
 
 ### 📚 Por Módulo
@@ -103,7 +103,7 @@ competencias.
 
 ```bash
 # 1. Ejecutar configuración completa
-python setup_inicial.py
+python scripts/setup_inicial.py
 
 # 2. Verificar módulo específico
 cd 01-python-basico/
@@ -221,7 +221,7 @@ python init_module.py
 - [ ] Python 3.9+ instalado
 - [ ] Git configurado
 - [ ] Editor/IDE preparado
-- [ ] Ejecutado `setup_inicial.py`
+- [ ] Ejecutado `scripts/setup_inicial.py`
 
 ### 📋 Por Módulo
 
@@ -244,9 +244,9 @@ python init_module.py
 
 **¿Nuevo en el curso?** → [Módulo 1: Python Básico](01-python-basico/)
 
-**¿Configurar entorno?** → Ejecutar `python setup_inicial.py`
+**¿Configurar entorno?** → Ejecutar `python scripts/setup_inicial.py`
 
-**¿Ver progreso?** → [Estado del Curso](ESTADO_CURSO.md)
+**¿Ver progreso?** → [Estado del Curso](docs/ESTADO_CURSO.md)
 
 **¿Proyecto práctico?** → [Calculadora Web](proyectos-practicos/01-calculadora-web/)
 

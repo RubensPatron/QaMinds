@@ -80,7 +80,7 @@ extend-exclude = '''
 profile = "black"
 multi_line_output = 3
 line_length = 88
-known_first_party = ["setup_inicial", "validate_course", "init_module"]
+known_first_party = ["setup_inicial", "validate_course", "init_module", "lock_requirements"]
 known_third_party = ["requests", "click", "pytest", "behave", "selenium", "appium"]
 sections = ["FUTURE", "STDLIB", "THIRDPARTY", "FIRSTPARTY", "LOCALFOLDER"]
 default_section = "THIRDPARTY"
@@ -105,7 +105,7 @@ strict_equality = true
 extra_checks = true
 
 [[tool.mypy.overrides]]
-module = "tests.*"
+module = "tests-infra.*"
 disallow_untyped_defs = false
 
 [[tool.mypy.overrides]]
@@ -123,7 +123,7 @@ addopts = [
     "--strict-markers",
     "--strict-config",
 ]
-testpaths = ["tests", "proyectos-practicos/01-calculadora-web/tests"]
+testpaths = ["tests-infra", "proyectos-practicos/01-calculadora-web/tests"]
 markers = [
     "slow: marks tests as slow (deselect with '-m \"not slow\"')",
     "integration: marks tests as integration tests",
@@ -142,12 +142,13 @@ filterwarnings = [
 source = [".", "proyectos-practicos"]
 omit = [
     "*/tests/*",
+    "*/tests-infra/*",
     "*/__pycache__/*",
     "*/site-packages/*",
     "*/venv/*",
     "*/env/*",
     "setup.py",
-    "run_pipeline_local.py",
+    "scripts/run_pipeline_local.py",
 ]
 
 [tool.coverage.report]
@@ -177,7 +178,7 @@ directory = "htmlcov"
 
 ## Configuración de Bandit
 [tool.bandit]
-exclude_dirs = ["tests", "build", "dist"]
+exclude_dirs = ["tests", "tests-infra", "build", "dist"]
 tests = ["B201", "B301"]
 skips = ["B101", "B601"]
 

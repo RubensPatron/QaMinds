@@ -1,4 +1,4 @@
-"""Tests para ``tools.lock_requirements``.
+"""Tests para ``scripts.lock_requirements``.
 
 Validan la logica del script de lock sin invocar pip-compile real
 (eso seria lento y dependiente de la red). Mockeamos
@@ -13,9 +13,9 @@ from unittest.mock import patch
 
 import pytest
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
-from tools import lock_requirements as lr  # noqa: E402
+import lock_requirements as lr  # noqa: E402
 
 
 @pytest.fixture

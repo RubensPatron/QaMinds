@@ -1,9 +1,9 @@
 """Regenera los requirements lockeados con pip-tools.
 
 Uso pedagogico:
-    python tools/lock_requirements.py            # lockea todos
-    python tools/lock_requirements.py --check    # falla si hay drift
-    python tools/lock_requirements.py 02         # solo proyecto 02
+    python scripts/lock_requirements.py            # lockea todos
+    python scripts/lock_requirements.py --check    # falla si hay drift
+    python scripts/lock_requirements.py 02         # solo proyecto 02
 
 Por que pip-compile y no ``pip freeze``:
 
