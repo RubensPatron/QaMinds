@@ -22,7 +22,7 @@ Un proyecto estructurado para aprender Python desde cero hasta testing móvil co
 ### Proyectos Prácticos
 - **proyectos-practicos**: Aplicaciones completas integrando todo lo aprendido
   - **01-calculadora-web**: Calculadora web completa con Flask, BDD, CI/CD (✅ COMPLETADO)
-  - **02-task-manager-mobile**: App móvil con backend API y testing Appium (� PLANIFICADO)
+  - **02-task-manager-mobile**: App móvil con backend API y testing Appium (✅ COMPLETADO)
   - **03-ecommerce-api**: API completa de e-commerce con FastAPI (📋 PLANIFICADO)
   - **04-game-testing-suite**: Suite experta de testing para videojuegos (📋 PLANIFICADO)
 
@@ -41,7 +41,7 @@ Al completar este curso sabrás:
 ## 🚀 Cómo Empezar
 
 ✅ **CONFIGURACIÓN AUTOMÁTICA DE AMBIENTE VIRTUAL**
-El curso crea y configura automáticamente el ambiente virtual. 
+El curso crea y configura automáticamente el ambiente virtual.
 ¡No necesitas hacer nada manualmente!
 
 ### 📋 Pasos de Configuración
@@ -51,7 +51,7 @@ El curso crea y configura automáticamente el ambiente virtual.
    ```bash
    # El script crea el ambiente virtual Y lo configura automáticamente
    python setup_inicial.py
-   
+
    # Si necesitas activar el ambiente después:
    source venv/bin/activate  # Windows: venv\Scripts\activate
    ```
@@ -61,7 +61,7 @@ El curso crea y configura automáticamente el ambiente virtual.
    # Crear ambiente virtual
    python -m venv venv
    source venv/bin/activate  # Windows: venv\Scripts\activate
-   
+
    # Instalar dependencias
    pip install -r requirements-master.txt
    ```
@@ -384,7 +384,7 @@ python init_module.py  # Verifica ambiente virtual automáticamente
 - ✅ **Setup automatizado** listo para usar
 - ✅ **150+ herramientas** preconfiguradas
 
-**¿Próximo paso?** 
+**¿Próximo paso?**
 
 🚀 **[¡Comenzar con el Módulo 1!](01-python-basico/)** 🐍
 
