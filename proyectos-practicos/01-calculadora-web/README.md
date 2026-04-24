@@ -153,7 +153,8 @@ calculadora-web/
 ├── Dockerfile                   # Multi-stage Docker build
 ├── docker-compose.yml           # Orquestación de servicios
 ├── pytest.ini                  # Configuración pytest
-├── requirements.txt             # Dependencias Python
+├── requirements.in              # Deps directas (humano, edita aqui)
+├── requirements.txt             # Lockfile generado por pip-compile
 ├── .env.example                 # Variables de entorno ejemplo
 └── README.md                    # Este archivo
 ```

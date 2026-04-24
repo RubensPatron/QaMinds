@@ -97,6 +97,27 @@ validate:structure:
     expire_in: 1 week
 
 # ===============================================
+# #7: Verificacion de lockfiles (pip-tools)
+# ===============================================
+# Los proyectos 01 y 02 mantienen requirements.in (humano) ->
+# requirements.txt (lockfile generado por pip-compile). Este job
+# falla si alguien edito el .in pero no regenero el .txt.
+# Asi protegemos la reproducibilidad del entorno.
+validate:lockfiles:
+  stage: validate
+  image: python:3.14-slim
+  before_script:
+    - pip install --quiet pip-tools
+  script:
+    - python tools/lock_requirements.py --check
+  rules:
+    # Solo corre si alguien toco un .in o el script de lock.
+    - changes:
+        - "**/requirements*.in"
+        - "tools/lock_requirements.py"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+# ===============================================
 # STAGE: LINT - Calidad de código
 # ===============================================
 
