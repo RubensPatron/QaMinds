@@ -144,7 +144,7 @@ lint:python:
     - source venv/bin/activate
     - pip install --upgrade pip
     # bandit>=1.8 es necesario para Python 3.12+ (removio ast.Num)
-    - pip install "black==23.9.1" "flake8==7.1.1" "isort==5.13.2" "pylint==3.3.1" "bandit>=1.8.0,<2"
+    - pip install "black==23.9.1" "flake8==7.1.1" "isort==5.13.2" "pylint==3.3.1" "bandit>=1.8.0,<2" "interrogate>=1.7.0"
   script:
     - echo "[PYTHON] Linting Python..."
 
@@ -176,6 +176,10 @@ lint:python:
     # pylint - comprehensive analysis (usa .pylintrc del repo)
     - echo "Análisis con Pylint..."
     - pylint --rcfile=.pylintrc --score=no --output-format=text --recursive=y . > pylint-report.txt || echo "Pylint analysis completed"
+
+    # #15: cobertura de docstrings. Threshold definido en pyproject.toml.
+    - echo "Verificando docstrings con interrogate..."
+    - interrogate --config pyproject.toml 0?-*/ tools/ evaluador/
 
   artifacts:
     paths:

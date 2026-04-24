@@ -199,3 +199,23 @@ good-names = [
     "i", "j", "k", "ex", "Run", "_",
     "x", "y", "z", "id", "pk", "db"
 ]
+
+# #15: Cobertura de docstrings. interrogate falla si baja del minimo.
+# Empezamos en 85% (subio de 80.3% a 89.9% al cubrir helpers en checks.py).
+[tool.interrogate]
+fail-under = 85
+ignore-init-method = true
+ignore-init-module = true
+ignore-magic = true
+ignore-private = false
+ignore-property-decorators = false
+ignore-module = false
+ignore-nested-functions = true
+ignore-nested-classes = true
+exclude = ["venv", "build", "dist", "node_modules", ".tox", "htmlcov"]
+verbose = 1
+quiet = false
+color = true
+# Tests: nombres como ``test_validates_X_when_Y`` ya son docstring de hecho.
+# No exigimos docstring formal en cada test.
+ignore-regex = ["^test_", "^Test[A-Z]"]

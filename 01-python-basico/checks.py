@@ -38,6 +38,7 @@ MODULO_DIR = Path(__file__).resolve().parent
 
 
 def _archivo_existe(nombre: str) -> None:
+    """Lanza AssertionError si el archivo {arg} no existe en el modulo."""
     ruta = MODULO_DIR / nombre
     if not ruta.exists():
         raise AssertionError(f"Falta {nombre} en {MODULO_DIR.name}")
@@ -59,10 +60,12 @@ _ARCHIVOS_ESPERADOS = [
 
 
 def _calc():
+    """Carga el modulo de la calculadora (lazy import)."""
     return load_exercise(MODULO_DIR / "ejercicio_calculadora.py", alias="calc_m01")
 
 
 def _check_calc_sumar() -> None:
+    """Verifica que calc sumar cumple lo esperado."""
     mod = _calc()
     fn = assert_attr(mod, "sumar")
     assert_equal(fn(5, 3), 8, "5 + 3")
@@ -71,6 +74,7 @@ def _check_calc_sumar() -> None:
 
 
 def _check_calc_restar() -> None:
+    """Verifica que calc restar cumple lo esperado."""
     mod = _calc()
     fn = assert_attr(mod, "restar")
     assert_equal(fn(10, 4), 6)
@@ -78,6 +82,7 @@ def _check_calc_restar() -> None:
 
 
 def _check_calc_multiplicar() -> None:
+    """Verifica que calc multiplicar cumple lo esperado."""
     mod = _calc()
     fn = assert_attr(mod, "multiplicar")
     assert_equal(fn(4, 5), 20)
@@ -86,6 +91,7 @@ def _check_calc_multiplicar() -> None:
 
 
 def _check_calc_dividir() -> None:
+    """Verifica que calc dividir cumple lo esperado."""
     mod = _calc()
     fn = assert_attr(mod, "dividir")
     assert_close(fn(10, 2), 5.0)
@@ -93,6 +99,7 @@ def _check_calc_dividir() -> None:
 
 
 def _check_calc_division_por_cero() -> None:
+    """Verifica que calc division por cero cumple lo esperado."""
     mod = _calc()
     fn = assert_attr(mod, "dividir")
     assert_raises(fn, ValueError, 5, 0)
@@ -104,10 +111,12 @@ def _check_calc_division_por_cero() -> None:
 
 
 def _tareas():
+    """Helper privado: Tareas."""
     return load_exercise(MODULO_DIR / "ejercicio_tareas.py", alias="tareas_m01")
 
 
 def _check_tareas_clase_tarea() -> None:
+    """Verifica que tareas clase tarea cumple lo esperado."""
     mod = _tareas()
     Tarea = assert_attr(mod, "Tarea")
     t = Tarea("Comprar pan", "Ir a la panadería")
@@ -117,6 +126,7 @@ def _check_tareas_clase_tarea() -> None:
 
 
 def _check_tareas_completar() -> None:
+    """Verifica que tareas completar cumple lo esperado."""
     mod = _tareas()
     Tarea = assert_attr(mod, "Tarea")
     t = Tarea("X")
@@ -126,6 +136,7 @@ def _check_tareas_completar() -> None:
 
 
 def _check_tareas_gestor_agregar() -> None:
+    """Verifica que tareas gestor agregar cumple lo esperado."""
     mod = _tareas()
     Gestor = assert_attr(mod, "GestorTareas")
     with tempfile.TemporaryDirectory() as tmp:
@@ -137,6 +148,7 @@ def _check_tareas_gestor_agregar() -> None:
 
 
 def _check_tareas_validacion_prioridad() -> None:
+    """Verifica que tareas validacion prioridad cumple lo esperado."""
     mod = _tareas()
     Gestor = assert_attr(mod, "GestorTareas")
     with tempfile.TemporaryDirectory() as tmp:
@@ -152,10 +164,12 @@ def _check_tareas_validacion_prioridad() -> None:
 
 
 def _texto():
+    """Helper privado: Texto."""
     return load_exercise(MODULO_DIR / "ejercicio_texto.py", alias="texto_m01")
 
 
 def _check_texto_limpiar() -> None:
+    """Verifica que texto limpiar cumple lo esperado."""
     mod = _texto()
     Analizador = assert_attr(mod, "AnalizadorTexto")
     a = Analizador()
@@ -166,6 +180,7 @@ def _check_texto_limpiar() -> None:
 
 
 def _check_texto_contar_palabras() -> None:
+    """Verifica que texto contar palabras cumple lo esperado."""
     mod = _texto()
     Analizador = assert_attr(mod, "AnalizadorTexto")
     a = Analizador()
@@ -176,6 +191,7 @@ def _check_texto_contar_palabras() -> None:
 
 
 def _check_texto_legibilidad() -> None:
+    """Verifica que texto legibilidad cumple lo esperado."""
     mod = _texto()
     Analizador = assert_attr(mod, "AnalizadorTexto")
     a = Analizador()
@@ -196,10 +212,12 @@ def _check_texto_legibilidad() -> None:
 
 
 def _biblioteca():
+    """Helper privado: Biblioteca."""
     return load_exercise(MODULO_DIR / "ejercicio_biblioteca.py", alias="biblioteca_m01")
 
 
 def _check_biblioteca_crear_libro() -> None:
+    """Verifica que biblioteca crear libro cumple lo esperado."""
     mod = _biblioteca()
     Libro = assert_attr(mod, "Libro")
     libro = Libro("978-0-000-00000-0", "Test", "Autor")
@@ -208,6 +226,7 @@ def _check_biblioteca_crear_libro() -> None:
 
 
 def _check_biblioteca_prestar_devolver() -> None:
+    """Verifica que biblioteca prestar devolver cumple lo esperado."""
     mod = _biblioteca()
     Libro = assert_attr(mod, "Libro")
     libro = Libro("978-0-000-00000-0", "Test", "Autor")
@@ -218,6 +237,7 @@ def _check_biblioteca_prestar_devolver() -> None:
 
 
 def _check_biblioteca_sistema() -> None:
+    """Verifica que biblioteca sistema cumple lo esperado."""
     mod = _biblioteca()
     Sistema = assert_attr(mod, "SistemaBiblioteca")
     with tempfile.TemporaryDirectory() as tmp:
@@ -231,10 +251,12 @@ def _check_biblioteca_sistema() -> None:
 
 
 def _quiz():
+    """Helper privado: Quiz."""
     return load_exercise(MODULO_DIR / "quiz.py", alias="quiz_m01")
 
 
 def _check_quiz_banco() -> None:
+    """Verifica que quiz banco cumple lo esperado."""
     mod = _quiz()
     Quiz = assert_attr(mod, "QuizPython")
     with tempfile.TemporaryDirectory() as tmp:

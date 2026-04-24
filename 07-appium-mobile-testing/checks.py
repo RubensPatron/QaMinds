@@ -12,15 +12,18 @@ EXAMPLES_DIR = MODULO_DIR / "examples"
 
 
 def _archivo_existe(nombre: str) -> None:
+    """Lanza AssertionError si el archivo {arg} no existe en el modulo."""
     if not (MODULO_DIR / nombre).exists():
         raise AssertionError(f"Falta {nombre} en {MODULO_DIR.name}")
 
 
 def _mod():
+    """Carga el modulo del ejercicio (lazy import via load_exercise)."""
     return load_exercise(MODULO_DIR / "ejercicios_appium.py", alias="appium_m07")
 
 
 def _check_examples_dir() -> None:
+    """Verifica que examples dir cumple lo esperado."""
     if not EXAMPLES_DIR.is_dir():
         raise AssertionError("Falta la carpeta `examples/`")
     pys = list(EXAMPLES_DIR.glob("*.py"))
@@ -29,12 +32,14 @@ def _check_examples_dir() -> None:
 
 
 def _check_simulador_instancia() -> None:
+    """Verifica que simulador instancia cumple lo esperado."""
     mod = _mod()
     Sim = assert_attr(mod, "SimuladorAppium")
     Sim()
 
 
 def _check_ejercicios_instancia() -> None:
+    """Verifica que ejercicios instancia cumple lo esperado."""
     mod = _mod()
     E = assert_attr(mod, "EjerciciosAppium")
     E()
@@ -52,6 +57,7 @@ def _check_menciona_capabilities() -> None:
 
 
 def _check_menciona_driver_patterns() -> None:
+    """Verifica que menciona driver patterns cumple lo esperado."""
     contenido = (MODULO_DIR / "ejercicios_appium.py").read_text(encoding="utf-8")
     for patron in ("DriverManager", "AppiumConnection"):
         if patron not in contenido:
@@ -62,6 +68,7 @@ def _check_menciona_driver_patterns() -> None:
 
 
 def _check_menciona_page_object() -> None:
+    """Verifica que menciona page object cumple lo esperado."""
     po = EXAMPLES_DIR / "page_object_example.py"
     if not po.exists():
         raise AssertionError(

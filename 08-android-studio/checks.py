@@ -12,17 +12,20 @@ EXAMPLES_DIR = MODULO_DIR / "examples"
 
 
 def _archivo_existe(nombre: str) -> None:
+    """Lanza AssertionError si el archivo {arg} no existe en el modulo."""
     if not (MODULO_DIR / nombre).exists():
         raise AssertionError(f"Falta {nombre} en {MODULO_DIR.name}")
 
 
 def _mod():
+    """Carga el modulo del ejercicio (lazy import via load_exercise)."""
     return load_exercise(
         MODULO_DIR / "ejercicios_android_studio.py", alias="android_m08"
     )
 
 
 def _check_examples_dir() -> None:
+    """Verifica que examples dir cumple lo esperado."""
     if not EXAMPLES_DIR.is_dir():
         raise AssertionError("Falta la carpeta `examples/`")
     pys = list(EXAMPLES_DIR.glob("*.py"))
@@ -31,24 +34,28 @@ def _check_examples_dir() -> None:
 
 
 def _check_clases() -> None:
+    """Verifica que clases cumple lo esperado."""
     mod = _mod()
     for nombre in ("SimuladorAndroidStudio", "EjerciciosAndroidStudio"):
         assert_attr(mod, nombre)
 
 
 def _check_simulador_instancia() -> None:
+    """Verifica que simulador instancia cumple lo esperado."""
     mod = _mod()
     S = assert_attr(mod, "SimuladorAndroidStudio")
     S()
 
 
 def _check_ejercicios_instancia() -> None:
+    """Verifica que ejercicios instancia cumple lo esperado."""
     mod = _mod()
     E = assert_attr(mod, "EjerciciosAndroidStudio")
     E()
 
 
 def _check_main_callable() -> None:
+    """Verifica que main callable cumple lo esperado."""
     mod = _mod()
     fn = assert_attr(mod, "main")
     assert callable(fn), "`main` debe ser llamable"

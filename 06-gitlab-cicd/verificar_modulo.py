@@ -18,6 +18,7 @@ MODULO = "06-gitlab-cicd"
 
 
 def main() -> int:
+    """Delega al evaluador unificado pasando el modulo actual como argumento."""
     raiz = Path(__file__).resolve().parent.parent
     sys.path.insert(0, str(raiz))
     sys.argv = ["python -m evaluador", MODULO]
