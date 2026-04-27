@@ -450,4 +450,16 @@ python init_module.py  # Verifica ambiente virtual automáticamente
 
 ---
 
+## 🤝 Contribuir
+
+¿Quieres mejorar el material? Lee la [guía de contribución](CONTRIBUTING.md)
+para conocer el flujo de trabajo, las convenciones de commit y los checks
+mínimos que tu cambio debe pasar.
+
+## 📄 Licencia
+
+Material publicado bajo la [Licencia MIT](LICENSE).
+
+---
+
 *Última actualización: 24 de abril de 2026 | Curso Python v2.1.0 - Configuración Automática Completa*
