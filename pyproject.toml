@@ -90,26 +90,27 @@ ensure_newline_before_comments = true
 include_trailing_comma = true
 
 ## Configuración de MyPy
+# Configuracion de Mypy (permisiva, orientada a curso educativo).
+# Mypy no es bloqueante en CI ni pre-commit; se documenta para que
+# estudiantes que corran ``mypy <modulo>/`` manualmente no se topen
+# con un muro de errores en codigo de practica.
 [tool.mypy]
 python_version = "3.12"
-warn_return_any = true
-warn_unused_configs = true
-disallow_untyped_defs = true
-disallow_incomplete_defs = true
-check_untyped_defs = true
-disallow_untyped_decorators = true
-no_implicit_optional = true
-warn_redundant_casts = true
-warn_unused_ignores = true
-strict_equality = true
-extra_checks = true
+ignore_missing_imports = true
+explicit_package_bases = true
+namespace_packages = true
+# Excluimos rutas que no son codigo del curso o tienen nombres
+# duplicados que mypy no puede procesar en una sola invocacion.
+exclude = [
+    "venv/",
+    "node_modules/",
+    "build/",
+    "dist/",
+]
 
 [[tool.mypy.overrides]]
-module = "tests-infra.*"
-disallow_untyped_defs = false
-
-[[tool.mypy.overrides]]
-module = "setup"
+# Scripts del curso: no exigir tipado estricto, son material didactico.
+module = ["validate_course", "setup_inicial", "run_pipeline_local", "init_module"]
 ignore_errors = true
 
 ## Configuración de Pytest
@@ -176,11 +177,9 @@ exclude_lines = [
 [tool.coverage.html]
 directory = "htmlcov"
 
-## Configuración de Bandit
-[tool.bandit]
-exclude_dirs = ["tests", "tests-infra", "build", "dist"]
-tests = ["B201", "B301"]
-skips = ["B101", "B601"]
+# La configuracion de Bandit vive en `.bandit` (formato YAML), que
+# es el archivo que consume el hook de pre-commit y el job de CI.
+# No duplicamos aqui para evitar drift entre ambos.
 
 ## Configuración de Pylint (básica)
 [tool.pylint.messages_control]

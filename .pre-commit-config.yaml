@@ -72,7 +72,11 @@ repos:
     hooks:
       - id: commitlint
         stages: [commit-msg]
-        additional_dependencies: ['@commitlint/config-conventional']
+        # Pin a v18 para alinear con @commitlint/cli v18 que el hook
+        # v9.6.0 empaqueta internamente. v19 (latest) rompe la API
+        # de cli v18 con "empty-rules". Coincide con el pin de
+        # devDependencies en package.json (mismo major).
+        additional_dependencies: ['@commitlint/config-conventional@^18.0.0']
 
   # Pre-commit hooks adicionales
   - repo: https://github.com/pre-commit/pre-commit-hooks
