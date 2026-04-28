@@ -118,7 +118,9 @@ autopep8>=2.0.2
 # Security
 # safety removido: requiere cuenta paga desde 2024. Usamos pip-audit (PyPA).
 pip-audit>=2.7.0
-semgrep>=1.25.0
+# semgrep no soporta Windows nativamente (https://github.com/semgrep/semgrep/issues/1330)
+# Se instala solo en Linux/macOS. En Windows, usar WSL si se necesita.
+semgrep>=1.25.0; sys_platform != "win32"
 
 # Performance
 memory-profiler>=0.60.0
