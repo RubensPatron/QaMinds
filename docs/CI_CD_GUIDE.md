@@ -156,6 +156,15 @@ python -m pytest 01-python-basico/test_module.py -v
 score por módulo, competencias y detalle por check. Ver
 [docs/RUBRICA.md](RUBRICA.md) para interpretación.
 
+### Mirror a GitHub Actions
+
+Además del pipeline completo de GitLab existe un workflow reducido
+en [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) que
+corre los checks esenciales (lint, tests-infra, evaluador,
+validate_course, lockfiles drift, renovate config) cuando el repo
+se mira desde GitHub. Los jobs pesados (matrix multi-Python, scans
+con templates de GitLab, build de Docker) se quedan en GitLab.
+
 ### Stage 4: Security
 
 **Propósito**: Análisis de seguridad y vulnerabilidades
