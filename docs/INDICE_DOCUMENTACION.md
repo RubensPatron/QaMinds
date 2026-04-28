@@ -3,7 +3,7 @@
 > **Acceso centralizado a toda la documentación del curso**
 
 **Estado**: ✅ **DOCUMENTACIÓN COMPLETA** - Todos los módulos y proyectos documentados
-**Última actualización**: 24 de abril de 2026
+**Última actualización**: 28 de abril de 2026
 
 ---
 
@@ -14,6 +14,8 @@
 | Documento | Descripción | Estado |
 |-----------|-------------|--------|
 | [README.md](../README.md) | 🏠 Visión general del curso completo | ✅ Actualizado |
+| [CONTRIBUTING.md](../CONTRIBUTING.md) | 🤝 Guía de contribución (flujo, conventional commits, checks) | ✅ Actualizado |
+| [LICENSE](../LICENSE) | 📜 Licencia MIT | ✅ Actualizado |
 | [docs/QUICKSTART.md](QUICKSTART.md) | 🚀 Onboarding de ~15 min (clonar → primer check) | ✅ Completo |
 | [docs/RUBRICA.md](RUBRICA.md) | 📏 Pesos, categorías y competencias del evaluador | ✅ Completo |
 | [docs/ESTADO_CURSO.md](ESTADO_CURSO.md) | 📊 Progreso detallado y logros | ✅ Completo |
@@ -130,9 +132,12 @@ Uso: `python -m evaluador [modulo] [--json] [--strict] [--quiet]`
 | [requirements.txt](../proyectos-practicos/01-calculadora-web/requirements.txt) | 📦 Dependencias proyecto | ✅ |
 | [.env.example](../proyectos-practicos/01-calculadora-web/.env.example) | ⚙️ Variables de entorno | ✅ |
 
-### **Proyectos 2-4** 📋 **PLANIFICADOS**
+### **Proyecto 2** ✅ **COMPLETADO**
 
-- **02-task-manager/**: ⚠️ BACKEND COMPLETO (mobile/Appium pendiente)
+- **02-task-manager/**: ✅ Backend Flask + tests + Docker + CI + SDK Python móvil + Page Objects + FakeAppiumDriver (APK nativo opcional, módulo 08)
+
+### **Proyectos 3-4** 📋 **PLANIFICADOS**
+
 - **03-ecommerce-api/**: 📋 Pendiente  
 - **04-game-testing-suite/**: 📋 Pendiente
 
@@ -148,7 +153,7 @@ Uso: `python -m evaluador [modulo] [--json] [--strict] [--quiet]`
 ✅ Scripts de Verificación      ████████████████████ 100% (8/8)
 ✅ Archivos de Completitud      ████████████████████ 100% (8/8)
 ✅ Documentación Principal      ████████████████████ 100% (6/6)
-🚧 Proyectos Documentados       █████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  25% (1/4)
+✅ Proyectos Documentados       ██████████▒▒▒▒▒▒▒▒▒▒  50% (2/4 completados)
 ```
 
 ### 📋 Tipos de Documentación
@@ -271,4 +276,4 @@ Uso: `python -m evaluador [modulo] [--json] [--strict] [--quiet]`
 
 ---
 
-*Última actualización: 24 de abril de 2026 | Documentación v2.0.0*
+*Última actualización: 28 de abril de 2026 | Documentación v2.0.0*

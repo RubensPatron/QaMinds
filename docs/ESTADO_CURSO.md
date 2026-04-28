@@ -1,12 +1,12 @@
 # 📊 Estado de Completitud del Curso de Python
 
-**Última actualización**: 24 de abril de 2026
+**Última actualización**: 28 de abril de 2026
 
 ## 🎯 Resumen Ejecutivo
 
 ```text
 ✅ Módulos Principales    ████████████████████ 100% (8/8)
-🚧 Proyectos Prácticos    █████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  25% (1/4)
+✅ Proyectos Prácticos    ██████████▒▒▒▒▒▒▒▒▒▒  50% (2/4 completados)
 📚 Documentación         ████████████████████ 100%
 ⚙️  Setup Automatizado    ████████████████████ 100%
 ```
@@ -46,7 +46,7 @@
 | Proyecto | Nivel | Estado | Progreso | Tecnologías |
 |----------|-------|--------|----------|-------------|
 | 01-calculadora-web | Básico | ✅ COMPLETADO | 100% | Flask, BDD, CI/CD, Docker |
-| 02-task-manager | Intermedio | ⚠️ BACKEND COMPLETO | 60% | Flask REST, pytest, Behave, Docker (Android/Appium pendiente) |
+| 02-task-manager | Intermedio | ✅ COMPLETADO | 100% | Flask REST, pytest, Behave, Docker, Appium con FakeDriver (APK nativo opcional) |
 | 03-ecommerce-api | Avanzado | 📋 PLANIFICADO | 0% | FastAPI, PostgreSQL, K8s |
 | 04-game-testing-suite | Experto | 📋 PLANIFICADO | 0% | Unity, Device Farm, Analytics |
 
@@ -145,13 +145,20 @@ Con los módulos 1-8 completados, tienes las bases para:
 - ✅ READMEs de cada módulo (1-8) completados
 - ✅ Proyectos prácticos documentados
 - ✅ Setup automatizado funcional
+- ✅ LICENSE (MIT) y CONTRIBUTING.md en la raíz
+- ✅ 8 guías en `docs/` (quickstart, navegación, índice, rúbrica, CI/CD, branch protection, CI variables, estado)
 
 ### 🛠️ Herramientas Configuradas  
 
 - ✅ requirements-master.txt con 150+ dependencias
+- ✅ lockfiles `requirements.txt` por proyecto práctico (pip-tools)
 - ✅ scripts/setup_inicial.py completamente funcional
 - ✅ Pre-commit hooks automáticos
 - ✅ Configuraciones de calidad de código
+- ✅ 90 tests en `tests-infra/` (validate_course + lock_requirements)
+- ✅ Renovate config (actualizaciones agendadas)
+- ✅ Interrogate gate de docstrings (≥ 85%)
+- ✅ CI dual: pipeline GitLab completo + mirror GitHub Actions
 
 ### 🎓 Certificación Informal
 

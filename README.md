@@ -26,7 +26,7 @@ Un proyecto estructurado para aprender Python desde cero hasta testing móvil co
 
 - **proyectos-practicos**: Aplicaciones completas integrando todo lo aprendido
     - **01-calculadora-web**: Calculadora web completa con Flask, BDD, CI/CD (✅ COMPLETADO)
-    - **02-task-manager**: App con backend API REST, tests pytest/Behave y preparación móvil con Appium (⚠️ Backend completo, Android/Appium pendiente)
+    - **02-task-manager**: App con backend API REST, tests pytest/Behave y testing móvil con Appium (FakeDriver) (✅ COMPLETADO — alcance del curso; APK Android nativo opcional, ver módulo 08)
     - **03-ecommerce-api**: API completa de e-commerce con FastAPI (📋 PLANIFICADO)
     - **04-game-testing-suite**: Suite experta de testing para videojuegos (📋 PLANIFICADO)
 
@@ -167,10 +167,10 @@ Las soluciones de referencia viven en `<módulo>/soluciones/`.
 ✅ Módulos Básicos (1-3)     ████████████████████ 100%
 ✅ Módulos Intermedios (4-6) ████████████████████ 100%
 ✅ Módulos Avanzados (7-8)   ████████████████████ 100%
-🚧 Proyectos Prácticos       █████░░░░░░░░░░░░░░░  25%
+✅ Proyectos Prácticos       ██████████░░░░░░░░░░  50%
 ```
 
-**Estado General**: **8/8 módulos principales completados** | **1/4 proyectos implementados**
+**Estado General**: **8/8 módulos principales completados** | **2/4 proyectos prácticos completados (alcance del curso)**
 
 ## 🛠️ Herramientas que Aprenderás
 
@@ -394,12 +394,14 @@ cat ~/.ssh/id_ed25519.pub
 **✅ DOCUMENTACIÓN 100% COMPLETA Y ACTUALIZADA**
 
 - 📖 **11 READMEs** completamente actualizados (módulos 1-8 + proyectos + principal)
-- 📊 **4 guías especializadas** (navegación, estado, índice, setup automatizado)  
+- 📊 **8 guías especializadas** en `docs/` (quickstart, navegación, estado, índice, rúbrica, CI/CD, gitlab branch protection, gitlab CI variables)
 - 🔧 **8 scripts de verificación** funcionales (uno por módulo)
 - ✅ **8 archivos de completitud** verificados
-- 📦 **150+ dependencias** organizadas en requirements-master.txt
+- 📦 **150+ dependencias** organizadas en requirements-master.txt + lockfiles `requirements.txt` por proyecto práctico
 - 🎯 **1 proyecto completo** totalmente documentado (calculadora web)
 - 🆕 **Scripts de inicialización automática** en **TODOS los módulos** (12 ubicaciones)
+- 📜 **LICENSE (MIT)** y **CONTRIBUTING.md** en la raíz
+- 🤖 **CI dual**: pipeline completo en GitLab + mirror reducido en GitHub Actions
 
 ### 🗺️ **Navegación Rápida de Documentación**
 
@@ -438,11 +440,12 @@ python init_module.py  # Verifica ambiente virtual automáticamente
 
 **Has accedido a un curso de Python completamente implementado y documentado:**
 
-- ✅ **8/8 módulos principales** completados y verificados
-- ✅ **1/4 proyectos prácticos** totalmente funcional  
-- ✅ **Documentación profesional** completa y navegable
+- ✅ **8/8 módulos principales** completados y verificados (120/120 checks en evaluador)
+- ✅ **2/4 proyectos prácticos** completados (alcance del curso); 03/04 planificados
+- ✅ **Documentación profesional** completa y navegable (8 guías + LICENSE + CONTRIBUTING)
 - ✅ **Setup automatizado** listo para usar
 - ✅ **150+ herramientas** preconfiguradas
+- ✅ **Tooling de infra**: 90 tests en `tests-infra/`, lockfiles drift check, Renovate, interrogate (docstrings ≥85%), pre-commit, CI dual GitLab + GitHub Actions
 
 **¿Próximo paso?**
 
@@ -462,4 +465,4 @@ Material publicado bajo la [Licencia MIT](LICENSE).
 
 ---
 
-*Última actualización: 24 de abril de 2026 | Curso Python v2.1.0 - Configuración Automática Completa*
+*Última actualización: 28 de abril de 2026 | Curso Python v2.1.0 - Configuración Automática Completa*
