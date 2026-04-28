@@ -1,7 +1,7 @@
 # 🎯 Proyectos Prácticos Integrados
 
-> **Estado**: 🎯 **2/4 proyectos iniciados** (1 totalmente funcional + 1 con backend completo) - Portfolio en construcción
-> **Progreso**: 40% acumulado | Calculadora Web 100%, Task Manager 60% (backend), 2 proyectos por implementar
+> **Estado**: 🎯 **2/4 proyectos completados** (alcance del curso) - Portfolio en construcción
+> **Progreso**: 50% completado | Calculadora Web 100%, Task Manager 100%, 2 proyectos por implementar
 
 ## 📖 Objetivos
 
@@ -386,12 +386,12 @@ Merge → CI/CD Pipeline → Deploy
 
 ```text
 ✅ Proyecto 1: Calculadora Web    ████████████████████ 100%
-🚧 Proyecto 2: Task Manager       ████████████░░░░░░░░  60% (backend completo)
+✅ Proyecto 2: Task Manager       ████████████████████ 100% (alcance curso)
 📋 Proyecto 3: E-commerce API     ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒   0%
 📋 Proyecto 4: Game Testing       ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒   0%
 ```
 
-**Portfolio Completado**: 40% acumulado (1/4 totalmente funcional, 2/4 iniciados)
+**Portfolio Completado**: 50% (2/4 proyectos completados)
 
 ### 🏆 Logros Desbloqueados
 
@@ -484,7 +484,7 @@ Has completado exitosamente el **primer proyecto profesional** del curso.
 
 ---
 
-*Última actualización: 28 de abril de 2026 | Estado: 2/4 proyectos iniciados (1 completo, 1 backend completo)*
+*Última actualización: 28 de abril de 2026 | Estado: 2/4 proyectos completados (alcance del curso)*
 
 - [ ] CI/CD pipeline funcional (10 pts)
 - [ ] Git history limpio (5 pts)

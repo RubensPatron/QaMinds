@@ -26,7 +26,7 @@ Un proyecto estructurado para aprender Python desde cero hasta testing móvil co
 
 - **proyectos-practicos**: Aplicaciones completas integrando todo lo aprendido
     - **01-calculadora-web**: Calculadora web completa con Flask, BDD, CI/CD (✅ COMPLETADO)
-    - **02-task-manager**: App con backend API REST, tests pytest/Behave y preparación móvil con Appium (⚠️ Backend completo, Android/Appium pendiente)
+    - **02-task-manager**: App con backend API REST, tests pytest/Behave y testing móvil con Appium (FakeDriver) (✅ COMPLETADO — alcance del curso; APK Android nativo opcional, ver módulo 08)
     - **03-ecommerce-api**: API completa de e-commerce con FastAPI (📋 PLANIFICADO)
     - **04-game-testing-suite**: Suite experta de testing para videojuegos (📋 PLANIFICADO)
 
@@ -167,10 +167,10 @@ Las soluciones de referencia viven en `<módulo>/soluciones/`.
 ✅ Módulos Básicos (1-3)     ████████████████████ 100%
 ✅ Módulos Intermedios (4-6) ████████████████████ 100%
 ✅ Módulos Avanzados (7-8)   ████████████████████ 100%
-🚧 Proyectos Prácticos       ████████░░░░░░░░░░░░  40%
+✅ Proyectos Prácticos       ██████████░░░░░░░░░░  50%
 ```
 
-**Estado General**: **8/8 módulos principales completados** | **2/4 proyectos iniciados (1 completo + 1 backend completo)**
+**Estado General**: **8/8 módulos principales completados** | **2/4 proyectos prácticos completados (alcance del curso)**
 
 ## 🛠️ Herramientas que Aprenderás
 
@@ -441,7 +441,7 @@ python init_module.py  # Verifica ambiente virtual automáticamente
 **Has accedido a un curso de Python completamente implementado y documentado:**
 
 - ✅ **8/8 módulos principales** completados y verificados (120/120 checks en evaluador)
-- ✅ **2/4 proyectos prácticos** iniciados (1 totalmente funcional + 1 con backend completo)
+- ✅ **2/4 proyectos prácticos** completados (alcance del curso); 03/04 planificados
 - ✅ **Documentación profesional** completa y navegable (8 guías + LICENSE + CONTRIBUTING)
 - ✅ **Setup automatizado** listo para usar
 - ✅ **150+ herramientas** preconfiguradas

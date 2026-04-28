@@ -1,6 +1,6 @@
 # 📱 Task Manager Mobile - Proyecto Práctico 02
 
-> **Nivel**: Intermedio | **Estado**: ✅ Backend completo y funcional
+> **Nivel**: Intermedio | **Estado**: ✅ COMPLETADO (alcance del curso)
 > **Tecnologías**: Flask REST API, SQLAlchemy 2.x, pytest, Behave BDD, Docker, GitLab CI/CD
 
 ## 🎯 Objetivo

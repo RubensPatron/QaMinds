@@ -132,9 +132,9 @@ Uso: `python -m evaluador [modulo] [--json] [--strict] [--quiet]`
 | [requirements.txt](../proyectos-practicos/01-calculadora-web/requirements.txt) | 📦 Dependencias proyecto | ✅ |
 | [.env.example](../proyectos-practicos/01-calculadora-web/.env.example) | ⚙️ Variables de entorno | ✅ |
 
-### **Proyecto 2** ⚠️ **BACKEND COMPLETO**
+### **Proyecto 2** ✅ **COMPLETADO**
 
-- **02-task-manager/**: ⚠️ Backend Flask + tests + Docker + CI listos; Android/Appium pendiente
+- **02-task-manager/**: ✅ Backend Flask + tests + Docker + CI + SDK Python móvil + Page Objects + FakeAppiumDriver (APK nativo opcional, módulo 08)
 
 ### **Proyectos 3-4** 📋 **PLANIFICADOS**
 
@@ -153,7 +153,7 @@ Uso: `python -m evaluador [modulo] [--json] [--strict] [--quiet]`
 ✅ Scripts de Verificación      ████████████████████ 100% (8/8)
 ✅ Archivos de Completitud      ████████████████████ 100% (8/8)
 ✅ Documentación Principal      ████████████████████ 100% (6/6)
-🚧 Proyectos Documentados       ████████▒▒▒▒▒▒▒▒▒▒▒▒  40% (2/4 iniciados)
+✅ Proyectos Documentados       ██████████▒▒▒▒▒▒▒▒▒▒  50% (2/4 completados)
 ```
 
 ### 📋 Tipos de Documentación

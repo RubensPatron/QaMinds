@@ -6,7 +6,7 @@
 
 ```text
 ✅ Módulos Principales    ████████████████████ 100% (8/8)
-🚧 Proyectos Prácticos    ████████▒▒▒▒▒▒▒▒▒▒▒▒  40% (2/4 iniciados, 1 completo)
+✅ Proyectos Prácticos    ██████████▒▒▒▒▒▒▒▒▒▒  50% (2/4 completados)
 📚 Documentación         ████████████████████ 100%
 ⚙️  Setup Automatizado    ████████████████████ 100%
 ```
@@ -46,7 +46,7 @@
 | Proyecto | Nivel | Estado | Progreso | Tecnologías |
 |----------|-------|--------|----------|-------------|
 | 01-calculadora-web | Básico | ✅ COMPLETADO | 100% | Flask, BDD, CI/CD, Docker |
-| 02-task-manager | Intermedio | ⚠️ BACKEND COMPLETO | 60% | Flask REST, pytest, Behave, Docker (Android/Appium pendiente) |
+| 02-task-manager | Intermedio | ✅ COMPLETADO | 100% | Flask REST, pytest, Behave, Docker, Appium con FakeDriver (APK nativo opcional) |
 | 03-ecommerce-api | Avanzado | 📋 PLANIFICADO | 0% | FastAPI, PostgreSQL, K8s |
 | 04-game-testing-suite | Experto | 📋 PLANIFICADO | 0% | Unity, Device Farm, Analytics |
 
