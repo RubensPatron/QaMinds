@@ -132,9 +132,12 @@ Uso: `python -m evaluador [modulo] [--json] [--strict] [--quiet]`
 | [requirements.txt](../proyectos-practicos/01-calculadora-web/requirements.txt) | 📦 Dependencias proyecto | ✅ |
 | [.env.example](../proyectos-practicos/01-calculadora-web/.env.example) | ⚙️ Variables de entorno | ✅ |
 
-### **Proyectos 2-4** 📋 **PLANIFICADOS**
+### **Proyecto 2** ⚠️ **BACKEND COMPLETO**
 
-- **02-task-manager/**: ⚠️ BACKEND COMPLETO (mobile/Appium pendiente)
+- **02-task-manager/**: ⚠️ Backend Flask + tests + Docker + CI listos; Android/Appium pendiente
+
+### **Proyectos 3-4** 📋 **PLANIFICADOS**
+
 - **03-ecommerce-api/**: 📋 Pendiente  
 - **04-game-testing-suite/**: 📋 Pendiente
 
@@ -150,7 +153,7 @@ Uso: `python -m evaluador [modulo] [--json] [--strict] [--quiet]`
 ✅ Scripts de Verificación      ████████████████████ 100% (8/8)
 ✅ Archivos de Completitud      ████████████████████ 100% (8/8)
 ✅ Documentación Principal      ████████████████████ 100% (6/6)
-🚧 Proyectos Documentados       █████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  25% (1/4)
+🚧 Proyectos Documentados       ████████▒▒▒▒▒▒▒▒▒▒▒▒  40% (2/4 iniciados)
 ```
 
 ### 📋 Tipos de Documentación

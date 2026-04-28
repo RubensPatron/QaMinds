@@ -167,10 +167,10 @@ Las soluciones de referencia viven en `<módulo>/soluciones/`.
 ✅ Módulos Básicos (1-3)     ████████████████████ 100%
 ✅ Módulos Intermedios (4-6) ████████████████████ 100%
 ✅ Módulos Avanzados (7-8)   ████████████████████ 100%
-🚧 Proyectos Prácticos       █████░░░░░░░░░░░░░░░  25%
+🚧 Proyectos Prácticos       ████████░░░░░░░░░░░░  40%
 ```
 
-**Estado General**: **8/8 módulos principales completados** | **1/4 proyectos implementados**
+**Estado General**: **8/8 módulos principales completados** | **2/4 proyectos iniciados (1 completo + 1 backend completo)**
 
 ## 🛠️ Herramientas que Aprenderás
 
@@ -441,7 +441,7 @@ python init_module.py  # Verifica ambiente virtual automáticamente
 **Has accedido a un curso de Python completamente implementado y documentado:**
 
 - ✅ **8/8 módulos principales** completados y verificados (120/120 checks en evaluador)
-- ✅ **1/4 proyectos prácticos** totalmente funcional
+- ✅ **2/4 proyectos prácticos** iniciados (1 totalmente funcional + 1 con backend completo)
 - ✅ **Documentación profesional** completa y navegable (8 guías + LICENSE + CONTRIBUTING)
 - ✅ **Setup automatizado** listo para usar
 - ✅ **150+ herramientas** preconfiguradas

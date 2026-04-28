@@ -6,7 +6,7 @@
 
 ```text
 ✅ Módulos Principales    ████████████████████ 100% (8/8)
-🚧 Proyectos Prácticos    █████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  25% (1/4)
+🚧 Proyectos Prácticos    ████████▒▒▒▒▒▒▒▒▒▒▒▒  40% (2/4 iniciados, 1 completo)
 📚 Documentación         ████████████████████ 100%
 ⚙️  Setup Automatizado    ████████████████████ 100%
 ```
