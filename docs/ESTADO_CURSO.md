@@ -1,6 +1,6 @@
 # 📊 Estado de Completitud del Curso de Python
 
-**Última actualización**: 24 de abril de 2026
+**Última actualización**: 28 de abril de 2026
 
 ## 🎯 Resumen Ejecutivo
 
@@ -145,13 +145,20 @@ Con los módulos 1-8 completados, tienes las bases para:
 - ✅ READMEs de cada módulo (1-8) completados
 - ✅ Proyectos prácticos documentados
 - ✅ Setup automatizado funcional
+- ✅ LICENSE (MIT) y CONTRIBUTING.md en la raíz
+- ✅ 8 guías en `docs/` (quickstart, navegación, índice, rúbrica, CI/CD, branch protection, CI variables, estado)
 
 ### 🛠️ Herramientas Configuradas  
 
 - ✅ requirements-master.txt con 150+ dependencias
+- ✅ lockfiles `requirements.txt` por proyecto práctico (pip-tools)
 - ✅ scripts/setup_inicial.py completamente funcional
 - ✅ Pre-commit hooks automáticos
 - ✅ Configuraciones de calidad de código
+- ✅ 90 tests en `tests-infra/` (validate_course + lock_requirements)
+- ✅ Renovate config (actualizaciones agendadas)
+- ✅ Interrogate gate de docstrings (≥ 85%)
+- ✅ CI dual: pipeline GitLab completo + mirror GitHub Actions
 
 ### 🎓 Certificación Informal
 

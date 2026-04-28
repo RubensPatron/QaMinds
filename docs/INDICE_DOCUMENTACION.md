@@ -3,7 +3,7 @@
 > **Acceso centralizado a toda la documentación del curso**
 
 **Estado**: ✅ **DOCUMENTACIÓN COMPLETA** - Todos los módulos y proyectos documentados
-**Última actualización**: 24 de abril de 2026
+**Última actualización**: 28 de abril de 2026
 
 ---
 
@@ -14,6 +14,8 @@
 | Documento | Descripción | Estado |
 |-----------|-------------|--------|
 | [README.md](../README.md) | 🏠 Visión general del curso completo | ✅ Actualizado |
+| [CONTRIBUTING.md](../CONTRIBUTING.md) | 🤝 Guía de contribución (flujo, conventional commits, checks) | ✅ Actualizado |
+| [LICENSE](../LICENSE) | 📜 Licencia MIT | ✅ Actualizado |
 | [docs/QUICKSTART.md](QUICKSTART.md) | 🚀 Onboarding de ~15 min (clonar → primer check) | ✅ Completo |
 | [docs/RUBRICA.md](RUBRICA.md) | 📏 Pesos, categorías y competencias del evaluador | ✅ Completo |
 | [docs/ESTADO_CURSO.md](ESTADO_CURSO.md) | 📊 Progreso detallado y logros | ✅ Completo |
@@ -271,4 +273,4 @@ Uso: `python -m evaluador [modulo] [--json] [--strict] [--quiet]`
 
 ---
 
-*Última actualización: 24 de abril de 2026 | Documentación v2.0.0*
+*Última actualización: 28 de abril de 2026 | Documentación v2.0.0*

@@ -394,12 +394,14 @@ cat ~/.ssh/id_ed25519.pub
 **✅ DOCUMENTACIÓN 100% COMPLETA Y ACTUALIZADA**
 
 - 📖 **11 READMEs** completamente actualizados (módulos 1-8 + proyectos + principal)
-- 📊 **4 guías especializadas** (navegación, estado, índice, setup automatizado)  
+- 📊 **8 guías especializadas** en `docs/` (quickstart, navegación, estado, índice, rúbrica, CI/CD, gitlab branch protection, gitlab CI variables)
 - 🔧 **8 scripts de verificación** funcionales (uno por módulo)
 - ✅ **8 archivos de completitud** verificados
-- 📦 **150+ dependencias** organizadas en requirements-master.txt
+- 📦 **150+ dependencias** organizadas en requirements-master.txt + lockfiles `requirements.txt` por proyecto práctico
 - 🎯 **1 proyecto completo** totalmente documentado (calculadora web)
 - 🆕 **Scripts de inicialización automática** en **TODOS los módulos** (12 ubicaciones)
+- 📜 **LICENSE (MIT)** y **CONTRIBUTING.md** en la raíz
+- 🤖 **CI dual**: pipeline completo en GitLab + mirror reducido en GitHub Actions
 
 ### 🗺️ **Navegación Rápida de Documentación**
 
@@ -438,11 +440,12 @@ python init_module.py  # Verifica ambiente virtual automáticamente
 
 **Has accedido a un curso de Python completamente implementado y documentado:**
 
-- ✅ **8/8 módulos principales** completados y verificados
-- ✅ **1/4 proyectos prácticos** totalmente funcional  
-- ✅ **Documentación profesional** completa y navegable
+- ✅ **8/8 módulos principales** completados y verificados (120/120 checks en evaluador)
+- ✅ **1/4 proyectos prácticos** totalmente funcional
+- ✅ **Documentación profesional** completa y navegable (8 guías + LICENSE + CONTRIBUTING)
 - ✅ **Setup automatizado** listo para usar
 - ✅ **150+ herramientas** preconfiguradas
+- ✅ **Tooling de infra**: 90 tests en `tests-infra/`, lockfiles drift check, Renovate, interrogate (docstrings ≥85%), pre-commit, CI dual GitLab + GitHub Actions
 
 **¿Próximo paso?**
 
@@ -462,4 +465,4 @@ Material publicado bajo la [Licencia MIT](LICENSE).
 
 ---
 
-*Última actualización: 24 de abril de 2026 | Curso Python v2.1.0 - Configuración Automática Completa*
+*Última actualización: 28 de abril de 2026 | Curso Python v2.1.0 - Configuración Automática Completa*

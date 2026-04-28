@@ -252,4 +252,4 @@ python init_module.py
 
 ---
 
-*Última actualización: 24 de abril de 2026 | Versión del curso: 2.1.0*
+*Última actualización: 28 de abril de 2026 | Versión del curso: 2.1.0*
