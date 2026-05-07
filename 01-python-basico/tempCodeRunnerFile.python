@@ -1,0 +1,5 @@
+try:
+    validar_edad(-5)
+except EdadInvalidaError as e:
+    print(f"Error de validación: {e.mensaje} (edad: {e.edad})")
+
