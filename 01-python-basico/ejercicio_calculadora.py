@@ -9,6 +9,14 @@ Objetivos:
 - Manejo de entrada del usuario
 - Estructuras de control
 - Manejo de excepciones
+Cambios a realizar:
+1. Aceptar mas de 2 numero para las operaciones.
+-Preguntarle al usuario cuantos numeros desea ingresar para la operacion y luego pedirle esos numeros. 
+- hacer un ciclo para pdir los numeros al usuario.
+- Guardar los numeros en una lista.
+- Modificar las funciones de las operaciones para que acepten una lista de numeros y realicenla operacion correspondiente.
+2. Agregar opcion de salir del programa
+- Si no se selecciona la opción 5, volver a moestrar el menú de operaciones
 """
 
 
