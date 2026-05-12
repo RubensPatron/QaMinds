@@ -11,28 +11,32 @@
 
 # Operaciones aritméticas básicas (+, -, *, /)
 
-def sumar(a, b):
-    return a + b
+def sumar(*args):
+    resultado = args[0]
+    for n in args[1:]:
+        resultado += n
+    return resultado
 
-def restar(a, b):
-    return a - b
+def restar(*args):
+    resultado = args[0]
+    for n in args[1:]:
+        resultado -= n
+    return resultado
 
-def multiplicar(a, b):
-    return a * b
+def multiplicar(*args):
+    resultado = args[0]
+    for n in args[1:]:
+        resultado *= n
+    return resultado
 
-def dividir(a, b):
-    # Manejo de errores (división por cero)
-    # Opcion 1
-    if b == 0:
-        print("No se puede dividir entre cero")
-        return None
-    else:
-        return a / b
-    # Opcion 2
-    #try:
-    #    return a / b
-    #except ZeroDivisionError:
-    #    print("No se puede dividir entre cero")
+def dividir(*args):
+    resultado = args[0]
+    for n in args[1:]:
+        if n == 0:
+            print("No se puede dividir entre cero")
+            return None
+        resultado /= n
+    return resultado
 
 # Manejo de errores (entradas inválidas)
 def obtener_numeros():
@@ -65,13 +69,13 @@ while True:
 
     match operacion:
         case 1:
-            print("Resultado: ", sumar(numeros[0], numeros[1]))
+            print("Resultado: ", sumar(*numeros))
         case 2:
-            print("Resultado: ", restar(numeros[0], numeros[1]))
+            print("Resultado: ", restar(*numeros))
         case 3:
-            print("Resultado: ", multiplicar(numeros[0], numeros[1]))
+            print("Resultado: ", multiplicar(*numeros))
         case 4:
-            print("Resultado: ", dividir(numeros[0], numeros[1]))
+            print("Resultado: ", dividir(*numeros))
 
 
 
