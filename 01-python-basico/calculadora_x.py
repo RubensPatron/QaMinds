@@ -94,4 +94,3 @@ while True:
 
     print("Resultado final:", a)
 
-
