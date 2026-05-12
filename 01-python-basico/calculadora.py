@@ -1,68 +1,95 @@
+# Cambios a realizar:
+# 1. Aceptar mas de 2 numeros para las operaciones. Que significa esto?
+#    - Preguntarle al usuario cuantos numeros quiere ingresar para la operacion.
+#    - Hacer un ciclo para pedir los numeros al usuario.
+#    - Guardar los numeros en una lista.
+#    - Modificar las funciones de las operaciones para que acepten una lista de numeros
+#      y realicen la operacion correspondiente.
+# 2. Agregar opcion de salir del programa. Que significa esto?
+#    - La opcion 5 sera salir del programa.
+#    - Si no se selecciona la opcion 5, volver a mostrar el menu de operaciones.
+
 # Operaciones aritméticas básicas (+, -, *, /)
 
-def sumar(a, b):
-    return a + b
+def sumar(numeros):
+    return sum(numeros)
+    # resultado = 0
+    # for num in numeros:
+    #     resultado += num # resultado = resultado + num
+    # return resultado
 
-def restar(a, b):
-    return a - b
+def restar(numeros):
+    resultado = numeros[0]
+    for num in numeros[1:]:
+        resultado -= num
+    return resultado
 
-def multiplicar(a, b):
-    return a * b
+def multiplicar(numeros):
+    resultado = numeros[0]
+    for num in numeros[1:]:
+        resultado *= num
+    return resultado
 
-def dividir(a, b):
+def dividir(numeros):
     # Manejo de errores (división por cero)
+    resultado = numeros[0]
+    for num in numeros[1:]:
+        if num == 0:
+            print("No se puede dividir entre cero")
+            return None
+        resultado /= num
+    return resultado
+
+while True:
+    while True:
+        # Interfaz de menú interactiva
+        try:
+            operacion = int(input("Que operacion quieres realizar?\n" \
+                                "1: Sumar, 2: Restar, 3: Multiplicar, 4: Dividir, 5: Salir\n"))
+            if operacion not in [1, 2, 3, 4, 5]:
+                print("Operacion inválida. Por favor selecciona una opcion valida.")
+                continue
+
+            if operacion == 5:
+                print("Saliendo del programa...")
+                exit()
+
+            break
+        except ValueError:
+            print("Operacion inválida. Por favor selecciona una opcion valida.")
+            continue
+
+    while True:
+        try:
+            cantidad_numeros = int(input("Cuantos numeros vas a ingresar?\n"))
+            break
+        except ValueError:
+            print("Cantidad inválida. Por favor ingresa un numero entero.")
+            continue
+
+    numeros = []
+
+    for i in range(cantidad_numeros):
+        # Manejo de errores (entradas inválidas) de a y b
+        # Si a no es numero, mandar un mensaje
+        while True:
+            try:
+                numeros.append(float(input(f"Ingresa el numero {i+1}: ").strip()))
+                break
+            except ValueError:
+                print("El numero no es valido.")
+
     # Opcion 1
-    if b == 0:
-        print("No se puede dividir entre cero")
-        return None
-    else:
-        return a / b
-    # Opcion 2
-    #try:
-    #    return a / b
-    #except ZeroDivisionError:
-    #    print("No se puede dividir entre cero")
+    resultado = None
 
-# Interfaz de menú interactiva
-operacion = int(input("Que operacion quieres realizar? (1: Sumar, 2: Restar, 3: Multiplicar, 4: Dividir)"))
-if operacion not in [1, 2, 3, 4]:
-    print("Operacion inválida")
-    exit()
+    match operacion:
+        case 1:
+            resultado = sumar(numeros)
+        case 2:
+            resultado = restar(numeros)
+        case 3:
+            resultado = multiplicar(numeros)
+        case 4:
+            resultado = dividir(numeros)
 
-# Manejo de errores (entradas inválidas) de a y b
-# Si a no es numero, mandar un mensaje
-try:
-    a = float(input("Ingresa el primer numero: ").strip()) # 1, 29, 80.75, -5, 0.0001 ... a, ), @,
-except ValueError:
-    print("El primer numero no es valido")
-    exit()
-
-try:
-    b = float(input("Ingresa el segundo numero: ").strip())
-except ValueError:
-    print("El segundo numero no es valido")
-    exit()
-
-# Opcion 1
-match operacion:
-    case 1:
-        print("Resultado: ", sumar(a, b))
-    case 2:
-        print("Resultado: ", restar(a, b))
-    case 3:
-        print("Resultado: ", multiplicar(a, b))
-    case 4:
-        print("Resultado: ", dividir(a, b))
-
-# Opcion 2
-# if operacion == 1:
-#     print("Resultado: ", sumar(a, b))
-# elif operacion == 2:
-#     print("Resultado: ", restar(a, b))
-# elif operacion == 3:
-#     print("Resultado: ", multiplicar(a, b))
-# elif operacion == 4:
-#     print("Resultado: ", dividir(a, b))
-# else:
-#     # Manejo de errores (entradas inválidas)
-#     print("Operacion inválida")
+    print("Resultado: ", resultado)
