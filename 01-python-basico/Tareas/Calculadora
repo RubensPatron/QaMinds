@@ -1,0 +1,38 @@
+
+def solicita_numero(mensaje):
+    while True:
+        try:
+            numero = int(input(mensaje))
+            return numero
+        except ValueError:
+            print("Entrada no valida. Ingresa solo numeros enteros.")
+
+def solicita_operaciones():
+    while True:
+        try:
+            cantidad = int(input("¿Cuántas operaciones quieres hacer?: "))
+            if cantidad > 0:
+                return cantidad
+            else:
+                print("Ingresa un número positivo.")
+        except ValueError:
+            print("Entrada no valida. Ingresa solo números enteros.")
+
+cantidad_operaciones = solicita_operaciones()
+
+for i in range(cantidad_operaciones):
+    print(f"\n--- Operación {i + 1} ---")
+    a = solicita_numero("Ingresa el primer número: ")
+    b = solicita_numero("Ingresa el segundo número: ")
+    
+    suma = a + b
+    resta = a - b
+    multiplicacion = a * b
+    division = a / b
+    
+    print("La suma es:", suma)
+    print("La resta es:", resta)
+    print("La multiplicación es:", multiplicacion)
+    print("La división es:", division)
+
+

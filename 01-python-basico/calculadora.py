@@ -86,13 +86,13 @@ while True:
         continue
 
     numeros = []
-    entrada_5valida = True
+    entrada_valida = True
     for indice in range(cantidad):
         numero = pedir_flotante(f"Ingresa el numero {indice + 1}: ")
         if numero is None:
             entrada_valida = False
             break
-        numeros.app4end(numero)
+        numeros.append(numero)
 
     if not entrada_valida:
         continue
