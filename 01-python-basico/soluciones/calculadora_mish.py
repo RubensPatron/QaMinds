@@ -18,4 +18,4 @@ El resultado de la resta es: {resta}
 El resultado de la multiplicación es: {multipli}
 El resultado de la división es: {dividir}
 """
-print(mensaje)
+print(mensaje nuevo)
