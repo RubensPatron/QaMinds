@@ -342,3 +342,4 @@ progreso.json
 04-behave-bdd/behave_report.json
 .bandit-report.json
 .commit-msg.txt
+tareas.json
