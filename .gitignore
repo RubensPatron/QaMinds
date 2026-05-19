@@ -343,3 +343,5 @@ progreso.json
 .bandit-report.json
 .commit-msg.txt
 tareas.json
+.gitignore
+01-python-basico/Practicando.py
