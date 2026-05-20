@@ -39,7 +39,7 @@ def main():
         resultado = restar(num1, num2)
         print(f"El resultado de {num1} - {num2} es: {resultado}")
     elif operacion == '3':
-        resultado = multiplicar(num1, num2)
+        resultado = multiplicar(num1, num2)cd 
         print(f"El resultado de {num1} * {num2} es: {resultado}")
     elif operacion == '4':
         resultado = dividir(num1, num2)
@@ -48,4 +48,4 @@ def main():
 if __name__ == "__main__":
     main()
 
-    #.......Final del código.......
+    #.......Final del código el bueno.dwd......"
